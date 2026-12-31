@@ -1,0 +1,31 @@
+{
+  "id": "expert",
+  "name": {
+    "fr": "Expert — Circuit Précision",
+    "en": "Expert — Precision Circuit",
+    "ar": "خبير — حلبة الدقة"
+  },
+  "desc": {
+    "fr": "Anneaux étroits, virages serrés, hauteurs variables, tunnel étroit et atterrissage précis.",
+    "en": "Tight rings, sharp turns, varied altitudes, narrow tunnel and precision landing.",
+    "ar": "حلقات ضيقة ومنعطفات حادة وارتفاعات متغيرة ونفق ضيق وهبوط دقيق."
+  },
+  "apas_default": false,
+  "spawn": [350.0, 3.0, 152.0],
+  "spawn_yaw_deg": 180.0,
+  "star_times": [58.0, 82.0, 115.0],
+  "obstacles": [
+    {"id": "start", "type": "start", "pos": [350.0, 0.0, 160.0], "yaw_deg": 180.0, "width": 6.0, "height": 4.8},
+    {"id": "r1", "type": "ring", "pos": [350.0, 3.8, 174.0], "yaw_deg": 180.0, "radius": 2.4, "thickness": 0.3},
+    {"id": "r2", "type": "ring", "pos": [360.0, 8.2, 184.0], "yaw_deg": 135.0, "radius": 2.3, "thickness": 0.3},
+    {"id": "s1", "type": "slalom", "pos": [372.0, 0.0, 190.0], "yaw_deg": 90.0, "height": 10.0, "side": "right"},
+    {"id": "s2", "type": "slalom", "pos": [382.0, 0.0, 182.0], "yaw_deg": 90.0, "height": 10.0, "side": "left"},
+    {"id": "b1", "type": "bar", "pos": [392.0, 0.0, 188.0], "yaw_deg": 90.0, "width": 5.8, "bar_height": 4.0, "rule": "under"},
+    {"id": "t1", "type": "tunnel", "pos": [406.0, 0.0, 188.0], "yaw_deg": 90.0, "width": 4.0, "height": 3.8, "arches": 5, "spacing": 3.0},
+    {"id": "b2", "type": "bar", "pos": [428.0, 0.0, 188.0], "yaw_deg": 90.0, "width": 5.8, "bar_height": 3.5, "rule": "over"},
+    {"id": "r3", "type": "ring", "pos": [434.0, 6.5, 174.0], "yaw_deg": 0.0, "radius": 2.2, "thickness": 0.3},
+    {"id": "g1", "type": "gate", "pos": [434.0, 0.0, 158.0], "yaw_deg": 0.0, "width": 4.8, "height": 4.4},
+    {"id": "pad", "type": "landing_pad", "pos": [434.0, 0.0, 146.0], "yaw_deg": 0.0, "radius": 2.8},
+    {"id": "finish", "type": "finish", "pos": [434.0, 0.0, 134.0], "yaw_deg": 0.0, "width": 6.0, "height": 4.8}
+  ]
+}

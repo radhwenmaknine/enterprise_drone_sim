@@ -12,6 +12,7 @@ const ControllerProfile := preload("res://scripts/controller_profile.gd")
 const RcPlusBridge := preload("res://scripts/rc_plus_bridge.gd")
 const RcStreamServer := preload("res://scripts/rc_stream_server.gd")
 const RcBridgeReceiver := preload("res://scripts/rc_bridge_receiver.gd")
+const CourseManager := preload("res://scripts/course_manager.gd")
 ## Enterprise Drone Simulator — Main Godot 4 Controller (Forward+ / Jolt 240Hz)
 ## Preserves ALL features: 5 Drones, DJI RC, Xbox + VID_0810 Auto-Cal, Thermal IR,
 ## LRF Laser Beam, LiDAR L2, Grid/Crosshatch Survey, Map Editor, POI Orbit,
@@ -1418,6 +1419,8 @@ var reset_grace_sec := 0.0
 func _on_drone_body_entered(_other: Node) -> void:
 	if flight_state == "grounded" or flight_state == "crashed" or reset_grace_sec > 0.0:
 		return
+	if course_mgr.active:
+		course_mgr.register_touch(_other)
 	if drone_rb == null:
 		return
 	var rel_spd := maxf(prev_lin_vel.length(), drone_rb.linear_velocity.length())
@@ -1802,7 +1805,9 @@ func _input(ev: InputEvent) -> void:
 			elif k == KEY_C: _cycle_view()
 			elif k == KEY_T: _trigger_takeoff_land()
 			elif k == KEY_H: _trigger_rth()
-			elif k == KEY_R: _reset_drone("helipad")
+			elif k == KEY_R:
+				if course_mgr.active: _restart_course()
+				else: _reset_drone("helipad")
 			elif k == KEY_V: _cycle_palette()
 			elif k == KEY_L: _toggle_lrf()
 			elif k == KEY_F: _take_snapshot()
@@ -1916,6 +1921,9 @@ func _trigger_crash(normal: Vector2) -> void:
 	AudioFx.low_batt()
 	input_rc.rumble(0.95, 0.95, 0.38)
 	_show_banner(I18n.t("b_crash"), 8.0)
+	if course_mgr.active:
+		course_mgr.register_crash()
+		_on_course_finished()
 
 func _trigger_takeoff_land() -> void:
 	if instructor_freeze:
@@ -2695,6 +2703,19 @@ func _physics_process(delta: float) -> void:
 		flight_state = "grounded"; motors_armed_idle = false
 
 	_update_obstacles()
+	if course_mgr.active:
+		var st_c := course_mgr.step(delta, drone_rb.global_position, flight_state == "grounded")
+		if course_hud_lbl != null and course_hud != null and course_hud.visible:
+			if st_c == "countdown":
+				course_hud_lbl.text = "%s: %d..." % [_course_tr("DÉPART", "START", "انطلاق"), int(ceil(course_mgr.countdown_s))]
+			else:
+				course_hud_lbl.text = "%.2fs (+%.0fs)  |  %d/%d  |  %s: %d" % [
+					course_mgr.raw_time, course_mgr.penalty_time,
+					mini(course_mgr.next_idx + 1, course_mgr.obstacles.size()), course_mgr.obstacles.size(),
+					_course_tr("Chocs", "Hits", "اصطدام"), course_mgr.collisions
+				]
+		if st_c == "finished":
+			_on_course_finished()
 	var min_o := minf(minf(obs["f"], obs["b"]), minf(obs["l"], obs["r"]))
 	min_obs_seen = minf(min_obs_seen, min_o)
 	AudioFx.tick_proximity(min_o)
@@ -3787,6 +3808,10 @@ func _show_modal(which: String) -> void:
 	var mtitle_key := "acad_title" if which == "academy" else (which + "_title")
 	if which == "welcome":
 		title.text = "ACCUEIL · DÉMARRAGE" if I18n.current_lang == "fr" else ("الترحيب · البدء" if I18n.current_lang == "ar" else "WELCOME · LAUNCH")
+	elif which == "courses":
+		title.text = _course_tr("PARCOURS D'OBSTACLES", "OBSTACLE COURSES", "مسارات العقبات")
+	elif which == "course_result":
+		title.text = _course_tr("RÉSULTAT DU PARCOURS", "COURSE RESULT", "نتيجة المسار")
 	elif which == "settings":
 		title.text = "PARAMÈTRES" if I18n.current_lang == "fr" else ("الإعدادات" if I18n.current_lang == "ar" else "SETTINGS")
 	elif which == "sim_menu":
@@ -3918,6 +3943,7 @@ func _show_modal(which: String) -> void:
 		var feat_l := Label.new(); feat_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL; feat_l.add_theme_font_size_override("font_size", 10); feat_l.add_theme_color_override("font_color", Color(0.66, 0.74, 0.84))
 		feat_l.text = I18n.t("m_features")
 		cta.add_child(feat_l)
+		cta.add_child(PilotHud.style_btn(_mk_btn(_course_tr("🏁 Parcours", "🏁 Courses", "🏁 المسارات"), func(): _show_modal("courses")), "green", 11))
 		var b_go := Button.new(); b_go.text = I18n.t("launch"); b_go.custom_minimum_size = Vector2(210, 40)
 		b_go.add_theme_font_size_override("font_size", 12)
 		b_go.add_theme_stylebox_override("normal", PilotHud.style_box(Color(0.08, 0.50, 0.96), Color(0.36, 0.78, 1.0), 8, 1, 14, 6))
@@ -4698,6 +4724,57 @@ func _show_modal(which: String) -> void:
 				_close_modal(),
 		})
 
+	elif which == "courses":
+		var c_hdr := Label.new()
+		c_hdr.text = _course_tr("Parcours d'obstacles", "Obstacle Courses", "مسارات العقبات")
+		c_hdr.add_theme_font_size_override("font_size", 18)
+		vb.add_child(c_hdr)
+		var chk_apas := CheckBox.new()
+		chk_apas.text = _course_tr("Activer APAS pendant le parcours", "Enable APAS during course", "تفعيل APAS أثناء المسار")
+		chk_apas.button_pressed = course_apas_choice
+		chk_apas.toggled.connect(func(on: bool): course_apas_choice = on)
+		vb.add_child(chk_apas)
+		for cd in CourseManager.list_courses():
+			var cid := str(cd.get("id", ""))
+			var best := Database.get_course_best(cid)
+			var best_txt := ("%.2fs · %d★" % [float(best["best_time"]), int(best["best_stars"])]) if float(best.get("best_time", -1.0)) >= 0.0 else _course_tr("Aucun record", "No record", "لا يوجد رقم")
+			var row := HBoxContainer.new(); row.add_theme_constant_override("separation", 10)
+			var info := Label.new()
+			var desc_d: Dictionary = cd.get("desc", {})
+			info.text = "%s\n%s  |  %s: %s" % [CourseManager._course_name(cd, I18n.current_lang), str(desc_d.get(I18n.current_lang, desc_d.get("fr", ""))), _course_tr("Record", "Best", "الأفضل"), best_txt]
+			info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			row.add_child(info)
+			row.add_child(PilotHud.style_btn(_mk_btn(_course_tr("Démarrer", "Start", "بدء"), func(): _start_course(cid)), "cyan", 10))
+			vb.add_child(row)
+		vb.add_child(_mk_btn(_course_tr("Retour", "Back", "رجوع"), func(): _show_modal("menu")))
+
+	elif which == "course_result":
+		var res := course_last_result
+		var cid_r := str(res.get("course_id", ""))
+		var ok_r := (str(res.get("status", "")) == "finished")
+		var t_lbl := Label.new()
+		t_lbl.text = _course_tr("PARCOURS TERMINÉ", "COURSE COMPLETED", "اكتمل المسار") if ok_r else _course_tr("ÉCHEC (CRASH)", "FAILED (CRASH)", "فشل (تحطم)")
+		t_lbl.add_theme_font_size_override("font_size", 20)
+		vb.add_child(t_lbl)
+		var best_r := Database.get_course_best(cid_r)
+		var best_s := ("%.2fs" % float(best_r["best_time"])) if float(best_r.get("best_time", -1.0)) >= 0.0 else "—"
+		var body_l := Label.new()
+		body_l.text = "%s: %.2fs\n%s: +%.0fs (%s: %d, %s: %d)\n%s: %.2fs\n%s: %d / 3 ★\n%s: %s" % [
+			_course_tr("Temps brut", "Raw time", "الوقت الخام"), float(res.get("raw_time", 0.0)),
+			_course_tr("Pénalités", "Penalties", "العقوبات"), float(res.get("penalty_time", 0.0)),
+			_course_tr("Chocs", "Hits", "الاصطدامات"), int(res.get("collisions", 0)),
+			_course_tr("Manqués", "Missed", "الفائتة"), int(res.get("missed", 0)),
+			_course_tr("Temps final", "Final time", "الوقت النهائي"), float(res.get("final_time", 0.0)),
+			_course_tr("Étoiles", "Stars", "النجوم"), int(res.get("stars", 0)),
+			_course_tr("Meilleur temps", "Best time", "أفضل وقت"), best_s,
+		]
+		vb.add_child(body_l)
+		var btns_r := HBoxContainer.new(); btns_r.add_theme_constant_override("separation", 10)
+		btns_r.add_child(PilotHud.style_btn(_mk_btn(_course_tr("Recommencer", "Retry", "إعادة"), func(): _restart_course()), "cyan", 10))
+		btns_r.add_child(PilotHud.style_btn(_mk_btn(_course_tr("Autres parcours", "Other courses", "مسارات أخرى"), func(): _exit_course(); _show_modal("courses")), "default", 10))
+		btns_r.add_child(PilotHud.style_btn(_mk_btn(_course_tr("Quitter", "Quit", "خروج"), func(): _exit_course(); _close_modal()), "red", 10))
+		vb.add_child(btns_r)
+
 	elif which == "settings":
 		var st_tabs := HBoxContainer.new(); st_tabs.add_theme_constant_override("separation", 6); vb.add_child(st_tabs)
 		for st_it in [["safety", "Sécurité / Safety"], ["control", "Contrôle / Control"], ["camera", "Caméra / Camera"], ["tx", "Transmission"]]:
@@ -5204,6 +5281,105 @@ var custom_col_nodes: Array = []
 var custom_obs_aabbs: Array = []
 var col_debug_active := false
 var col_debug_root: Node3D
+var course_mgr := CourseManager.new()
+var course_hud: PanelContainer
+var course_hud_lbl: Label
+var course_apas_choice := true
+var course_saved_apas := true
+var course_has_saved_apas := false
+var course_last_result := {}
+
+func _course_tr(fr: String, en: String, ar: String) -> String:
+	if I18n.current_lang == "en": return en
+	if I18n.current_lang == "ar": return ar
+	return fr
+
+func _ensure_course_hud() -> void:
+	if course_hud != null and is_instance_valid(course_hud):
+		return
+	course_hud = PanelContainer.new()
+	course_hud.name = "CourseHUD"
+	course_hud.position = Vector2(20, 74)
+	course_hud.visible = false
+	var sb := PilotHud.style_box(Color(0.05, 0.08, 0.14, 0.88), Color(0.20, 0.86, 0.56), 8, 1, 12, 8)
+	course_hud.add_theme_stylebox_override("panel", sb)
+	var hb := HBoxContainer.new(); hb.add_theme_constant_override("separation", 10)
+	course_hud_lbl = Label.new()
+	course_hud_lbl.add_theme_font_size_override("font_size", 12)
+	course_hud_lbl.add_theme_color_override("font_color", Color(0.95, 0.98, 1.0))
+	hb.add_child(course_hud_lbl)
+	hb.add_child(PilotHud.style_btn(_mk_btn(_course_tr("Recommencer (R)", "Restart (R)", "إعادة (R)"), func(): _restart_course()), "amber", 10))
+	hb.add_child(PilotHud.style_btn(_mk_btn(_course_tr("Quitter", "Quit", "خروج"), func(): _exit_course()), "red", 10))
+	course_hud.add_child(hb)
+	canvas_layer.add_child(course_hud)
+
+func _place_drone_at_course_spawn() -> void:
+	var cdata: Dictionary = course_mgr.active_course
+	if cdata.is_empty():
+		return
+	var sp_a: Array = cdata.get("spawn", [0.0, 3.0, 0.0])
+	var sx := float(sp_a[0]); var sy := float(sp_a[1]); var sz := float(sp_a[2])
+	var gy := WorldFx.terrain_height(sx, sz)
+	_reset_drone("helipad")
+	pos = Vector3(sx, gy + sy, sz)
+	yaw = deg_to_rad(float(cdata.get("spawn_yaw_deg", 0.0)))
+	flight_state = "flying"
+	motors_armed_idle = true
+	if drone_rb != null:
+		var xf := Transform3D(Basis().rotated(Vector3.UP, yaw), pos)
+		drone_rb.global_transform = xf
+		PhysicsServer3D.body_set_state(drone_rb.get_rid(), PhysicsServer3D.BODY_STATE_TRANSFORM, xf)
+		PhysicsServer3D.body_set_state(drone_rb.get_rid(), PhysicsServer3D.BODY_STATE_LINEAR_VELOCITY, Vector3.ZERO)
+		PhysicsServer3D.body_set_state(drone_rb.get_rid(), PhysicsServer3D.BODY_STATE_ANGULAR_VELOCITY, Vector3.ZERO)
+	_update_drone_visuals(0.0)
+
+func _start_course(cid: String) -> void:
+	_exit_active_challenge()
+	if not course_has_saved_apas:
+		course_saved_apas = obs_brake_on
+		course_has_saved_apas = true
+	obs_brake_on = course_apas_choice
+	if btn_obs_hud != null:
+		btn_obs_hud.text = I18n.t("apas_on") if obs_brake_on else I18n.t("apas_off")
+	var ok := course_mgr.build_course(self, cid, func(x: float, z: float) -> float: return WorldFx.terrain_height(x, z))
+	if not ok:
+		_show_banner(_course_tr("Impossible de charger le parcours.", "Failed to load course.", "تعذر تحميل المسار."), 2.5)
+		return
+	_ensure_course_hud()
+	course_hud.visible = true
+	_place_drone_at_course_spawn()
+	_close_modal()
+	_show_banner(_course_tr("Parcours démarré : ", "Course started: ", "بدأ المسار: ") + CourseManager._course_name(course_mgr.active_course, I18n.current_lang), 2.5)
+
+func _restart_course() -> void:
+	if course_mgr.active_course.is_empty():
+		return
+	course_mgr.reset_run()
+	_place_drone_at_course_spawn()
+	if modal_open:
+		_close_modal()
+	if course_hud != null:
+		course_hud.visible = true
+
+func _exit_course() -> void:
+	course_mgr.clear()
+	if course_hud != null:
+		course_hud.visible = false
+	if course_has_saved_apas:
+		obs_brake_on = course_saved_apas
+		course_has_saved_apas = false
+		if btn_obs_hud != null:
+			btn_obs_hud.text = I18n.t("apas_on") if obs_brake_on else I18n.t("apas_off")
+
+func _on_course_finished() -> void:
+	course_last_result = course_mgr.get_result()
+	var cid := str(course_last_result.get("course_id", ""))
+	var failed := (str(course_last_result.get("status", "")) == "failed")
+	if cid != "":
+		Database.record_course_result(cid, float(course_last_result.get("final_time", 0.0)), int(course_last_result.get("stars", 0)), failed)
+	if course_hud != null:
+		course_hud.visible = false
+	_show_modal("course_result")
 
 func _toggle_collision_debug() -> void:
 	col_debug_active = not col_debug_active

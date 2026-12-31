@@ -330,3 +330,39 @@ func export_all_csv() -> String:
 		])
 	f.close()
 	return path
+
+func get_course_best(course_id: String, pilot_name: String = "") -> Dictionary:
+	var nm := pilot_name if pilot_name != "" else active_pilot
+	var prof := get_profile(nm)
+	if prof.is_empty():
+		return {}
+	var courses: Dictionary = prof.get("courses", {})
+	if not courses.has(course_id):
+		return {}
+	return (courses[course_id] as Dictionary).duplicate(true)
+
+func record_course_result(course_id: String, final_time: float, stars: int, failed: bool = false, pilot_name: String = "") -> Dictionary:
+	var nm := pilot_name if pilot_name != "" else active_pilot
+	if nm == "":
+		return {}
+	var pilots: Dictionary = data["pilots"]
+	if not pilots.has(nm):
+		select_or_create_pilot(nm)
+	var prof: Dictionary = pilots[nm]
+	if not prof.has("courses") or not (prof["courses"] is Dictionary):
+		prof["courses"] = {}
+	var courses: Dictionary = prof["courses"]
+	var cur: Dictionary = courses.get(course_id, {"best_time": -1.0, "best_stars": 0, "attempts": 0, "crashes": 0})
+	cur["attempts"] = int(cur.get("attempts", 0)) + 1
+	if failed:
+		cur["crashes"] = int(cur.get("crashes", 0)) + 1
+	else:
+		var prev_best := float(cur.get("best_time", -1.0))
+		if prev_best < 0.0 or final_time < prev_best:
+			cur["best_time"] = final_time
+		if stars > int(cur.get("best_stars", 0)):
+			cur["best_stars"] = stars
+	courses[course_id] = cur
+	prof["last_active"] = _now_str()
+	save_db()
+	return cur.duplicate(true)

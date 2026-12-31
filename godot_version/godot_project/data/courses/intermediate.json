@@ -1,0 +1,28 @@
+{
+  "id": "intermediate",
+  "name": {
+    "fr": "Intermédiaire — Technique",
+    "en": "Intermediate — Technical",
+    "ar": "متوسط — تقني"
+  },
+  "desc": {
+    "fr": "Anneaux variés, slalom entre poteaux, tunnel d'arches et barres dessus/dessous.",
+    "en": "Varied rings, pole slalom, arch tunnel and over/under bars.",
+    "ar": "حلقات متنوعة وتعرج بين الأعمدة ونفق وعوارض فوق وتحت."
+  },
+  "apas_default": true,
+  "spawn": [350.0, 3.5, 128.0],
+  "spawn_yaw_deg": 180.0,
+  "star_times": [48.0, 68.0, 95.0],
+  "obstacles": [
+    {"id": "start", "type": "start", "pos": [350.0, 0.0, 136.0], "yaw_deg": 180.0, "width": 7.5, "height": 5.8},
+    {"id": "r1", "type": "ring", "pos": [350.0, 4.8, 152.0], "yaw_deg": 180.0, "radius": 3.2, "thickness": 0.35},
+    {"id": "s1", "type": "slalom", "pos": [346.0, 0.0, 166.0], "yaw_deg": 180.0, "height": 8.0, "side": "right"},
+    {"id": "s2", "type": "slalom", "pos": [356.0, 0.0, 178.0], "yaw_deg": 180.0, "height": 8.0, "side": "left"},
+    {"id": "b1", "type": "bar", "pos": [354.0, 0.0, 192.0], "yaw_deg": 180.0, "width": 7.0, "bar_height": 5.2, "rule": "under"},
+    {"id": "t1", "type": "tunnel", "pos": [368.0, 0.0, 200.0], "yaw_deg": 90.0, "width": 5.2, "height": 4.8, "arches": 4, "spacing": 3.5},
+    {"id": "b2", "type": "bar", "pos": [390.0, 0.0, 200.0], "yaw_deg": 90.0, "width": 7.0, "bar_height": 3.0, "rule": "over"},
+    {"id": "r2", "type": "ring", "pos": [404.0, 6.2, 200.0], "yaw_deg": 90.0, "radius": 3.0, "thickness": 0.35},
+    {"id": "finish", "type": "finish", "pos": [420.0, 0.0, 200.0], "yaw_deg": 90.0, "width": 7.5, "height": 5.8}
+  ]
+}

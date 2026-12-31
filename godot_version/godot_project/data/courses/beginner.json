@@ -1,0 +1,26 @@
+{
+  "id": "beginner",
+  "name": {
+    "fr": "Débutant — Ligne fluide",
+    "en": "Beginner — Smooth Line",
+    "ar": "مبتدئ — مسار سلس"
+  },
+  "desc": {
+    "fr": "Anneaux larges et bas, portes ouvertes, virages doux et atterrissage de précision.",
+    "en": "Wide low rings, open gates, gentle turns and precision landing.",
+    "ar": "حلقات واسعة ومنخفضة وبوابات مفتوحة وهبوط دقيق."
+  },
+  "apas_default": true,
+  "spawn": [350.0, 3.0, 92.0],
+  "spawn_yaw_deg": 180.0,
+  "star_times": [35.0, 50.0, 75.0],
+  "obstacles": [
+    {"id": "start", "type": "start", "pos": [350.0, 0.0, 100.0], "yaw_deg": 180.0, "width": 9.0, "height": 6.5},
+    {"id": "g1", "type": "gate", "pos": [350.0, 0.0, 118.0], "yaw_deg": 180.0, "width": 8.0, "height": 6.0},
+    {"id": "r1", "type": "ring", "pos": [352.0, 4.5, 138.0], "yaw_deg": 175.0, "radius": 4.2, "thickness": 0.4},
+    {"id": "r2", "type": "ring", "pos": [360.0, 5.0, 158.0], "yaw_deg": 150.0, "radius": 4.2, "thickness": 0.4},
+    {"id": "g2", "type": "gate", "pos": [376.0, 0.0, 170.0], "yaw_deg": 115.0, "width": 8.0, "height": 6.0},
+    {"id": "pad", "type": "landing_pad", "pos": [392.0, 0.0, 170.0], "yaw_deg": 90.0, "radius": 3.4},
+    {"id": "finish", "type": "finish", "pos": [406.0, 0.0, 170.0], "yaw_deg": 90.0, "width": 9.0, "height": 6.5}
+  ]
+}
