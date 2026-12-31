@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3msaw"]
+albedo_color = Color(0.36, 0.38, 0.41, 1)
+roughness = 0.94
+
+[sub_resource type="BoxMesh" id="BoxMesh_ljs1r"]
+size = Vector3(22, 26, 14)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8pfog"]
+albedo_color = Color(0.68, 0.86, 0.98, 1)
+metallic = 0.1
+roughness = 0.12
+
+[sub_resource type="BoxMesh" id="BoxMesh_qvab1"]
+size = Vector3(5.5, 25, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g78sg"]
+size = Vector3(22, 26, 14.5)
+
+[node name="WaterfallCliff" type="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 315, 0, -215)
+
+[node name="@MeshInstance3D@1143" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13, 0)
+material_override = SubResource("StandardMaterial3D_3msaw")
+visibility_range_end = 680.0
+mesh = SubResource("BoxMesh_ljs1r")
+
+[node name="@MeshInstance3D@1144" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.5, 7.2)
+material_override = SubResource("StandardMaterial3D_8pfog")
+visibility_range_end = 560.0
+mesh = SubResource("BoxMesh_qvab1")
+
+[node name="@StaticBody3D@1146" type="StaticBody3D" parent="."]
+
+[node name="@CollisionShape3D@1145" type="CollisionShape3D" parent="@StaticBody3D@1146"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13, 0)
+shape = SubResource("BoxShape3D_g78sg")

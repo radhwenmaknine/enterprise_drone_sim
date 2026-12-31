@@ -1,0 +1,15 @@
+{
+  "version": "1.0",
+  "badges": [
+    {"id": "first_solo", "icon": "🕊️", "cond": "ex_hover", "name": {"en": "First Solo Hover", "fr": "Premier stationnaire", "ar": "أول ثبات منفرد"}},
+    {"id": "theory_ace", "icon": "🎓", "cond": "m1_theory", "name": {"en": "Certified Theorist", "fr": "Théoricien certifié", "ar": "خبير نظري"}},
+    {"id": "preflight_pro", "icon": "📋", "cond": "preflight", "name": {"en": "Safety First", "fr": "Sécurité d'abord", "ar": "السلامة أولاً"}},
+    {"id": "precision_master", "icon": "🎯", "cond": "ex_precision", "name": {"en": "Pinpoint Touchdown", "fr": "Atterrissage chirurgical", "ar": "هبوط دقيق"}},
+    {"id": "acro_smooth", "icon": "∞", "cond": "ex_figure8", "name": {"en": "Figure-8 Maestro", "fr": "Maître du Huit", "ar": "إتقان مسار 8"}},
+    {"id": "atti_survivor", "icon": "🧭", "cond": "em_gps", "name": {"en": "ATTI Survivor", "fr": "Survivant ATTI", "ar": "بطل ATTI"}},
+    {"id": "airspace_guard", "icon": "🚁", "cond": "em_aircraft", "name": {"en": "Airspace Guardian", "fr": "Gardien du ciel", "ar": "حارس المجال الجوي"}},
+    {"id": "ir_specialist", "icon": "🔥", "cond": "sp_thermal", "name": {"en": "Thermal Diagnostician", "fr": "Expert Thermographie", "ar": "أخصائي حراري"}},
+    {"id": "sar_hero", "icon": "🛟", "cond": "sp_sar", "name": {"en": "Night SAR Rescuer", "fr": "Sauveteur SAR", "ar": "منقذ ليلي"}},
+    {"id": "school_grad", "icon": "🏅", "cond": "m5_special", "name": {"en": "School Graduate", "fr": "Diplômé Simulateur", "ar": "خريج الأكاديمية"}}
+  ]
+}

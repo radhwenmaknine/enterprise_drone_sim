@@ -1,0 +1,86 @@
+[gd_scene load_steps=10 format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8lhac"]
+albedo_color = Color(0.48, 0.5, 0.54, 1)
+metallic = 0.6
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_0432p"]
+size = Vector3(4.5, 5.2, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nsx8p"]
+size = Vector3(4.5, 5.2, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lw5ea"]
+size = Vector3(4.5, 5.2, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yg2fr"]
+albedo_color = Color(0.72, 0.74, 0.76, 1)
+metallic = 0.85
+roughness = 0.3
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_q8olp"]
+top_radius = 0.35
+bottom_radius = 0.35
+height = 28.0
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_52gah"]
+top_radius = 0.35
+bottom_radius = 0.35
+height = 28.0
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3xdhn"]
+top_radius = 0.35
+bottom_radius = 0.35
+height = 28.0
+radial_segments = 10
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jbve3"]
+size = Vector3(4.6, 5.5, 28)
+
+[node name="PipeRack" type="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -185, 0, 92)
+
+[node name="@MeshInstance3D@1109" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, -12)
+material_override = SubResource("StandardMaterial3D_8lhac")
+visibility_range_end = 360.0
+mesh = SubResource("BoxMesh_0432p")
+
+[node name="@MeshInstance3D@1110" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+material_override = SubResource("StandardMaterial3D_8lhac")
+visibility_range_end = 360.0
+mesh = SubResource("BoxMesh_nsx8p")
+
+[node name="@MeshInstance3D@1111" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 12)
+material_override = SubResource("StandardMaterial3D_8lhac")
+visibility_range_end = 360.0
+mesh = SubResource("BoxMesh_lw5ea")
+
+[node name="@MeshInstance3D@1112" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, -1.4, 4.8, 0)
+material_override = SubResource("StandardMaterial3D_yg2fr")
+visibility_range_end = 380.0
+mesh = SubResource("CylinderMesh_q8olp")
+
+[node name="@MeshInstance3D@1113" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 4.8, 0)
+material_override = SubResource("StandardMaterial3D_yg2fr")
+visibility_range_end = 380.0
+mesh = SubResource("CylinderMesh_52gah")
+
+[node name="@MeshInstance3D@1114" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 1.4, 4.8, 0)
+material_override = SubResource("StandardMaterial3D_yg2fr")
+visibility_range_end = 380.0
+mesh = SubResource("CylinderMesh_3xdhn")
+
+[node name="@StaticBody3D@1116" type="StaticBody3D" parent="."]
+
+[node name="@CollisionShape3D@1115" type="CollisionShape3D" parent="@StaticBody3D@1116"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, 0)
+shape = SubResource("BoxShape3D_jbve3")

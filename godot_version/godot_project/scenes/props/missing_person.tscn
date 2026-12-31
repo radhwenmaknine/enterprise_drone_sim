@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x4nlx"]
+albedo_color = Color(0.96, 0.58, 0.12, 1)
+roughness = 0.75
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_vc2xx"]
+top_radius = 0.25
+bottom_radius = 0.28
+height = 1.2
+radial_segments = 10
+
+[node name="MissingPerson" type="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 182, 1.30288, 78)
+
+[node name="@MeshInstance3D@1176" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.921061, 0.389418, -1.7022e-08, 0, -4.37114e-08, -1, -0.389418, 0.921061, -4.02609e-08, 0, 0.28, 0)
+material_override = SubResource("StandardMaterial3D_x4nlx")
+cast_shadow = 0
+visibility_range_end = 240.0
+mesh = SubResource("CylinderMesh_vc2xx")

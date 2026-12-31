@@ -1,0 +1,125 @@
+{
+  "version": "1.0",
+  "modules": [
+    {
+      "id": "m1_theory",
+      "order": 1,
+      "icon": "📘",
+      "duration_min": 45,
+      "prerequisites": [],
+      "pass_criteria": {"exam_min_pct": 75, "lessons_read": 7},
+      "title": {
+        "en": "Module 1 · Theory & Regulation",
+        "fr": "Module 1 · Théorie & Réglementation",
+        "ar": "الوحدة 1 · النظرية والتشريعات"
+      },
+      "objectives": {
+        "en": "Master airspace rules, weather, aerodynamics, LiPo/Li-ion battery safety, human factors, and privacy before flying.",
+        "fr": "Maîtriser réglementation, espace aérien, météo, aérodynamique, batteries, facteurs humains et vie privée avant le vol.",
+        "ar": "إتقان القوانين والمجال الجوي والطقس والديناميكا الهوائية وسلامة البطاريات والعوامل البشرية والخصوصية قبل الطيران."
+      },
+      "criteria_text": {
+        "en": "Read all 7 lessons + pass mock exam ≥ 75%",
+        "fr": "Lire les 7 leçons + réussir l'examen blanc ≥ 75 %",
+        "ar": "قراءة الدروس الـ7 + اجتياز الاختبار التجريبي ≥ 75%"
+      },
+      "items": ["regulation", "airspace", "weather", "aerodynamics", "batteries", "human_factors", "privacy"]
+    },
+    {
+      "id": "m2_basics",
+      "order": 2,
+      "icon": "🎮",
+      "duration_min": 40,
+      "prerequisites": ["m1_theory"],
+      "pass_criteria": {"min_score": 70, "exercises_passed": 3},
+      "title": {
+        "en": "Module 2 · First Controls & Preflight",
+        "fr": "Module 2 · Prise en main & Pré-vol",
+        "ar": "الوحدة 2 · أساسيات التحكم وما قبل الإقلاع"
+      },
+      "objectives": {
+        "en": "Perform interactive pre-flight inspection, complete checklists, hover steadily, fly a square, and land accurately.",
+        "fr": "Réaliser l'inspection pré-vol interactive, les check-lists, le stationnaire stable, le carré et l'atterrissage de précision.",
+        "ar": "إجراء الفحص التفاعلي وقوائم التحقق والثبات والمربع والهبوط الدقيق."
+      },
+      "criteria_text": {
+        "en": "Preflight inspection + pass Hover, Square & Precision Landing (≥ 70/100)",
+        "fr": "Inspection pré-vol + valider Stationnaire, Carré & Atterrissage précis (≥ 70/100)",
+        "ar": "الفحص القبلي + اجتياز الثبات والمربع والهبوط الدقيق (≥ 70/100)"
+      },
+      "items": ["ex_hover", "ex_square", "ex_precision"]
+    },
+    {
+      "id": "m3_mastery",
+      "order": 3,
+      "icon": "🧭",
+      "duration_min": 60,
+      "prerequisites": ["m2_basics"],
+      "pass_criteria": {"min_score": 75, "exercises_passed": 5},
+      "title": {
+        "en": "Module 3 · Flight Mastery (VLOS & FPV)",
+        "fr": "Module 3 · Maîtrise du vol (VLOS & FPV)",
+        "ar": "الوحدة 3 · إتقان الطيران (بالنظر والكاميرا)"
+      },
+      "objectives": {
+        "en": "Execute coordinated circles, figure-8 trajectories, nose-in orientation, visual line-of-sight and camera-only flights.",
+        "fr": "Réaliser cercles coordonnés, figures en huit, vol nez vers le pilote, vol à vue (VLOS) et vol à la caméra (FPV).",
+        "ar": "تنفيذ الدوائر ومسار الرقم 8 والطيران المواجه والطيران بالنظر وبالكاميرا."
+      },
+      "criteria_text": {
+        "en": "Pass Circle, Figure-8, Nose-In, VLOS & FPV (≥ 75/100)",
+        "fr": "Valider Cercle, Huit, Nez vers pilote, Vol à vue & FPV (≥ 75/100)",
+        "ar": "اجتياز الدائرة و8 والطيران المواجه وبالنظر والكاميرا (≥ 75/100)"
+      },
+      "items": ["ex_circle", "ex_figure8", "ex_nosein", "ex_vlos", "ex_fpv"]
+    },
+    {
+      "id": "m4_emergency",
+      "order": 4,
+      "icon": "🚨",
+      "duration_min": 50,
+      "prerequisites": ["m3_mastery"],
+      "pass_criteria": {"min_score": 75, "exercises_passed": 5},
+      "title": {
+        "en": "Module 4 · Emergency Situations",
+        "fr": "Module 4 · Situations d'urgence",
+        "ar": "الوحدة 4 · حالات الطوارئ"
+      },
+      "objectives": {
+        "en": "React calmly to GPS loss (ATTI), radio link loss, low battery, motor failure, and manned aircraft intrusion.",
+        "fr": "Réagir avec sang-froid : perte GPS (ATTI), perte de liaison, batterie faible, panne moteur et intrusion d'aéronef.",
+        "ar": "التعامل بهدوء مع فقدان GPS والإشارة وانخفاض البطارية وعطل المحرك واقتراب طائرة مأهولة."
+      },
+      "criteria_text": {
+        "en": "Pass all 5 emergency drills with zero eliminatory faults (≥ 75/100)",
+        "fr": "Valider les 5 urgences sans faute éliminatoire (≥ 75/100)",
+        "ar": "اجتياز جميع تمارين الطوارئ الـ5 دون أخطاء إقصائية (≥ 75/100)"
+      },
+      "items": ["em_gps", "em_link", "em_batt", "em_motor", "em_aircraft"]
+    },
+    {
+      "id": "m5_special",
+      "order": 5,
+      "icon": "🏭",
+      "duration_min": 75,
+      "prerequisites": ["m4_emergency"],
+      "pass_criteria": {"min_score": 80, "exercises_passed": 4},
+      "title": {
+        "en": "Module 5 · Enterprise Specializations",
+        "fr": "Module 5 · Spécialisations métier",
+        "ar": "الوحدة 5 · التخصصات المهنية"
+      },
+      "objectives": {
+        "en": "Deliver real enterprise missions: structural inspection, IR thermography, photogrammetry mapping, and search & rescue.",
+        "fr": "Mener des missions professionnelles : inspection structurelle, thermographie IR, cartographie et recherche & sauvetage.",
+        "ar": "تنفيذ مهام احترافية: الفحص الهيكلي، التصوير الحراري، المسح والخرائط، والبحث والإنقاذ."
+      },
+      "criteria_text": {
+        "en": "Pass all 4 specializations (≥ 80/100) to unlock Simulator Attestation",
+        "fr": "Valider les 4 spécialisations (≥ 80/100) pour débloquer l'Attestation",
+        "ar": "اجتياز التخصصات الـ4 (≥ 80/100) للحصول على شهادة التدريب"
+      },
+      "items": ["sp_inspect", "sp_thermal", "sp_mapping", "sp_sar"]
+    }
+  ]
+}

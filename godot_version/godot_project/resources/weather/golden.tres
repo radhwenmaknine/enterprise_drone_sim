@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="WeatherPreset" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/weather_preset.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "golden"
+display_name = "Golden Hour"
+sun_pitch_deg = -11.0
+sun_yaw_deg = 120.0
+sun_color = Color(1, 0.7, 0.4, 1)
+sun_energy = 1.85
+rim_color = Color(0.55, 0.78, 1, 1)
+rim_energy = 0.46
+sky_top_col = Color(0.18, 0.36, 0.72, 1)
+sky_horizon_col = Color(0.92, 0.58, 0.34, 1)
+ground_col = Color(0.24, 0.18, 0.12, 1)
+cloud_tint = Color(1, 0.78, 0.58, 1)
+rayleigh_color = Color(0.28, 0.46, 0.78, 1)
+mie_color = Color(1, 0.65, 0.34, 1)
+turbidity = 6.8
+mie_coeff = 0.016
+sky_energy = 1.1
+cloud_coverage = 0.48
+show_stars = false
+fog_color = Color(0.92, 0.66, 0.46, 1)
+fog_density = 0.0024
+vol_fog_density = 0.0018
+exposure = 1.06
+rain_amount = 0.0
+snow_amount = 0.0
+thunder_rate = 0.0
+wind_hint = 3.0

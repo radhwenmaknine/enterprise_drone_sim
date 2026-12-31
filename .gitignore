@@ -1,0 +1,41 @@
+# Godot 4 cache & imports
+**/.godot/
+**/.import/
+*.translation
+
+# Python caches
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+# Logs & temp exports
+*.log
+**/logs/
+**/export/
+**/exports/
+**/builds/
+
+# Private RC hardware profiles & backups (never version real serials)
+rc_bridge/profiles/
+
+# Secrets & certificates
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Large portable binaries & installers (exceed GitHub limits)
+godot_version/tools/godot/
+web_version/tools/node/
+godot_version/redist/
+godot_version/godot_project/tools/rcplus_xbox.exe
+
+# Temporary test scripts
+godot_version/godot_project/tests/_tmp_*.gd
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store

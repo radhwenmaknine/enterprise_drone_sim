@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RcProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rc_profile.gd" id="1_rcp"]
+
+[resource]
+script = ExtResource("1_rcp")
+id = "dji_rc"
+model_code = "RM330"
+display_name = "DJI RC"
+app_style = "fly"
+body_color = Color(0.75, 0.78, 0.81, 1)
+accent_color = Color(0.11, 0.64, 0.94, 1)
+grip_color = Color(0.45, 0.49, 0.54, 1)
+chassis_size = Vector2(730, 228)
+screen_size = Vector2(286, 152)
+screen_desc = "5.5\" 1080p · 700 nits (Antennes internes, pas de HDMI)"
+has_external_antennas = false
+has_phone_clamp = false
+flight_mode_labels = PackedStringArray("C", "N", "S")
+separate_pause_rth = false
+has_5d_button = false
+has_back_button = false
+has_confirm_c3 = false
+has_fn_button = false
+has_photo_video_toggle = false
+has_right_zoom_dial = true
+has_separate_rec_shutter = true
+has_shoulder_bank_lr = false
+rear_custom_buttons = PackedStringArray("C1", "C2")
+ports_list = PackedStringArray("USB-C", "microSD")
+manual_notes = "C1/C2 situés au dos sur le boîtier réel ; regroupés en bas de l'encart tactile pour accès souris."

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RcProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rc_profile.gd" id="1_rcp"]
+
+[resource]
+script = ExtResource("1_rcp")
+id = "rcpro"
+model_code = "RM510B"
+display_name = "DJI RC Pro Enterprise"
+app_style = "pilot2"
+body_color = Color(0.13, 0.15, 0.18, 1)
+accent_color = Color(0.98, 0.50, 0.14, 1)
+grip_color = Color(0.08, 0.09, 0.11, 1)
+chassis_size = Vector2(760, 236)
+screen_size = Vector2(292, 156)
+screen_desc = "5.5\" 1080p · 1000 nits · DJI Pilot 2"
+has_external_antennas = true
+has_phone_clamp = false
+flight_mode_labels = PackedStringArray("F", "N", "S")
+separate_pause_rth = true
+has_5d_button = true
+has_back_button = true
+has_confirm_c3 = true
+has_fn_button = false
+has_photo_video_toggle = false
+has_right_zoom_dial = true
+has_separate_rec_shutter = true
+has_shoulder_bank_lr = false
+rear_custom_buttons = PackedStringArray("C1", "C2")
+ports_list = PackedStringArray("Mini-HDMI", "USB-C", "microSD")
+manual_notes = "Modes F/N/S selon le manuel RM510B ; C1/C2 arrière affichés dans l'encart raccourcis."

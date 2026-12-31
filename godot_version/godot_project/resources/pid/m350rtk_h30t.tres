@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="PidProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/pid_profile.gd" id="1_pid"]
+
+[resource]
+script = ExtResource("1_pid")
+profile_id = "m350rtk_h30t"
+display_name = "Matrice 350 RTK · H30T"
+kp_pos = 0.60
+ki_pos = 0.06
+kd_pos = 0.35
+kp_vel = 2.02
+ki_vel = 0.27
+kd_vel = 0.25
+brake_gain = 2.58
+kp_alt_pos = 1.02
+kp_alt_vel = 4.15
+ki_alt_vel = 0.88
+kd_alt_vel = 0.29
+kp_att = 4.95
+kd_att = 0.18
+kp_rate = 2.15
+ki_rate = 0.16
+kd_rate = 0.125
+d_lpf_hz = 12.5
+tau_motor_up = 0.054
+tau_motor_down = 0.086
+idle_omega_ratio = 0.14
+max_omega = 900.0
+cine_scale = 0.70
+normal_scale = 1.00
+sport_scale = 1.20
+max_h_cine = 6.0
+max_ascent_cine = 2.5
+max_descent_cine = 2.0
+max_tilt_cine_deg = 14.0
+max_h_normal = 17.0
+max_ascent_normal = 6.0
+max_descent_normal = 5.0
+max_tilt_normal_deg = 28.0
+max_h_sport = 23.0
+max_ascent_sport = 6.0
+max_descent_sport = 5.0
+max_tilt_sport_deg = 35.0
+manual_verified = false
+notes = "M350 RTK + Zenmuse H30T (0.920 kg payload). Heavier front turret inertia compensation."

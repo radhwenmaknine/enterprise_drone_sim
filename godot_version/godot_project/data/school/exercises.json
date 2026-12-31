@@ -1,0 +1,191 @@
+{
+  "version": "1.0",
+  "exercises": [
+    {
+      "id": "ex_hover", "module": "m2_basics", "category": "basics", "mode": "vlos",
+      "drone": "mavic3t", "scenario": "helipad", "tod": "day", "weather": "clear", "wind": 1.5, "flight_mode": "normal",
+      "time_sec": 90, "min_score": 70, "demo": "hover", "emergency": "", "remedial": "l1_hover",
+      "title": {"en": "Steady Hover Check", "fr": "Stationnaire stable", "ar": "الثبات في الجو"},
+      "desc": {"en": "Take off to 5m AGL and keep the drone within 2.5m of the helipad center for 8s, then land gently.", "fr": "Décollez à 5m AGL, tenez le stationnaire dans un rayon de 2.5m pendant 8s, puis posez en douceur.", "ar": "أقلع إلى 5م واثبت ضمن دائرة 2.5م لمدة 8 ثوانٍ ثم اهبط بلطف."},
+      "voice_intro": {"en": "Watch the demonstration, then take off to five meters and hold a steady hover above the helipad.", "fr": "Observez la démonstration, puis décollez à cinq mètres et maintenez un stationnaire stable au-dessus de l'héliport.", "ar": "شاهد العرض التوضيحي ثم أقلع إلى خمسة أمتار واثبت بهدوء فوق المهبط."},
+      "gates": [{"x": 0, "y": 5, "z": 0, "r": 4.5, "hold_sec": 8}],
+      "elim_faults": ["CRASH", "NFZ_BREACH"]
+    },
+    {
+      "id": "ex_square", "module": "m2_basics", "category": "basics", "mode": "vlos",
+      "drone": "mavic3t", "scenario": "helipad", "tod": "day", "weather": "clear", "wind": 2.0, "flight_mode": "normal",
+      "time_sec": 120, "min_score": 70, "demo": "square", "emergency": "", "remedial": "ex_hover",
+      "title": {"en": "Square Circuit (VLOS)", "fr": "Circuit carré (VLOS)", "ar": "مسار المربع (بالنظر)"},
+      "desc": {"en": "Fly smoothly through all 4 square corners at 8m AGL keeping constant speed and heading.", "fr": "Traversez proprement les 4 sommets du carré à 8m AGL à vitesse constante.", "ar": "اعبر الزوايا الأربع للمربع على ارتفاع 8م بسرعة ثابتة."},
+      "voice_intro": {"en": "Fly the four corners of the square at eight meters altitude using gentle stick inputs.", "fr": "Passez les quatre coins du carré à huit mètres avec des commandes souples.", "ar": "اعبر زوايا المربع الأربع على ارتفاع ثمانية أمتار بحركات لطيفة."},
+      "gates": [{"x": -18, "y": 8, "z": -18, "r": 5.5}, {"x": 18, "y": 8, "z": -18, "r": 5.5}, {"x": 18, "y": 8, "z": 18, "r": 5.5}, {"x": -18, "y": 8, "z": 18, "r": 5.5}],
+      "elim_faults": ["CRASH", "NFZ_BREACH"]
+    },
+    {
+      "id": "ex_precision", "module": "m2_basics", "category": "basics", "mode": "vlos",
+      "drone": "mavic3t", "scenario": "helipad", "tod": "day", "weather": "clear", "wind": 2.5, "flight_mode": "cine",
+      "time_sec": 110, "min_score": 70, "demo": "precision", "emergency": "", "remedial": "ex_hover",
+      "title": {"en": "Precision Landing (<1.8m)", "fr": "Atterrissage de précision (<1.8m)", "ar": "الهبوط الدقيق (<1.8م)"},
+      "desc": {"en": "Climb to 12m, shift 20m south, return gently and touch down within 1.8m of the H center.", "fr": "Montez à 12m, décalez de 20m au sud, revenez et posez à moins de 1.8m du centre H.", "ar": "اصعد إلى 12م وتحرك 20م جنوباً ثم عد واهبط ضمن 1.8م من مركز المهبط."},
+      "voice_intro": {"en": "Descend vertically and align the drone right over the H center before touchdown.", "fr": "Descendez verticalement en alignant parfaitement le drone au centre du H.", "ar": "اهبط عمودياً مع محاذاة الطائرة تماماً فوق مركز المهبط."},
+      "gates": [{"x": 0, "y": 12, "z": 20, "r": 6.0}],
+      "land_r": 1.8,
+      "elim_faults": ["CRASH"]
+    },
+    {
+      "id": "ex_circle", "module": "m3_mastery", "category": "mastery", "mode": "vlos",
+      "drone": "mavic3t", "scenario": "helipad", "tod": "golden", "weather": "clear", "wind": 3.0, "flight_mode": "normal",
+      "time_sec": 140, "min_score": 75, "demo": "circle", "emergency": "", "remedial": "ex_square",
+      "title": {"en": "Coordinated Circle", "fr": "Cercle coordonné", "ar": "الدائرة المتناسقة"},
+      "desc": {"en": "Complete a smooth 360° circle around the helipad at 10m AGL passing 6 checkpoints.", "fr": "Bouclez un cercle fluide de 360° autour de l'héliport à 10m AGL (6 balises).", "ar": "أكمل دائرة سلسة حول المهبط على ارتفاع 10م عبر 6 نقاط."},
+      "voice_intro": {"en": "Combine roll and yaw smoothly to fly a round circle at ten meters.", "fr": "Combinez roulis et lacet en douceur pour décrire un cercle régulier à dix mètres.", "ar": "امزج الدوران والانحراف بسلاسة لرسم دائرة منتظمة على ارتفاع عشرة أمتار."},
+      "gates": [{"x": 20, "y": 10, "z": 0, "r": 5.5}, {"x": 10, "y": 10, "z": -17, "r": 5.5}, {"x": -10, "y": 10, "z": -17, "r": 5.5}, {"x": -20, "y": 10, "z": 0, "r": 5.5}, {"x": -10, "y": 10, "z": 17, "r": 5.5}, {"x": 10, "y": 10, "z": 17, "r": 5.5}],
+      "elim_faults": ["CRASH", "NFZ_BREACH"]
+    },
+    {
+      "id": "ex_figure8", "module": "m3_mastery", "category": "mastery", "mode": "vlos",
+      "drone": "mavic3t", "scenario": "helipad", "tod": "day", "weather": "clear", "wind": 3.0, "flight_mode": "normal",
+      "time_sec": 160, "min_score": 75, "demo": "figure8", "emergency": "", "remedial": "ex_circle",
+      "title": {"en": "Horizontal Figure-8", "fr": "Figure en huit", "ar": "مسار الرقم 8"},
+      "desc": {"en": "Trace a symmetric figure-8 crossing over the helipad at 10m AGL.", "fr": "Tracez un huit symétrique en croisant au-dessus de l'héliport à 10m AGL.", "ar": "ارسم مسار رقم 8 متماثلاً مع العبور فوق المهبط على ارتفاع 10م."},
+      "voice_intro": {"en": "Fly the figure eight pattern symmetrically, maintaining ten meters altitude across the center.", "fr": "Réalisez le huit de façon symétrique en gardant dix mètres au passage central.", "ar": "نفّذ مسار الرقم 8 بتماثل مع الحفاظ على ارتفاع عشرة أمتار."},
+      "gates": [{"x": -20, "y": 10, "z": -12, "r": 6.0}, {"x": -20, "y": 10, "z": 12, "r": 6.0}, {"x": 0, "y": 10, "z": 0, "r": 6.0}, {"x": 20, "y": 10, "z": -12, "r": 6.0}, {"x": 20, "y": 10, "z": 12, "r": 6.0}],
+      "elim_faults": ["CRASH", "NFZ_BREACH"]
+    },
+    {
+      "id": "ex_nosein", "module": "m3_mastery", "category": "mastery", "mode": "vlos",
+      "drone": "mavic3t", "scenario": "helipad", "tod": "day", "weather": "clear", "wind": 2.5, "flight_mode": "cine",
+      "time_sec": 130, "min_score": 75, "demo": "nosein", "emergency": "", "remedial": "ex_hover",
+      "title": {"en": "Nose-In Orientation", "fr": "Vol nez vers le pilote", "ar": "الطيران المواجه للطيار"},
+      "desc": {"en": "Rotate 180° nose toward you and pass left/right checkpoints without reversing roll inputs.", "fr": "Tournez le nez à 180° vers vous et validez gauche/droite sans inverser le roulis.", "ar": "أدر مقدمة الطائرة 180° نحوك واعبر اليسار واليمين دون عكس التحكم."},
+      "voice_intro": {"en": "Turn the nose toward yourself. Remember: roll inputs appear mirrored when flying nose-in.", "fr": "Orientez le nez vers vous. Attention : les déplacements latéraux sont inversés visuellement.", "ar": "وجّه المقدمة نحوك وتذكر أن الحركة الجانبية تظهر معكوسة بصرياً."},
+      "gates": [{"x": -14, "y": 7, "z": -18, "r": 5.5}, {"x": 14, "y": 7, "z": -18, "r": 5.5}, {"x": 0, "y": 7, "z": -8, "r": 5.5}],
+      "elim_faults": ["CRASH"]
+    },
+    {
+      "id": "ex_vlos", "module": "m3_mastery", "category": "mastery", "mode": "vlos",
+      "drone": "mavic3t", "scenario": "helipad", "tod": "day", "weather": "clear", "wind": 3.5, "flight_mode": "normal",
+      "time_sec": 150, "min_score": 75, "demo": "square", "emergency": "", "remedial": "ex_square",
+      "title": {"en": "VLOS Circuit (Chase View)", "fr": "Vol à vue (VLOS)", "ar": "الطيران بالنظر (VLOS)"},
+      "desc": {"en": "Fly 3 visual gates while staying inside direct line-of-sight range (<60m) and return home.", "fr": "Passez 3 portes à vue (<60m) en surveillant l'orientation du drone, puis revenez.", "ar": "اعبر 3 بوابات ضمن مدى الرؤية المباشرة (<60م) ثم عد."},
+      "voice_intro": {"en": "Keep the aircraft in direct visual line of sight and pass all three markers.", "fr": "Gardez toujours le drone en vue directe et franchissez les trois balises.", "ar": "حافظ على رؤية الطائرة مباشرة واعبر العلامات الثلاث."},
+      "gates": [{"x": 0, "y": 14, "z": -36, "r": 7.0}, {"x": 28, "y": 14, "z": -24, "r": 7.0}, {"x": -22, "y": 14, "z": -20, "r": 7.0}],
+      "land_r": 4.0,
+      "elim_faults": ["CRASH", "NFZ_BREACH"]
+    },
+    {
+      "id": "ex_fpv", "module": "m3_mastery", "category": "mastery", "mode": "fpv",
+      "drone": "mavic3t", "scenario": "helipad", "tod": "golden", "weather": "clear", "wind": 3.0, "flight_mode": "normal",
+      "time_sec": 150, "min_score": 75, "demo": "circle", "emergency": "", "remedial": "ex_vlos",
+      "title": {"en": "Camera-Only Flight (FPV)", "fr": "Vol à la caméra (FPV)", "ar": "الطيران بالكاميرا (FPV)"},
+      "desc": {"en": "Fly purely using the FPV camera feed and telemetry instruments to clear 3 sky gates.", "fr": "Pilotez uniquement à la caméra FPV et aux instruments pour franchir 3 portes.", "ar": "قد الطائرة عبر الكاميرا وأجهزة القياس فقط لعبور 3 بوابات."},
+      "voice_intro": {"en": "Switching to FPV camera view. Use the pitch ladder and home arrow to navigate.", "fr": "Passage en vue caméra FPV. Utilisez l'horizon artificiel et la flèche base.", "ar": "تم التحول إلى كاميرا FPV. استخدم مؤشر الأفق وسهم القاعدة."},
+      "gates": [{"x": 0, "y": 12, "z": -30, "r": 7.0}, {"x": 24, "y": 16, "z": -45, "r": 7.5}, {"x": 0, "y": 12, "z": -16, "r": 7.0}],
+      "elim_faults": ["CRASH", "NFZ_BREACH"]
+    },
+    {
+      "id": "em_gps", "module": "m4_emergency", "category": "emergency", "mode": "vlos",
+      "drone": "mavic3t", "scenario": "helipad", "tod": "overcast", "weather": "clear", "wind": 6.5, "flight_mode": "atti",
+      "time_sec": 150, "min_score": 75, "demo": "hover", "emergency": "gps_loss", "remedial": "l10_atti",
+      "title": {"en": "Emergency · GPS Loss (ATTI)", "fr": "Urgence · Perte GPS (ATTI)", "ar": "طوارئ · فقدان GPS (ATTI)"},
+      "desc": {"en": "GPS fails in flight! Stabilize wind drift manually in ATTI and land safely on the helipad.", "fr": "Perte GPS en vol ! Compensez la dérive au vent en mode ATTI et posez en sécurité.", "ar": "فُقدت إشارة GPS! عوّض انجراف الرياح يدوياً في وضع ATTI واهبط بأمان."},
+      "voice_intro": {"en": "Emergency: GPS lost, ATTI mode active. Counter the wind drift gently and bring the drone home.", "fr": "Urgence : perte GPS, mode ATTI actif. Compensez la dérive au vent et ramenez le drone.", "ar": "طوارئ: فقدان GPS، وضع ATTI نشط. عوّض انجراف الرياح وعد بالطائرة بأمان."},
+      "gates": [{"x": 0, "y": 8, "z": -20, "r": 8.0}],
+      "land_r": 4.2,
+      "elim_faults": ["CRASH"]
+    },
+    {
+      "id": "em_link", "module": "m4_emergency", "category": "emergency", "mode": "vlos",
+      "drone": "mavic3t", "scenario": "helipad", "tod": "day", "weather": "clear", "wind": 4.0, "flight_mode": "normal",
+      "time_sec": 140, "min_score": 75, "demo": "precision", "emergency": "link_loss", "remedial": "l4_rth",
+      "title": {"en": "Emergency · Radio Link Loss", "fr": "Urgence · Perte de liaison", "ar": "طوارئ · فقدان الاتصال"},
+      "desc": {"en": "Link drop simulated! Verify failsafe RTH engages and monitor safe autonomous touchdown.", "fr": "Coupure radio simulée ! Vérifiez le déclenchement RTH failsafe et surveillez le retour.", "ar": "انقطاع الاتصال! تحقق من تفعيل RTH التلقائي وراقب الهبوط الآمن."},
+      "voice_intro": {"en": "Radio link degraded. Monitor automatic RTH altitude and prepare to retake control if needed.", "fr": "Liaison radio perdue. Surveillez l'altitude RTH automatique et préparez la reprise.", "ar": "تم فقدان الإشارة. راقب ارتفاع العودة التلقائية واستعد لاستلام التحكم."},
+      "gates": [{"x": 0, "y": 14, "z": -42, "r": 8.5}],
+      "land_r": 4.5,
+      "elim_faults": ["CRASH", "NFZ_BREACH"]
+    },
+    {
+      "id": "em_batt", "module": "m4_emergency", "category": "emergency", "mode": "vlos",
+      "drone": "mavic3t", "scenario": "helipad", "tod": "dusk", "weather": "clear", "wind": 4.5, "flight_mode": "normal",
+      "time_sec": 90, "min_score": 75, "demo": "precision", "emergency": "low_batt", "remedial": "ex_precision",
+      "title": {"en": "Emergency · Low Battery (18%)", "fr": "Urgence · Batterie faible (18%)", "ar": "طوارئ · بطارية منخفضة (18%)"},
+      "desc": {"en": "Critical battery at 18%! Abort mission, fly direct line to Home and land before depletion.", "fr": "Batterie critique à 18% ! Abandonnez la mission, revenez direct et posez avant coupure.", "ar": "البطارية حرجة 18%! ألغِ المهمة وعد مباشرة واهبط قبل النفاد."},
+      "voice_intro": {"en": "Warning: low battery eighteen percent. Return directly to home and land immediately.", "fr": "Alerte : batterie faible dix-huit pour cent. Rentrez immédiatement à la base et posez.", "ar": "تحذير: البطارية منخفضة 18%. عد فوراً إلى القاعدة واهبط."},
+      "gates": [],
+      "land_r": 4.5,
+      "elim_faults": ["CRASH", "BATT_DEPLETED"]
+    },
+    {
+      "id": "em_motor", "module": "m4_emergency", "category": "emergency", "mode": "vlos",
+      "drone": "m350rtk", "scenario": "helipad", "tod": "overcast", "weather": "clear", "wind": 3.5, "flight_mode": "normal",
+      "time_sec": 120, "min_score": 75, "demo": "hover", "emergency": "motor_fault", "remedial": "em_gps",
+      "title": {"en": "Emergency · Motor M3 Degraded", "fr": "Urgence · Panne moteur M3", "ar": "طوارئ · عطل المحرك M3"},
+      "desc": {"en": "Motor M3 loses thrust! Reduce speed, avoid hard yaw, and land immediately.", "fr": "Perte de poussée sur M3 ! Réduisez la vitesse, évitez le lacet brusque et posez vite.", "ar": "فقد المحرك M3 جزءاً من الدفع! خفّض السرعة وتجنب الالتفاف الحاد واهبط فوراً."},
+      "voice_intro": {"en": "Caution: motor three thrust degraded. Keep inputs gentle and land immediately.", "fr": "Attention : poussée du moteur trois dégradée. Restez doux et posez immédiatement.", "ar": "تنبيه: انخفض دفع المحرك الثالث. تحكم بلطف واهبط فوراً."},
+      "gates": [],
+      "land_r": 5.0,
+      "elim_faults": ["CRASH"]
+    },
+    {
+      "id": "em_aircraft", "module": "m4_emergency", "category": "emergency", "mode": "vlos",
+      "drone": "mavic3t", "scenario": "helipad", "tod": "day", "weather": "clear", "wind": 2.5, "flight_mode": "normal",
+      "time_sec": 120, "min_score": 75, "demo": "hover", "emergency": "aircraft_intrusion", "remedial": "ex_precision",
+      "title": {"en": "Emergency · Aircraft Intrusion", "fr": "Urgence · Intrusion d'aéronef", "ar": "طوارئ · اقتراب طائرة مأهولة"},
+      "desc": {"en": "A low-flying helicopter enters the airspace! Descend immediately below 6m AGL and hold/land clear.", "fr": "Un hélicoptère entre dans l'espace aérien ! Descendez aussitôt sous 6m AGL pour céder la priorité.", "ar": "مروحية تقترب من المجال الجوي! اهبط فوراً تحت 6م لإفساح المجال."},
+      "voice_intro": {"en": "Traffic alert! Manned aircraft approaching. Descend immediately below six meters and yield.", "fr": "Alerte trafic ! Aéronef habité en approche. Descendez immédiatement sous six mètres.", "ar": "تنبيه حركة جوية! طائرة مأهولة تقترب. اهبط فوراً تحت ستة أمتار."},
+      "gates": [],
+      "yield_alt_m": 6.0,
+      "land_r": 6.0,
+      "elim_faults": ["CRASH", "AIRCRAFT_CONFLICT"]
+    },
+    {
+      "id": "sp_inspect", "module": "m5_special", "category": "special", "mode": "fpv",
+      "drone": "m30t", "scenario": "substation", "tod": "golden", "weather": "clear", "wind": 3.5, "flight_mode": "cine",
+      "time_sec": 180, "min_score": 80, "demo": "circle", "emergency": "", "remedial": "l8_substation",
+      "title": {"en": "Spec · Structural Inspection", "fr": "Spéc. · Inspection structurelle", "ar": "تخصص · الفحص الهيكلي"},
+      "desc": {"en": "Inspect the HV substation using safe standoff distance with LRF (L) and take 3 photos (F).", "fr": "Inspectez le poste HT à distance sûre avec LRF (L) et prenez 3 photos (F).", "ar": "افحص محطة الكهرباء من مسافة آمنة باستخدام LRF (L) والتقط 3 صور (F)."},
+      "voice_intro": {"en": "Maintain safe standoff distance near high voltage assets and capture three clear photos.", "fr": "Gardez une distance de sécurité près des ouvrages haute tension et prenez trois clichés.", "ar": "حافظ على مسافة آمنة قرب الجهد العالي والتقط ثلاث صور واضحة."},
+      "gates": [{"x": 34, "y": 14, "z": -40, "r": 12.0}],
+      "req_photos": 3,
+      "elim_faults": ["CRASH", "NFZ_BREACH"]
+    },
+    {
+      "id": "sp_thermal", "module": "m5_special", "category": "special", "mode": "fpv",
+      "drone": "mavic3t", "scenario": "solar", "tod": "day", "weather": "clear", "wind": 3.0, "flight_mode": "cine",
+      "time_sec": 180, "min_score": 80, "demo": "square", "emergency": "", "remedial": "l7_solar_ir",
+      "title": {"en": "Spec · IR Thermography", "fr": "Spéc. · Thermographie IR", "ar": "تخصص · التصوير الحراري"},
+      "desc": {"en": "Switch to Thermal (3) or Split (4), locate the solar hotspot, and drop 2 AR PinPoints (B).", "fr": "Passez en Thermique (3) ou Split (4), repérez les défauts solaires et posez 2 pins (B).", "ar": "فعّل الحراري (3) أو المنقسم (4)، وحدد العطلين وضع دبوسين (B)."},
+      "voice_intro": {"en": "Enable thermal mode, inspect the solar rows, and pin both hot defects.", "fr": "Activez la vue thermique, survolez les panneaux solaires et épinglez les deux défauts chauds.", "ar": "فعّل الوضع الحراري، وافحص الألواح وضع دبوسين على النقاط الساخنة."},
+      "gates": [{"x": -35, "y": 14, "z": -48, "r": 14.0}],
+      "req_pins": 2,
+      "req_thermal": true,
+      "elim_faults": ["CRASH"]
+    },
+    {
+      "id": "sp_mapping", "module": "m5_special", "category": "special", "mode": "vlos",
+      "drone": "mavic3e", "scenario": "solar", "tod": "day", "weather": "clear", "wind": 3.0, "flight_mode": "normal",
+      "time_sec": 210, "min_score": 80, "demo": "square", "emergency": "", "remedial": "l5_survey",
+      "title": {"en": "Spec · Photogrammetry Mapping", "fr": "Spéc. · Cartographie", "ar": "تخصص · المسح والخرائط"},
+      "desc": {"en": "Create or generate ≥4 mapping waypoints (SURVEY/MAP) and capture ≥4 nadir images.", "fr": "Créez ou générez ≥4 waypoints (GRILLE/CARTE) et capturez ≥4 images nadir.", "ar": "أنشئ ≥4 نقاط مسح والتقط ≥4 صور عمودية."},
+      "voice_intro": {"en": "Plan a mapping grid with at least four waypoints and capture four nadir photos.", "fr": "Planifiez une grille avec quatre points minimum et capturez quatre photos nadir.", "ar": "خطط شبكة مسح بأربع نقاط على الأقل والتقط أربع صور عمودية."},
+      "gates": [],
+      "req_wps": 4,
+      "req_photos": 4,
+      "elim_faults": ["CRASH"]
+    },
+    {
+      "id": "sp_sar", "module": "m5_special", "category": "special", "mode": "fpv",
+      "drone": "m30t", "scenario": "sar", "tod": "night", "weather": "clear", "wind": 4.5, "flight_mode": "normal",
+      "time_sec": 240, "min_score": 80, "demo": "circle", "emergency": "", "remedial": "l11_night_sar",
+      "title": {"en": "Spec · Search & Rescue (SAR)", "fr": "Spéc. · Recherche & Sauvetage", "ar": "تخصص · البحث والإنقاذ"},
+      "desc": {"en": "Night mission: enable Spotlight (U) + Thermal (3), reach the SAR zone and drop 2 pins (B).", "fr": "Mission de nuit : Phare (U) + Thermique (3), rejoignez la zone SAR et placez 2 pins (B).", "ar": "مهمة ليلية: فعّل الكشاف (U) والحراري (3)، واصل لمنطقة الإنقاذ وضع دبوسين (B)."},
+      "voice_intro": {"en": "Night rescue active. Turn on the spotlight and thermal camera to locate the hikers.", "fr": "Sauvetage nocturne actif. Allumez le phare et la thermique pour localiser les randonneurs.", "ar": "الإنقاذ الليلي نشط. شغل الكشاف والكاميرا الحرارية لتحديد موقع المفقودين."},
+      "gates": [{"x": 49, "y": 14, "z": 43, "r": 16.0}],
+      "req_pins": 2,
+      "req_thermal": true,
+      "req_spot": true,
+      "elim_faults": ["CRASH"]
+    }
+  ]
+}

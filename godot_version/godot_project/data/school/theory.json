@@ -1,0 +1,127 @@
+{
+  "version": "1.0",
+  "exam_duration_sec": 600,
+  "exam_questions_count": 10,
+  "pass_pct": 75,
+  "lessons": [
+    {
+      "id": "regulation",
+      "diagram": "regulation",
+      "title": {"en": "1. Regulation & Responsibilities", "fr": "1. Réglementation & Responsabilités", "ar": "1. التشريعات والمسؤوليات"},
+      "summary": {
+        "en": "The remote pilot is legally responsible for safety, airspace compliance, registration, and insurance. Always apply the active country pack (editable in the Regulation panel).",
+        "fr": "Le télépilote est légalement responsable de la sécurité, du respect de l'espace aérien, de l'enregistrement et de l'assurance. Vérifiez toujours la réglementation du pays actif.",
+        "ar": "الطيار مسؤول قانونياً عن السلامة واحترام المجال الجوي والتسجيل والتأمين. تحقق دائماً من قواعد البلد النشط."
+      },
+      "bullets": {
+        "en": ["Verify operator registration & mandatory markings.", "Respect max ceiling (commonly 120m AGL) and VLOS.", "Never fly over uninvolved crowds or emergency scenes.", "Always yield right-of-way to ALL manned aircraft."],
+        "fr": ["Vérifiez l'immatriculation exploitant et le marquage réglementaire.", "Respectez le plafond max (souvent 120m AGL) et le vol à vue (VLOS).", "Ne survolez jamais de rassemblements ni d'interventions de secours.", "Cédez TOUJOURS la priorité à tout aéronef habité."],
+        "ar": ["تحقق من تسجيل المشغل والعلامات الإلزامية.", "التزم بالحد الأقصى للارتفاع (غالباً 120م) والطيران بالنظر.", "لا تحلق أبداً فوق التجمعات أو فرق الطوارئ.", "أعطِ الأولوية دائماً لجميع الطائرات المأهولة."]
+      }
+    },
+    {
+      "id": "airspace",
+      "diagram": "airspace",
+      "title": {"en": "2. Airspace & Restrictions", "fr": "2. Espace aérien & Restrictions", "ar": "2. المجال الجوي والمحظورات"},
+      "summary": {
+        "en": "Airspace is divided into controlled (CTR/TMA near airports) and uncontrolled zones, plus prohibited (P), restricted (R), and danger (D) areas.",
+        "fr": "L'espace aérien comprend des zones contrôlées (CTR/TMA près des aéroports) et non contrôlées, plus des zones interdites (P), réglementées (R) et dangereuses (D).",
+        "ar": "ينقسم المجال الجوي إلى مناطق مراقبة قرب المطارات وغير مراقبة، بالإضافة إلى مناطق محظورة (P) ومقيدة (R) وخطرة (D)."
+      },
+      "bullets": {
+        "en": ["Check official UAS maps & active NOTAMs before every flight.", "CTR / airport zones require prior ATC authorization.", "Temporary restricted zones (wildfires, VIP, stadiums) are strict NFZs.", "Respect 120m AGL above ground, not above launch point on slopes."],
+        "fr": ["Consultez cartes UAS officielles et NOTAM avant chaque vol.", "Les zones CTR / aéroports exigent une autorisation préalable.", "Les zones temporaires (incendies, VIP, stades) sont strictement interdites.", "La hauteur max se mesure par rapport au sol (AGL), y compris en pente."],
+        "ar": ["راجع خرائط UAS الرسمية وإشعارات NOTAM قبل كل رحلة.", "مناطق المطارات تتطلب تصريحاً مسبقاً.", "المناطق المؤقتة (الحرائق والملاعب) محظورة تماماً.", "يُقاس الارتفاع بالنسبة لسطح الأرض (AGL)."]
+      }
+    },
+    {
+      "id": "weather",
+      "diagram": "weather",
+      "title": {"en": "3. Meteorology & Aerology", "fr": "3. Météorologie & Aérologie", "ar": "3. الأرصاد الجوية والرياح"},
+      "summary": {
+        "en": "Wind speed increases with altitude and becomes turbulent behind buildings and trees. Cold, heat, rain, and fog directly impact flight safety and range.",
+        "fr": "Le vent augmente avec l'altitude et crée des turbulences derrière bâtiments et arbres. Froid, chaleur, pluie et brouillard réduisent sécurité et autonomie.",
+        "ar": "تزداد سرعة الرياح مع الارتفاع وتسبب اضطرابات خلف المباني والأشجار. البرد والحرارة والمطر والضباب تؤثر على السلامة والمدى."
+      },
+      "bullets": {
+        "en": ["Keep gusts well below aircraft max wind resistance.", "Watch for lee-side rotor turbulence downwind of obstacles.", "Check Kp index (geomagnetic storms degrade GPS/compass).", "Low clouds/fog break VLOS compliance — cancel if visibility drops."],
+        "fr": ["Gardez les rafales nettement sous la limite du drone.", "Méfiez-vous des rabattants sous le vent des obstacles.", "Surveillez l'indice Kp (orages solaires perturbant GPS/compas).", "Brouillard/nuages bas : annulez si la vue directe est perdue."],
+        "ar": ["أبقِ هبات الرياح أقل بكثير من حد تحمل الطائرة.", "احذر من الاضطرابات خلف العوائق.", "راقب مؤشر Kp لتأثيره على GPS والبوصلة.", "ألغِ الرحلة إذا انخفضت الرؤية أو فُقد الاتصال البصري."]
+      }
+    },
+    {
+      "id": "aerodynamics",
+      "diagram": "aerodynamics",
+      "title": {"en": "4. Multirotor Aerodynamics", "fr": "4. Aérodynamique du multirotor", "ar": "4. الديناميكا الهوائية"},
+      "summary": {
+        "en": "An X-quad balances lift and torque using 2 CW and 2 CCW spinning rotors. Ground effect, vortex ring state (VRS), and air density govern handling.",
+        "fr": "Un quadri en X équilibre portance et couple avec 2 moteurs CW et 2 CCW. Effet de sol, vortex ring state (VRS) et densité de l'air gouvernent le vol.",
+        "ar": "توازن الطائرة الرباعية الرفع والعزم بمروحتين باتجاه الساعة واثنتين بعكسها. يؤثر تأثير الأرض والدوامات وكثافة الهواء على الطيران."
+      },
+      "bullets": {
+        "en": ["CW (FL/RR) and CCW (FR/RL) torque cancels for stable yaw.", "Ground Effect (IGE) increases lift within ~1 rotor diameter of ground.", "Avoid fast vertical descent (>3 m/s) to prevent Vortex Ring State.", "High altitude & high heat reduce air density and thrust margin."],
+        "fr": ["Les couples CW (AV-G/AR-D) et CCW (AV-D/AR-G) s'annulent.", "L'effet de sol (IGE) augmente la portance près du sol.", "Évitez les descentes verticales rapides pour prévenir le VRS.", "Altitude élevée et chaleur réduisent la densité d'air et la poussée."],
+        "ar": ["تتعادل العزوم بين المراوح لتثبيت الاتجاه.", "يزيد تأثير الأرض من الرفع قرب السطح.", "تجنب الهبوط العمودي السريع لمنع حالة الدوامة VRS.", "الارتفاع والحرارة يقللان كثافة الهواء وقوة الرفع."]
+      }
+    },
+    {
+      "id": "batteries",
+      "diagram": "batteries",
+      "title": {"en": "5. Battery Safety & Energy", "fr": "5. Batteries & Gestion de l'énergie", "ar": "5. سلامة البطاريات والطاقة"},
+      "summary": {
+        "en": "LiPo and Li-ion smart batteries are sensitive to cold, deep discharge, impact damage, and storage voltage.",
+        "fr": "Les batteries intelligentes LiPo/Li-ion sont sensibles au froid, à la décharge profonde, aux chocs et au stockage.",
+        "ar": "بطاريات LiPo وLi-ion الذكية حساسة للبرد والتفريغ العميق والصدمات وظروف التخزين."
+      },
+      "bullets": {
+        "en": ["Cold (<10°C) increases internal resistance & triggers voltage sag.", "Never fly with a swollen, cracked, or overheated pack.", "Plan RTH reserve: keep at least 20–25% battery for landing.", "Store long-term at ~50–60% charge in a fire-resistant bag."],
+        "fr": ["Le froid (<10°C) réduit la capacité et provoque des chutes de tension.", "Ne volez jamais avec une batterie gonflée, fissurée ou surchauffée.", "Gardez une réserve de 20–25 % pour le retour et l'atterrissage.", "Stockez à 50–60 % dans un sac ignifugé."],
+        "ar": ["البرد (<10°C) يقلل السعة ويسبب هبوط الجهد.", "لا تطير أبداً ببطارية منتفخة أو متضررة.", "احتفظ بـ 20–25% على الأقل للعودة والهبوط.", "خزّن البطارية بنسبة 50–60% في حقيبة مقاومة للحريق."]
+      }
+    },
+    {
+      "id": "human_factors",
+      "diagram": "human_factors",
+      "title": {"en": "6. Human Factors & CRM", "fr": "6. Facteurs humains & CRM", "ar": "6. العوامل البشرية"},
+      "summary": {
+        "en": "Most drone incidents originate from human error: fatigue, distraction, stress, pressure to complete a mission, or poor situational awareness.",
+        "fr": "La majorité des incidents provient du facteur humain : fatigue, distraction, stress, pression de mission ou perte de conscience de la situation.",
+        "ar": "معظم الحوادث سببها أخطاء بشرية: الإرهاق، التشتت، التوتر، أو ضغط إكمال المهمة."
+      },
+      "bullets": {
+        "en": ["Apply IMSAFE: Illness, Medication, Stress, Alcohol, Fatigue, Emotion.", "Use a visual observer (VO) during complex or urban inspections.", "Never feel pressured to launch in marginal weather.", "Brief emergency roles before motors spin."],
+        "fr": ["Vérifiez IMSAFE : santé, médicaments, stress, alcool, fatigue, émotion.", "Désignez un observateur (VO) pour les inspections complexes.", "Ne cédez jamais à la pression pour voler par météo limite.", "Briefez les rôles d'urgence avant d'armer les moteurs."],
+        "ar": ["طبق فحص IMSAFE: الصحة، الأدوية، التوتر، التعب والمزاج.", "استعن بمراقب بصري في المهام المعقدة.", "لا تخضع لضغط الإقلاع في طقس غير مناسب.", "راجع أدوار الطوارئ قبل التشغيل."]
+      }
+    },
+    {
+      "id": "privacy",
+      "diagram": "privacy",
+      "title": {"en": "7. Privacy & Data Protection", "fr": "7. Vie privée & Données personnelles", "ar": "7. الخصوصية وحماية البيانات"},
+      "summary": {
+        "en": "Airborne RGB and thermal cameras can capture identifiable people, license plates, or private property. Data ethics and GDPR-like laws apply.",
+        "fr": "Les caméras RGB et thermiques captent des personnes, plaques et propriétés privées. Les lois type RGPD s'appliquent strictement.",
+        "ar": "قد تلتقط الكاميرات صوراً لأشخاص أو ممتلكات خاصة. يجب الالتزام الصارم بقوانين حماية الخصوصية."
+      },
+      "bullets": {
+        "en": ["Inform affected persons before recording near homes or workplaces.", "Minimize collection: frame only the target asset (solar, roof, tower).", "Blur faces/plates and restrict access to inspection media.", "Define retention dates and delete raw data when no longer needed."],
+        "fr": ["Informez les personnes concernées près des habitations/entreprises.", "Minimisez la collecte : cadrez uniquement l'ouvrage inspecté.", "Floutez visages/plaques et protégez l'accès aux médias.", "Définissez une durée de conservation et supprimez les données brutes."],
+        "ar": ["أبلغ الأشخاص المعنيين عند التصوير قرب المنازل أو العمل.", "اجمع الحد الأدنى فقط: ركّز على الهدف المطلوب.", "طمس الوجوه واللوحات وحماية الملفات.", "حدد مدة الحفظ واحذف البيانات عند انتهاء الحاجة."]
+      }
+    }
+  ],
+  "questions": [
+    {"id": "q1", "topic": "regulation", "q": {"en": "Who ALWAYS has right-of-way over a drone?", "fr": "Qui a TOUJOURS la priorité sur un drone ?", "ar": "من له الأولوية دائماً على الطائرة المسيرة؟"}, "opts": [{"en": "No one if drone is <120m", "fr": "Personne sous 120m", "ar": "لا أحد تحت 120م"}, {"en": "All manned aircraft", "fr": "Tous les aéronefs habités", "ar": "جميع الطائرات المأهولة"}, {"en": "Only commercial jets", "fr": "Uniquement les avions de ligne", "ar": "الطائرات التجارية فقط"}], "ans": 1, "exp": {"en": "Manned aircraft always have absolute right-of-way; descend and yield immediately.", "fr": "Tout aéronef habité a priorité absolue : descendez et dégagez immédiatement.", "ar": "الطائرات المأهولة لها الأولوية المطلقة، يجب الهبوط وإفساح المجال فوراً."}},
+    {"id": "q2", "topic": "airspace", "q": {"en": "In most EU/EASA Open operations, max altitude is measured:", "fr": "En catégorie Ouverte (EASA), la hauteur max est mesurée :", "ar": "في الفئة المفتوحة، يُقاس الحد الأقصى للارتفاع:" }, "opts": [{"en": "Above Mean Sea Level (MSL)", "fr": "Au-dessus du niveau de la mer (MSL)", "ar": "فوق مستوى سطح البحر"}, {"en": "Above Ground Level (AGL) below the drone", "fr": "Au-dessus du sol (AGL) sous le drone", "ar": "فوق سطح الأرض تحت الطائرة مباشرة"}, {"en": "Above the pilot's head", "fr": "Au-dessus de la tête du pilote", "ar": "فوق رأس الطيار"}], "ans": 1, "exp": {"en": "120m AGL follows terrain directly beneath the aircraft.", "fr": "La limite de 120m AGL suit le relief directement sous le drone.", "ar": "حد 120م يُقاس عمودياً فوق الأرض أسفل الطائرة."}},
+    {"id": "q3", "topic": "airspace", "q": {"en": "What does a NOTAM indicate?", "fr": "Qu'indique un NOTAM ?", "ar": "ماذا يوضح إشعار NOTAM؟"}, "opts": [{"en": "Battery charge level", "fr": "Le niveau de batterie", "ar": "مستوى البطارية"}, {"en": "Temporary airspace notices/restrictions", "fr": "Avis et restrictions temporaires d'espace aérien", "ar": "إشعارات وقيود مؤقتة للمجال الجوي"}, {"en": "Optimal camera ISO", "fr": "La sensibilité ISO optimale", "ar": "إعداد ISO المثالي"}], "ans": 1, "exp": {"en": "NOTAMs warn of temporary hazards, VIP TFRs, wildfires, or airport closures.", "fr": "Les NOTAM signalent dangers temporaires, feux, restrictions VIP ou fermetures.", "ar": "تحذر NOTAM من المخاطر والقيود المؤقتة في المجال الجوي."}},
+    {"id": "q4", "topic": "weather", "q": {"en": "Where is turbulence usually strongest near a tall building?", "fr": "Où les turbulences sont-elles les plus fortes près d'un immeuble ?", "ar": "أين تكون الاضطرابات الهوائية أقوى قرب مبنى مرتفع؟"}, "opts": [{"en": "Upwind (facing the wind)", "fr": "Au vent (face au vent)", "ar": "مقابل اتجاه الرياح"}, {"en": "Downwind (lee-side rotor)", "fr": "Sous le vent (zone de rabattant)", "ar": "خلف المبنى مع اتجاه الرياح"}, {"en": "Right at ground level only", "fr": "Uniquement collé au sol", "ar": "على مستوى الأرض فقط"}], "ans": 1, "exp": {"en": "Air separates downwind of obstacles, creating unpredictable vortices.", "fr": "L'air se décolle sous le vent des obstacles et crée des tourbillons.", "ar": "تنشأ دوامات هوائية خطيرة خلف المباني في جهة انصراف الرياح."}},
+    {"id": "q5", "topic": "weather", "q": {"en": "High geomagnetic activity (high Kp index) mainly degrades:", "fr": "Une forte activité géomagnétique (indice Kp élevé) dégrade surtout :", "ar": "النشاط المغناطيسي الأرضي العالي (Kp) يؤثر أساساً على:"}, "opts": [{"en": "GNSS / GPS accuracy & compass", "fr": "La précision GNSS/GPS et le compas", "ar": "دقة GPS والبوصلة"}, {"en": "Propeller stiffness", "fr": "La rigidité des hélices", "ar": "صلابة المراوح"}, {"en": "Gimbal tilt limit", "fr": "La butée de nacelle", "ar": "زاوية الجيمبال"}], "ans": 0, "exp": {"en": "Solar storms disturb the ionosphere and magnetic heading sensors.", "fr": "Les orages solaires perturbent l'ionosphère et les capteurs magnétiques.", "ar": "العواصف الشمسية تشوش على إشارات الأقمار الصناعية والبوصلة."}},
+    {"id": "q6", "topic": "aerodynamics", "q": {"en": "What causes Vortex Ring State (VRS)?", "fr": "Qu'est-ce qui provoque le Vortex Ring State (VRS) ?", "ar": "ما الذي يسبب حالة الدوامة (VRS)؟"}, "opts": [{"en": "Flying fast horizontally", "fr": "Vol horizontal rapide", "ar": "الطيران الأفقي السريع"}, {"en": "Descending vertically fast into own downwash", "fr": "Descente verticale rapide dans son propre flux d'air", "ar": "الهبوط العمودي السريع داخل هواء المراوح"}, {"en": "Rotating slowly in hover", "fr": "Rotation lente en stationnaire", "ar": "الدوران البطيء أثناء الثبات"}], "ans": 1, "exp": {"en": "Escape VRS by adding horizontal speed to exit the turbulent ring.", "fr": "Sortez du VRS en avançant horizontalement hors du flux perturbé.", "ar": "تُعالج بالتحرك أفقياً للخروج من الحلقة الهوائية."}},
+    {"id": "q7", "topic": "aerodynamics", "q": {"en": "On a hot day at high altitude, motor RPM needed to hover will:", "fr": "Par forte chaleur en altitude, le régime moteur pour le stationnaire va :", "ar": "في يوم حار وعلى ارتفاع عالٍ، سرعة المحركات للثبات:"}, "opts": [{"en": "Decrease", "fr": "Diminuer", "ar": "تنخفض"}, {"en": "Stay identical", "fr": "Rester identique", "ar": "تبقى نفسها"}, {"en": "Increase (lower air density)", "fr": "Augmenter (air moins dense)", "ar": "تزداد (لانخفاض كثافة الهواء)"}], "ans": 2, "exp": {"en": "Hot thin air holds less mass per cubic meter, reducing propeller lift.", "fr": "L'air chaud et rare réduit la portance, demandant plus de régime moteur.", "ar": "الهواء الحار والخفيف يقلل قوة الرفع مما يتطلب سرعة أعلى."}},
+    {"id": "q8", "topic": "batteries", "q": {"en": "What is the safest long-term storage charge for LiPo batteries?", "fr": "Quelle charge est idéale pour le stockage long terme d'une batterie LiPo ?", "ar": "ما نسبة الشحن المثلى لتخزين بطاريات LiPo؟"}, "opts": [{"en": "100% full", "fr": "100 % pleine", "ar": "100% ممتلئة"}, {"en": "50–60% storage level", "fr": "50–60 % (niveau stockage)", "ar": "50–60% (مستوى التخزين)"}, {"en": "0% completely empty", "fr": "0 % totalement vide", "ar": "0% فارغة"}], "ans": 1, "exp": {"en": "Storing at 50–60% slows chemical aging and prevents swelling.", "fr": "Le stockage à 50–60 % limite le vieillissement et le gonflement.", "ar": "التخزين عند 50–60% يطيل عمر البطارية ويمنع انتفاخها."}},
+    {"id": "q9", "topic": "batteries", "q": {"en": "How does cold weather (<5°C) affect a drone battery?", "fr": "Quel est l'effet du froid (<5°C) sur la batterie d'un drone ?", "ar": "كيف يؤثر البرد (<5°C) على البطارية؟"}, "opts": [{"en": "Increases flight time", "fr": "Augmente l'autonomie", "ar": "يزيد زمن الطيران"}, {"en": "Voltage sag & lower usable capacity", "fr": "Chute de tension et autonomie réduite", "ar": "هبوط الجهد وتقليص السعة المتاحة"}, {"en": "No effect at all", "fr": "Aucun effet", "ar": "لا يوجد تأثير"}], "ans": 1, "exp": {"en": "Warm batteries above ~15–20°C before launching in cold conditions.", "fr": "Préchauffez les batteries au-dessus de 15–20°C avant le décollage.", "ar": "دفئ البطارية فوق 15–20°C قبل الإقلاع في الأجواء الباردة."}},
+    {"id": "q10", "topic": "human_factors", "q": {"en": "What does the 'F' in IMSAFE stand for?", "fr": "Que signifie le « F » dans la méthode IMSAFE ?", "ar": "ماذا يعني حرف F في فحص IMSAFE؟"}, "opts": [{"en": "Firmware", "fr": "Firmware", "ar": "البرنامج الثابت"}, {"en": "Fatigue", "fr": "Fatigue", "ar": "الإرهاق"}, {"en": "Frequency", "fr": "Fréquence", "ar": "التردد"}], "ans": 1, "exp": {"en": "IMSAFE checks Illness, Medication, Stress, Alcohol, Fatigue, Emotion.", "fr": "IMSAFE vérifie santé, médicaments, stress, alcool, fatigue, émotion.", "ar": "يتحقق IMSAFE من المرض والأدوية والتوتر والكحول والإرهاق والعاطفة."}},
+    {"id": "q11", "topic": "privacy", "q": {"en": "When inspecting a building roof near private homes, you should:", "fr": "Lors de l'inspection d'une toiture près d'habitations, vous devez :", "ar": "عند فحص سقف مبنى قرب منازل خاصة، يجب:"}, "opts": [{"en": "Record neighbors continuously", "fr": "Filmer les voisins en continu", "ar": "تصوير الجيران باستمرار"}, {"en": "Frame only the target & inform affected people", "fr": "Cadrer la cible uniquement et informer les riverains", "ar": "تصوير الهدف فقط وإبلاغ المعنيين"}, {"en": "Post unblurred faces online", "fr": "Publier les visages non floutés", "ar": "نشر الصور دون طمس الوجوه"}], "ans": 1, "exp": {"en": "Data minimization and transparency protect privacy compliance.", "fr": "Minimisation des données et information garantissent la conformité.", "ar": "تقليل البيانات والشفافية يحميان الخصوصية القانونية."}},
+    {"id": "q12", "topic": "regulation", "q": {"en": "When switching to ATTI mode (GPS lost), the drone will:", "fr": "En mode ATTI (perte GPS), le drone va :", "ar": "عند التحول إلى وضع ATTI (فقدان GPS)، فإن الطائرة:"}, "opts": [{"en": "Hold exact GPS position", "fr": "Tenir sa position GPS exacte", "ar": "تثبت موقعها تلقائياً"}, {"en": "Drift with wind; pilot must hold position manually", "fr": "Dériver avec le vent ; correction manuelle requise", "ar": "تنجرف مع الرياح ويجب التحكم يدوياً"}, {"en": "Shut down motors immediately", "fr": "Couper immédiatement les moteurs", "ar": "تطفئ المحركات فوراً"}], "ans": 1, "exp": {"en": "Altitude hold still works via barometer, but horizontal position drifts with wind.", "fr": "L'altitude reste maintenue par baromètre, mais le drone dérive horizontalement.", "ar": "يُحفظ الارتفاع عبر البارومتر لكن الموقع الأفقي ينجرف مع الرياح."}}
+  ]
+}

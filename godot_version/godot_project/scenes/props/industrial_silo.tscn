@@ -1,0 +1,109 @@
+[gd_scene load_steps=12 format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ggy8t"]
+albedo_color = Color(0.76, 0.78, 0.81, 1)
+metallic = 0.75
+roughness = 0.35
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_rbo3f"]
+top_radius = 2.0
+bottom_radius = 2.0
+height = 14.0
+radial_segments = 14
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c3yf0"]
+albedo_color = Color(0.62, 0.65, 0.68, 1)
+metallic = 0.7
+roughness = 0.4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_7r7pw"]
+top_radius = 0.2
+bottom_radius = 2.0
+height = 2.2
+radial_segments = 14
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_suo82"]
+top_radius = 2.0
+bottom_radius = 2.0
+height = 14.0
+radial_segments = 14
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3kh52"]
+top_radius = 0.2
+bottom_radius = 2.0
+height = 2.2
+radial_segments = 14
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_y8l2r"]
+top_radius = 2.0
+bottom_radius = 2.0
+height = 14.0
+radial_segments = 14
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_m21pr"]
+top_radius = 0.2
+bottom_radius = 2.0
+height = 2.2
+radial_segments = 14
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gcby5"]
+albedo_color = Color(0.45, 0.48, 0.52, 1)
+metallic = 0.7
+roughness = 0.45
+
+[sub_resource type="BoxMesh" id="BoxMesh_auvq1"]
+size = Vector3(12, 0.9, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g3y5a"]
+size = Vector3(13, 16, 4.2)
+
+[node name="IndustrialSilo" type="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -165, 0, 125)
+
+[node name="@MeshInstance3D@1100" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 7, 0)
+material_override = SubResource("StandardMaterial3D_ggy8t")
+visibility_range_end = 520.0
+mesh = SubResource("CylinderMesh_rbo3f")
+
+[node name="@MeshInstance3D@1101" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 15.1, 0)
+material_override = SubResource("StandardMaterial3D_c3yf0")
+visibility_range_end = 420.0
+mesh = SubResource("CylinderMesh_7r7pw")
+
+[node name="@MeshInstance3D@1102" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 0)
+material_override = SubResource("StandardMaterial3D_ggy8t")
+visibility_range_end = 520.0
+mesh = SubResource("CylinderMesh_suo82")
+
+[node name="@MeshInstance3D@1103" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15.1, 0)
+material_override = SubResource("StandardMaterial3D_c3yf0")
+visibility_range_end = 420.0
+mesh = SubResource("CylinderMesh_3kh52")
+
+[node name="@MeshInstance3D@1104" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 7, 0)
+material_override = SubResource("StandardMaterial3D_ggy8t")
+visibility_range_end = 520.0
+mesh = SubResource("CylinderMesh_y8l2r")
+
+[node name="@MeshInstance3D@1105" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 15.1, 0)
+material_override = SubResource("StandardMaterial3D_c3yf0")
+visibility_range_end = 420.0
+mesh = SubResource("CylinderMesh_m21pr")
+
+[node name="@MeshInstance3D@1106" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15.8, 0)
+material_override = SubResource("StandardMaterial3D_gcby5")
+visibility_range_end = 420.0
+mesh = SubResource("BoxMesh_auvq1")
+
+[node name="@StaticBody3D@1108" type="StaticBody3D" parent="."]
+
+[node name="@CollisionShape3D@1107" type="CollisionShape3D" parent="@StaticBody3D@1108"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 0)
+shape = SubResource("BoxShape3D_g3y5a")

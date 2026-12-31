@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="PidProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/pid_profile.gd" id="1_pid"]
+
+[resource]
+script = ExtResource("1_pid")
+profile_id = "m30t"
+display_name = "Matrice 30T"
+kp_pos = 0.68
+ki_pos = 0.07
+kd_pos = 0.32
+kp_vel = 2.25
+ki_vel = 0.30
+kd_vel = 0.22
+brake_gain = 2.95
+kp_alt_pos = 1.10
+kp_alt_vel = 4.40
+ki_alt_vel = 0.96
+kd_alt_vel = 0.25
+kp_att = 5.60
+kd_att = 0.15
+kp_rate = 2.45
+ki_rate = 0.19
+kd_rate = 0.11
+d_lpf_hz = 15.0
+tau_motor_up = 0.042
+tau_motor_down = 0.068
+idle_omega_ratio = 0.15
+max_omega = 960.0
+cine_scale = 0.68
+normal_scale = 1.00
+sport_scale = 1.26
+max_h_cine = 6.0
+max_ascent_cine = 2.5
+max_descent_cine = 2.0
+max_tilt_cine_deg = 15.0
+max_h_normal = 16.0
+max_ascent_normal = 6.0
+max_descent_normal = 5.0
+max_tilt_normal_deg = 30.0
+max_h_sport = 23.0
+max_ascent_sport = 6.0
+max_descent_sport = 5.0
+max_tilt_sport_deg = 38.0
+manual_verified = false
+notes = "Heavy weatherproof compact flagship (3.77 kg). Higher inertia & slightly slower motor lag."

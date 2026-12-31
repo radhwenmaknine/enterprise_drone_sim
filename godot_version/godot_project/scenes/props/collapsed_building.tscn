@@ -1,0 +1,53 @@
+[gd_scene load_steps=8 format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xiasr"]
+albedo_color = Color(0.56, 0.58, 0.61, 1)
+roughness = 0.92
+
+[sub_resource type="BoxMesh" id="BoxMesh_akc2u"]
+size = Vector3(9.5, 0.8, 7.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6kdni"]
+albedo_color = Color(0.5, 0.52, 0.55, 1)
+roughness = 0.92
+
+[sub_resource type="BoxMesh" id="BoxMesh_tob4c"]
+size = Vector3(7, 0.7, 6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dydq3"]
+albedo_color = Color(0.92, 0.35, 0.18, 1)
+roughness = 0.75
+
+[sub_resource type="BoxMesh" id="BoxMesh_o7uou"]
+size = Vector3(0.9, 0.5, 1.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pxur4"]
+size = Vector3(10, 3.6, 8.2)
+
+[node name="CollapsedBuilding" type="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 154, 0, 86)
+
+[node name="@MeshInstance3D@1177" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.955927, 0.256082, 0.143618, -0.209731, 0.937892, -0.276356, -0.205468, 0.234055, 0.950264, 0, 1.4, 0)
+material_override = SubResource("StandardMaterial3D_xiasr")
+visibility_range_end = 420.0
+mesh = SubResource("BoxMesh_akc2u")
+
+[node name="@MeshInstance3D@1178" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.882274, -0.29627, 0.365809, 0.168176, 0.924196, 0.342898, -0.43967, -0.24101, 0.86522, 1.2, 2.6, -0.5)
+material_override = SubResource("StandardMaterial3D_6kdni")
+visibility_range_end = 420.0
+mesh = SubResource("BoxMesh_tob4c")
+
+[node name="@MeshInstance3D@1179" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0.5, 1.2)
+material_override = SubResource("StandardMaterial3D_dydq3")
+cast_shadow = 0
+visibility_range_end = 220.0
+mesh = SubResource("BoxMesh_o7uou")
+
+[node name="@StaticBody3D@1181" type="StaticBody3D" parent="."]
+
+[node name="@CollisionShape3D@1180" type="CollisionShape3D" parent="@StaticBody3D@1181"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+shape = SubResource("BoxShape3D_pxur4")

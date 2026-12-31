@@ -1,0 +1,126 @@
+[gd_scene load_steps=15 format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i2pss"]
+albedo_color = Color(0.18, 0.78, 0.96, 1)
+metallic = 0.2
+roughness = 0.4
+
+[sub_resource type="BoxMesh" id="BoxMesh_3ud8g"]
+size = Vector3(4.2, 0.35, 0.45)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7ebv8"]
+size = Vector3(0.35, 4.2, 0.45)
+
+[sub_resource type="BoxMesh" id="BoxMesh_70a45"]
+size = Vector3(0.35, 4.2, 0.45)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8v2el"]
+size = Vector3(4.2, 0.35, 0.45)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yl6wx"]
+size = Vector3(0.35, 4.2, 0.45)
+
+[sub_resource type="BoxMesh" id="BoxMesh_34us4"]
+size = Vector3(0.35, 4.2, 0.45)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1fsnx"]
+size = Vector3(4.2, 0.35, 0.45)
+
+[sub_resource type="BoxMesh" id="BoxMesh_21j23"]
+size = Vector3(0.35, 4.2, 0.45)
+
+[sub_resource type="BoxMesh" id="BoxMesh_v3gnl"]
+size = Vector3(0.35, 4.2, 0.45)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2upv5"]
+size = Vector3(4.2, 0.35, 0.45)
+
+[sub_resource type="BoxMesh" id="BoxMesh_88pq1"]
+size = Vector3(0.35, 4.2, 0.45)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hwrxc"]
+size = Vector3(0.35, 4.2, 0.45)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hbu2y"]
+size = Vector3(4.4, 4.4, 10)
+
+[node name="PrecisionTunnel" type="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 145, 0, -90)
+
+[node name="@MeshInstance3D@1149" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, 0)
+material_override = SubResource("StandardMaterial3D_i2pss")
+visibility_range_end = 260.0
+mesh = SubResource("BoxMesh_3ud8g")
+
+[node name="@MeshInstance3D@1150" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2.1, 0)
+material_override = SubResource("StandardMaterial3D_i2pss")
+visibility_range_end = 260.0
+mesh = SubResource("BoxMesh_7ebv8")
+
+[node name="@MeshInstance3D@1151" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.1, 0)
+material_override = SubResource("StandardMaterial3D_i2pss")
+visibility_range_end = 260.0
+mesh = SubResource("BoxMesh_70a45")
+
+[node name="@MeshInstance3D@1152" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, 3)
+material_override = SubResource("StandardMaterial3D_i2pss")
+visibility_range_end = 260.0
+mesh = SubResource("BoxMesh_8v2el")
+
+[node name="@MeshInstance3D@1153" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2.1, 3)
+material_override = SubResource("StandardMaterial3D_i2pss")
+visibility_range_end = 260.0
+mesh = SubResource("BoxMesh_yl6wx")
+
+[node name="@MeshInstance3D@1154" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.1, 3)
+material_override = SubResource("StandardMaterial3D_i2pss")
+visibility_range_end = 260.0
+mesh = SubResource("BoxMesh_34us4")
+
+[node name="@MeshInstance3D@1155" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, 6)
+material_override = SubResource("StandardMaterial3D_i2pss")
+visibility_range_end = 260.0
+mesh = SubResource("BoxMesh_1fsnx")
+
+[node name="@MeshInstance3D@1156" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2.1, 6)
+material_override = SubResource("StandardMaterial3D_i2pss")
+visibility_range_end = 260.0
+mesh = SubResource("BoxMesh_21j23")
+
+[node name="@MeshInstance3D@1157" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.1, 6)
+material_override = SubResource("StandardMaterial3D_i2pss")
+visibility_range_end = 260.0
+mesh = SubResource("BoxMesh_v3gnl")
+
+[node name="@MeshInstance3D@1158" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, 9)
+material_override = SubResource("StandardMaterial3D_i2pss")
+visibility_range_end = 260.0
+mesh = SubResource("BoxMesh_2upv5")
+
+[node name="@MeshInstance3D@1159" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2.1, 9)
+material_override = SubResource("StandardMaterial3D_i2pss")
+visibility_range_end = 260.0
+mesh = SubResource("BoxMesh_88pq1")
+
+[node name="@MeshInstance3D@1160" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.1, 9)
+material_override = SubResource("StandardMaterial3D_i2pss")
+visibility_range_end = 260.0
+mesh = SubResource("BoxMesh_hwrxc")
+
+[node name="@StaticBody3D@1162" type="StaticBody3D" parent="."]
+
+[node name="@CollisionShape3D@1161" type="CollisionShape3D" parent="@StaticBody3D@1162"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 4.5)
+shape = SubResource("BoxShape3D_hbu2y")

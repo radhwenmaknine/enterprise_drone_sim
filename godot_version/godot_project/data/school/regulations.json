@@ -1,0 +1,101 @@
+{
+  "version": "1.0",
+  "packs": {
+    "EU": {
+      "code": "EU",
+      "name": {"en": "European Union (EASA)", "fr": "Union Européenne (EASA)", "ar": "الاتحاد الأوروبي (EASA)"},
+      "max_alt_m": 120,
+      "vlos_required": true,
+      "night_allowed": true,
+      "registration_threshold_g": 250,
+      "categories": "Open A1 / A2 / A3 · Specific (STS / SORA) · Certified",
+      "notes": {
+        "en": "Regulation (EU) 2019/947 & 2019/945. Max 120m AGL in Open category, C-class marking required, always yield to manned aircraft.",
+        "fr": "Règlements (UE) 2019/947 et 2019/945. Max 120m AGL en catégorie Ouverte, marquage classe C requis, priorité absolue aux aéronefs habités.",
+        "ar": "اللوائح الأوروبية 2019/947 و2019/945. أقصى ارتفاع 120م في الفئة المفتوحة مع أولوية مطلقة للطائرات المأهولة."
+      },
+      "source": "https://www.easa.europa.eu/en/domains/drones-uas",
+      "updated_at": "2025-01-15"
+    },
+    "FR": {
+      "code": "FR",
+      "name": {"en": "France (DGAC / AlphaTango)", "fr": "France (DGAC / AlphaTango)", "ar": "فرنسا (DGAC / AlphaTango)"},
+      "max_alt_m": 120,
+      "vlos_required": true,
+      "night_allowed": true,
+      "registration_threshold_g": 250,
+      "categories": "Ouverte A1/A2/A3 · Spécifique (STS-01 / STS-02)",
+      "notes": {
+        "en": "Applies EASA rules plus Géoportail UAS restriction zones and AlphaTango operator registration. No flights over uninvolved assemblies of people.",
+        "fr": "Applique les règles EASA + zones de restriction Géoportail UAS et enregistrement exploitant AlphaTango. Survol de rassemblements interdit.",
+        "ar": "تطبق قواعد EASA مع خرائط مناطق الحظر Géoportail وتسجيل المشغل عبر AlphaTango. يُمنع التحليق فوق التجمعات."
+      },
+      "source": "https://www.ecologie.gouv.fr/politiques-publiques/exploitation-drones-usage-professionnel",
+      "updated_at": "2025-02-01"
+    },
+    "TN": {
+      "code": "TN",
+      "name": {"en": "Tunisia (OACA — Template)", "fr": "Tunisie (OACA — Modèle à vérifier)", "ar": "تونس (OACA — نموذج قابل للتعديل)"},
+      "max_alt_m": 100,
+      "vlos_required": true,
+      "night_allowed": false,
+      "registration_threshold_g": 0,
+      "categories": "Prior authorization required (editable template)",
+      "notes": {
+        "en": "TEMPLATE: Prior civil aviation & ministry authorization is mandatory before operating UAS. Verify exact latest decree with OACA.",
+        "fr": "MODÈLE : Autorisation préalable obligatoire avant toute opération UAS. Vérifiez le dernier arrêté officiel auprès de l'OACA.",
+        "ar": "نموذج: يتطلب التشغيل ترخيصاً مسبقاً من الطيران المدني والجهات المختصة. يُرجى التحقق من أحدث نص رسمي لدى OACA."
+      },
+      "source": "https://www.oaca.nat.tn/",
+      "updated_at": "2025-01-10"
+    },
+    "MA": {
+      "code": "MA",
+      "name": {"en": "Morocco (DGAC — Template)", "fr": "Maroc (DGAC — Modèle à vérifier)", "ar": "المغرب (DGAC — نموذج قابل للتعديل)"},
+      "max_alt_m": 120,
+      "vlos_required": true,
+      "night_allowed": false,
+      "registration_threshold_g": 0,
+      "categories": "Authorization required per mission (editable template)",
+      "notes": {
+        "en": "TEMPLATE: Import and operation require prior administrative authorization. Confirm current requirements with Moroccan DGAC.",
+        "fr": "MODÈLE : L'importation et l'exploitation exigent une autorisation préalable. Confirmez les exigences en vigueur auprès de la DGAC.",
+        "ar": "نموذج: يتطلب الاستيراد والتشغيل ترخيصاً إدارياً مسبقاً. يرجى التحقق من الشروط المحدثة لدى DGAC."
+      },
+      "source": "https://www.transport.gov.ma/",
+      "updated_at": "2025-01-10"
+    },
+    "US": {
+      "code": "US",
+      "name": {"en": "United States (FAA Part 107)", "fr": "États-Unis (FAA Part 107)", "ar": "الولايات المتحدة (FAA Part 107)"},
+      "max_alt_m": 122,
+      "vlos_required": true,
+      "night_allowed": true,
+      "registration_threshold_g": 250,
+      "categories": "Part 107 Small UAS · Remote ID required",
+      "notes": {
+        "en": "Max 400 ft (122m) AGL, LAANC authorization in controlled airspace, Remote ID broadcast, recurrent training every 24 months.",
+        "fr": "Max 400 ft (122m) AGL, autorisation LAANC en espace contrôlé, balise Remote ID, recyclage tous les 24 mois.",
+        "ar": "الحد الأقصى 400 قدم (122م)، تصريح LAANC في المجال المراقب، بث Remote ID وتحديث الشهادة كل 24 شهراً."
+      },
+      "source": "https://www.faa.gov/uas",
+      "updated_at": "2025-01-20"
+    },
+    "CA": {
+      "code": "CA",
+      "name": {"en": "Canada (Transport Canada)", "fr": "Canada (Transports Canada)", "ar": "كندا (Transport Canada)"},
+      "max_alt_m": 122,
+      "vlos_required": true,
+      "night_allowed": true,
+      "registration_threshold_g": 250,
+      "categories": "Basic / Advanced RPAS Operations",
+      "notes": {
+        "en": "CARs Part IX: registration ≥ 250g, max 122m AGL, NAV CANADA authorization for controlled airspace, flight review for Advanced.",
+        "fr": "RAC Partie IX : immatriculation ≥ 250g, max 122m AGL, autorisation NAV CANADA en espace contrôlé, révision en vol pour Avancé.",
+        "ar": "تسجيل الطائرات ≥ 250غ، أقصى ارتفاع 122م، تصريح NAV CANADA في المجال المراقب ومراجعة طيران للمتقدم."
+      },
+      "source": "https://tc.canada.ca/en/aviation/drone-safety",
+      "updated_at": "2025-01-18"
+    }
+  }
+}

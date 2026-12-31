@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="PidProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/pid_profile.gd" id="1_pid"]
+
+[resource]
+script = ExtResource("1_pid")
+profile_id = "mavic3e"
+display_name = "Mavic 3E"
+kp_pos = 0.80
+ki_pos = 0.09
+kd_pos = 0.31
+kp_vel = 2.50
+ki_vel = 0.36
+kd_vel = 0.20
+brake_gain = 3.45
+kp_alt_pos = 1.20
+kp_alt_vel = 4.75
+ki_alt_vel = 1.08
+kd_alt_vel = 0.22
+kp_att = 6.35
+kd_att = 0.13
+kp_rate = 2.80
+ki_rate = 0.23
+kd_rate = 0.10
+d_lpf_hz = 19.0
+tau_motor_up = 0.029
+tau_motor_down = 0.050
+idle_omega_ratio = 0.16
+max_omega = 1265.0
+cine_scale = 0.63
+normal_scale = 1.00
+sport_scale = 1.33
+max_h_cine = 5.0
+max_ascent_cine = 2.0
+max_descent_cine = 2.0
+max_tilt_cine_deg = 15.0
+max_h_normal = 15.0
+max_ascent_normal = 6.0
+max_descent_normal = 6.0
+max_tilt_normal_deg = 30.0
+max_h_sport = 21.0
+max_ascent_sport = 8.0
+max_descent_sport = 6.0
+max_tilt_sport_deg = 40.0
+manual_verified = false
+notes = "Enterprise mapping RTK airframe (0.915 kg). Tuned for crisp nadir hold & low overshoot."

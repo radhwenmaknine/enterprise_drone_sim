@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RcProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rc_profile.gd" id="1_rcp"]
+
+[resource]
+script = ExtResource("1_rcp")
+id = "rcn1"
+model_code = "RC231"
+display_name = "DJI RC-N1"
+app_style = "fly"
+body_color = Color(0.58, 0.61, 0.65, 1)
+accent_color = Color(0.22, 0.74, 0.97, 1)
+grip_color = Color(0.24, 0.27, 0.31, 1)
+chassis_size = Vector2(690, 248)
+screen_size = Vector2(258, 128)
+screen_desc = "Smartphone monté sur support supérieur (DJI Fly)"
+has_external_antennas = false
+has_phone_clamp = true
+flight_mode_labels = PackedStringArray("C", "N", "S")
+separate_pause_rth = false
+has_5d_button = false
+has_back_button = false
+has_confirm_c3 = false
+has_fn_button = true
+has_photo_video_toggle = true
+has_right_zoom_dial = false
+has_separate_rec_shutter = false
+has_shoulder_bank_lr = false
+rear_custom_buttons = PackedStringArray()
+ports_list = PackedStringArray("USB-C", "Câble RC")
+manual_notes = "Pince téléphone supérieure déployée ; zoom uniquement tactile (pas de molette droite ni de C1/C2 sur RC-N1)."

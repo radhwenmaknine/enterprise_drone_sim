@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="PidProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/pid_profile.gd" id="1_pid"]
+
+[resource]
+script = ExtResource("1_pid")
+profile_id = "m350rtk_h20t"
+display_name = "Matrice 350 RTK · H20T"
+kp_pos = 0.62
+ki_pos = 0.06
+kd_pos = 0.34
+kp_vel = 2.08
+ki_vel = 0.28
+kd_vel = 0.24
+brake_gain = 2.68
+kp_alt_pos = 1.05
+kp_alt_vel = 4.20
+ki_alt_vel = 0.90
+kd_alt_vel = 0.28
+kp_att = 5.10
+kd_att = 0.17
+kp_rate = 2.22
+ki_rate = 0.17
+kd_rate = 0.12
+d_lpf_hz = 13.0
+tau_motor_up = 0.050
+tau_motor_down = 0.080
+idle_omega_ratio = 0.14
+max_omega = 900.0
+cine_scale = 0.70
+normal_scale = 1.00
+sport_scale = 1.22
+max_h_cine = 6.0
+max_ascent_cine = 2.5
+max_descent_cine = 2.0
+max_tilt_cine_deg = 14.0
+max_h_normal = 17.0
+max_ascent_normal = 6.0
+max_descent_normal = 5.0
+max_tilt_normal_deg = 28.0
+max_h_sport = 23.0
+max_ascent_sport = 6.0
+max_descent_sport = 5.0
+max_tilt_sport_deg = 35.0
+manual_verified = false
+notes = "M350 RTK + Zenmuse H20T (0.828 kg payload). Tuned for damped industrial stability."

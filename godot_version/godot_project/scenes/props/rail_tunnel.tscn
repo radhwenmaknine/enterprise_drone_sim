@@ -1,0 +1,48 @@
+[gd_scene load_steps=7 format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1gglp"]
+albedo_color = Color(0.54, 0.56, 0.58, 1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="BoxMesh_ysc1a"]
+size = Vector3(2.2, 7.2, 18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_o0b6k"]
+size = Vector3(2.2, 7.2, 18)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qfu71"]
+albedo_color = Color(0.48, 0.5, 0.53, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_wuch3"]
+size = Vector3(10.6, 2.2, 18)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1jsew"]
+size = Vector3(10.8, 9.2, 18)
+
+[node name="RailTunnel" type="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 235, 0, 148)
+
+[node name="@MeshInstance3D@1125" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 3.6, 0)
+material_override = SubResource("StandardMaterial3D_1gglp")
+visibility_range_end = 480.0
+mesh = SubResource("BoxMesh_ysc1a")
+
+[node name="@MeshInstance3D@1126" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 3.6, 0)
+material_override = SubResource("StandardMaterial3D_1gglp")
+visibility_range_end = 480.0
+mesh = SubResource("BoxMesh_o0b6k")
+
+[node name="@MeshInstance3D@1127" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.2, 0)
+material_override = SubResource("StandardMaterial3D_qfu71")
+visibility_range_end = 480.0
+mesh = SubResource("BoxMesh_wuch3")
+
+[node name="@StaticBody3D@1129" type="StaticBody3D" parent="."]
+
+[node name="@CollisionShape3D@1128" type="CollisionShape3D" parent="@StaticBody3D@1129"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.6, 0)
+shape = SubResource("BoxShape3D_1jsew")

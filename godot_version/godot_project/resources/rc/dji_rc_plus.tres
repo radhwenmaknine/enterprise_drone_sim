@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RcProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/rc_profile.gd" id="1_rcp"]
+
+[resource]
+script = ExtResource("1_rcp")
+id = "rcplus"
+model_code = "RM700"
+display_name = "DJI RC Plus"
+app_style = "pilot2"
+body_color = Color(0.09, 0.11, 0.14, 1)
+accent_color = Color(0.18, 0.72, 0.96, 1)
+grip_color = Color(0.05, 0.07, 0.09, 1)
+chassis_size = Vector2(856, 248)
+screen_size = Vector2(338, 168)
+screen_desc = "7.02\" 1920x1200 · 1200 nits · IP54 · DJI Pilot 2"
+has_external_antennas = true
+has_phone_clamp = false
+flight_mode_labels = PackedStringArray("F", "N", "S")
+separate_pause_rth = true
+has_5d_button = true
+has_back_button = true
+has_confirm_c3 = true
+has_fn_button = false
+has_photo_video_toggle = false
+has_right_zoom_dial = true
+has_separate_rec_shutter = true
+has_shoulder_bank_lr = true
+rear_custom_buttons = PackedStringArray("C1", "C2")
+ports_list = PackedStringArray("HDMI", "USB-A", "USB-C", "microSD")
+manual_notes = "C1/C2 arrière et L1-L3/R1-R3 encadrant l'écran selon manuel RM700 ; L1-L3/R1-R3 mappés aux raccourcis actifs du drone."

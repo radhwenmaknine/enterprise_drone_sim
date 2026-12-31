@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="PidProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/pid_profile.gd" id="1_pid"]
+
+[resource]
+script = ExtResource("1_pid")
+profile_id = "m350rtk_l2"
+display_name = "Matrice 350 RTK · L2 LiDAR"
+kp_pos = 0.64
+ki_pos = 0.06
+kd_pos = 0.33
+kp_vel = 2.12
+ki_vel = 0.29
+kd_vel = 0.24
+brake_gain = 2.72
+kp_alt_pos = 1.06
+kp_alt_vel = 4.28
+ki_alt_vel = 0.92
+kd_alt_vel = 0.27
+kp_att = 5.20
+kd_att = 0.17
+kp_rate = 2.28
+ki_rate = 0.18
+kd_rate = 0.12
+d_lpf_hz = 13.0
+tau_motor_up = 0.049
+tau_motor_down = 0.078
+idle_omega_ratio = 0.14
+max_omega = 900.0
+cine_scale = 0.70
+normal_scale = 1.00
+sport_scale = 1.24
+max_h_cine = 6.0
+max_ascent_cine = 2.5
+max_descent_cine = 2.0
+max_tilt_cine_deg = 14.0
+max_h_normal = 17.0
+max_ascent_normal = 6.0
+max_descent_normal = 5.0
+max_tilt_normal_deg = 28.0
+max_h_sport = 23.0
+max_ascent_sport = 6.0
+max_descent_sport = 5.0
+max_tilt_sport_deg = 35.0
+manual_verified = false
+notes = "M350 RTK + Zenmuse L2 LiDAR (0.860 kg payload). Precision altitude & line-track hold."

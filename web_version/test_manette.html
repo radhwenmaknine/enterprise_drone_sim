@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Test & Calibration Manette — Enterprise Drone Simulator</title>
+  <style>
+    body { font-family: "Segoe UI", system-ui, sans-serif; background:#0b1017; color:#eaf2fb; margin:0; padding:24px; }
+    .card { max-width:760px; margin:0 auto; background:#111827; border:1px solid rgba(56,189,248,0.4); border-radius:12px; padding:20px 24px; }
+    h1 { margin:0 0 6px; font-size:20px; color:#38bdf8; }
+    p { color:#94a3b8; font-size:13px; margin:0 0 14px; }
+    .status { padding:10px 12px; border-radius:8px; background:#0b1220; border:1px solid #334155; font-family:monospace; font-size:13px; margin-bottom:16px; }
+    .status.ok { border-color:#22c55e; color:#86efac; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px; }
+    .box { background:#0b1220; border:1px solid #1e293b; border-radius:8px; padding:12px; }
+    .ax { display:grid; grid-template-columns:56px 1fr 56px; align-items:center; gap:8px; margin-bottom:8px; font-family:monospace; font-size:12px; }
+    .bar { position:relative; height:14px; background:#1e293b; border-radius:7px; overflow:hidden; }
+    .bar i { position:absolute; top:2px; bottom:2px; width:12px; border-radius:6px; background:#38bdf8; left:calc(50% - 6px); }
+    .btns { display:grid; grid-template-columns:repeat(8,1fr); gap:5px; }
+    .btns span { text-align:center; padding:5px 0; border-radius:5px; background:#1e293b; font-family:monospace; font-size:11px; color:#94a3b8; }
+    .btns span.on { background:#22c55e; color:#052e16; font-weight:800; }
+    .wiz { background:#0f2236; border:1px solid #38bdf8; border-radius:8px; padding:14px; margin-bottom:14px; }
+    .wiz b { color:#fde047; font-size:14px; display:block; margin-bottom:8px; }
+    button { background:linear-gradient(135deg,#0ea5e9,#2563eb); color:#fff; border:none; border-radius:6px; padding:9px 14px; font-weight:700; cursor:pointer; margin-right:8px; }
+    button.alt { background:#1e293b; border:1px solid #475569; }
+    .sticks { display:flex; justify-content:space-around; padding:10px 0; }
+    .stick { position:relative; width:110px; height:110px; border-radius:50%; background:#060a10; border:2px solid #334155; }
+    .dot { position:absolute; width:18px; height:18px; margin:-9px 0 0 -9px; left:50%; top:50%; border-radius:50%; background:#38bdf8; }
+    .lbl { text-align:center; font-size:11px; color:#94a3b8; margin-top:4px; font-family:monospace; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🧪 Test &amp; Calibration Manette USB / Xbox</h1>
+    <p>Bougez un stick ou appuyez sur un bouton de votre manette pour la détecter automatiquement.</p>
+    <div id="gp-status" class="status">En attente d'une manette…</div>
+
+    <div class="wiz">
+      <b id="wiz-msg">Cliquez sur « Calibrer automatiquement » pour détecter les vrais axes de vos 2 sticks :</b>
+      <button id="btn-wiz">✨ Calibrer automatiquement (4 étapes)</button>
+      <button id="btn-save-sim" class="alt" disabled>💾 Appliquer au Simulateur</button>
+      <a href="./index.html" style="color:#7dd3fc;font-size:13px;margin-left:8px;">← Retour au simulateur</a>
+    </div>
+
+    <div class="grid">
+      <div class="box">
+        <div style="font-size:12px;color:#94a3b8;margin-bottom:8px;">AXES BRUTS EN DIRECT (Ax0…AxN)</div>
+        <div id="axes-list"></div>
+      </div>
+      <div class="box">
+        <div style="font-size:12px;color:#94a3b8;margin-bottom:8px;">RÉSULTAT LIVE (DROITE / AVANT DOIVENT ALLER À DROITE / EN HAUT)</div>
+        <div class="sticks">
+          <div><div class="stick"><div class="dot" id="dot-l"></div></div><div class="lbl" id="lbl-l">G: Yaw / Thr</div></div>
+          <div><div class="stick"><div class="dot" id="dot-r"></div></div><div class="lbl" id="lbl-r">D: Roll / Pitch</div></div>
+        </div>
+        <div style="font-size:11px;color:#7dd3fc;font-family:monospace;text-align:center;" id="map-summary"></div>
+      </div>
+    </div>
+
+    <div class="box">
+      <div style="font-size:12px;color:#94a3b8;margin-bottom:8px;">BOUTONS EN DIRECT</div>
+      <div class="btns" id="btns-list"></div>
+    </div>
+  </div>
+
+<script>
+  const cfg = {
+    mode: 2,
+    deadzone: 0.08,
+    axes: { yaw: 0, thr: 1, roll: 2, pitch: 3 },
+    inv: { yaw: false, thr: true, roll: false, pitch: true },
+    trim: { yaw: 0, thr: 0, roll: 0, pitch: 0 }
+  };
+  try {
+    const saved = JSON.parse(localStorage.getItem("ent_drone_rc_v2") || "null");
+    if (saved && saved.axes) Object.assign(cfg, saved);
+  } catch (_) {}
+
+  let step = 0; // 0 idle, 1..8
+  const steps = [
+    "",
+    "Étape 1/4 : Poussez le stick GAUCHE tout à DROITE →",
+    "Relâchez le stick gauche…",
+    "Étape 2/4 : Poussez le stick GAUCHE tout en HAUT ↑",
+    "Relâchez le stick gauche…",
+    "Étape 3/4 : Poussez le stick DROIT tout à DROITE →",
+    "Relâchez le stick droit…",
+    "Étape 4/4 : Poussez le stick DROIT tout en HAUT ↑",
+    "✅ Terminé ! Cliquez sur « Appliquer au Simulateur »."
+  ];
+
+  function updateSummary() {
+    document.getElementById("map-summary").textContent =
+      `Y=Ax${cfg.axes.yaw}${cfg.inv.yaw?"(inv)":""} · T=Ax${cfg.axes.thr}${cfg.inv.thr?"(inv)":""} · R=Ax${cfg.axes.roll}${cfg.inv.roll?"(inv)":""} · P=Ax${cfg.axes.pitch}${cfg.inv.pitch?"(inv)":""}`;
+  }
+
+  document.getElementById("btn-wiz").addEventListener("click", () => {
+    step = 1;
+    document.getElementById("btn-save-sim").disabled = true;
+    document.getElementById("wiz-msg").textContent = steps[1];
+  });
+  document.getElementById("btn-save-sim").addEventListener("click", () => {
+    localStorage.setItem("ent_drone_rc_v2", JSON.stringify(cfg));
+    document.getElementById("wiz-msg").textContent = "💾 Sauvegardé dans le simulateur ! Rechargez index.html.";
+  });
+
+  function readAx(gp, k) {
+    const raw = gp.axes[cfg.axes[k]] || 0;
+    const v = cfg.inv[k] ? -raw : raw;
+    return Math.abs(v) < 0.08 ? 0 : Math.max(-1, Math.min(1, v));
+  }
+
+  function loop() {
+    requestAnimationFrame(loop);
+    const gps = navigator.getGamepads ? navigator.getGamepads() : [];
+    const gp = Array.from(gps).find((g) => g && g.connected);
+    const st = document.getElementById("gp-status");
+    if (!gp) {
+      st.textContent = "En attente d'une manette… (bougez un stick ou appuyez sur A)";
+      st.classList.remove("ok");
+      return;
+    }
+    st.textContent = `✅ Connectée : ${gp.id} | mapping=${gp.mapping || "raw"} | ${gp.axes.length} axes | ${gp.buttons.length} boutons`;
+    st.classList.add("ok");
+
+    // Axes UI
+    const al = document.getElementById("axes-list");
+    if (al.children.length !== gp.axes.length) {
+      al.innerHTML = gp.axes.map((_, i) =>
+        `<div class="ax"><span>Ax${i}</span><div class="bar"><i id="axb-${i}"></i></div><span id="axv-${i}">0.00</span></div>`
+      ).join("");
+    }
+    let bestIdx = 0, bestVal = 0;
+    gp.axes.forEach((v, i) => {
+      document.getElementById("axb-" + i).style.left = `calc(${50 + v * 46}% - 6px)`;
+      document.getElementById("axv-" + i).textContent = v.toFixed(2);
+      if (Math.abs(v) > Math.abs(bestVal)) { bestVal = v; bestIdx = i; }
+    });
+
+    // Buttons UI
+    const bl = document.getElementById("btns-list");
+    const nb = Math.min(16, gp.buttons.length);
+    if (bl.children.length !== nb) {
+      bl.innerHTML = Array.from({ length: nb }, (_, i) => `<span id="bl-${i}">B${i}</span>`).join("");
+    }
+    for (let i = 0; i < nb; i++) {
+      document.getElementById("bl-" + i).classList.toggle("on", !!gp.buttons[i].pressed);
+    }
+
+    // 4-step calibration
+    if (step === 1 && Math.abs(bestVal) > 0.65) {
+      cfg.axes.yaw = bestIdx; cfg.inv.yaw = bestVal < 0; step = 2;
+      document.getElementById("wiz-msg").textContent = steps[2];
+    } else if (step === 2 && Math.abs(bestVal) < 0.25) {
+      step = 3; document.getElementById("wiz-msg").textContent = steps[3];
+    } else if (step === 3 && Math.abs(bestVal) > 0.65) {
+      cfg.axes.thr = bestIdx; cfg.inv.thr = bestVal < 0; step = 4;
+      document.getElementById("wiz-msg").textContent = steps[4];
+    } else if (step === 4 && Math.abs(bestVal) < 0.25) {
+      step = 5; document.getElementById("wiz-msg").textContent = steps[5];
+    } else if (step === 5 && Math.abs(bestVal) > 0.65) {
+      cfg.axes.roll = bestIdx; cfg.inv.roll = bestVal < 0; step = 6;
+      document.getElementById("wiz-msg").textContent = steps[6];
+    } else if (step === 6 && Math.abs(bestVal) < 0.25) {
+      step = 7; document.getElementById("wiz-msg").textContent = steps[7];
+    } else if (step === 7 && Math.abs(bestVal) > 0.65 && bestIdx !== cfg.axes.roll) {
+      cfg.axes.pitch = bestIdx; cfg.inv.pitch = bestVal < 0; step = 0;
+      localStorage.setItem("ent_drone_rc_v2", JSON.stringify(cfg));
+      document.getElementById("wiz-msg").textContent = steps[8];
+      document.getElementById("btn-save-sim").disabled = false;
+    }
+
+    const lx = readAx(gp, "yaw"), ly = readAx(gp, "thr");
+    const rx = readAx(gp, "roll"), ry = readAx(gp, "pitch");
+    document.getElementById("dot-l").style.transform = `translate(${lx * 40}px, ${-ly * 40}px)`;
+    document.getElementById("dot-r").style.transform = `translate(${rx * 40}px, ${-ry * 40}px)`;
+    document.getElementById("lbl-l").textContent = `G: Y ${lx.toFixed(2)} · T ${ly.toFixed(2)}`;
+    document.getElementById("lbl-r").textContent = `D: R ${rx.toFixed(2)} · P ${ry.toFixed(2)}`;
+    updateSummary();
+  }
+  updateSummary();
+  loop();
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{
+  "version": "1.0",
+  "inspection_parts": [
+    {"id": "chassis", "x": 0.50, "y": 0.50, "name": {"en": "Airframe & Arms", "fr": "Châssis & Bras", "ar": "الهيكل والأذرع"}, "check": {"en": "No cracks, folding locks engaged, screws tight.", "fr": "Aucune fissure, verrous de bras engagés, visserie serrée.", "ar": "لا توجد شقوق، أقفال الأذرع محكمة والبراغي مشدودة."}},
+    {"id": "props", "x": 0.22, "y": 0.24, "name": {"en": "Propellers (CW/CCW)", "fr": "Hélices (CW/CCW)", "ar": "المراوح (CW/CCW)"}, "check": {"en": "No chips/warping, correct CW/CCW placement, locks clicked.", "fr": "Sans éclats ni déformation, bon sens CW/CCW, verrouillées.", "ar": "سليمة دون خدوش أو اعوجاج، في اتجاه الدوران الصحيح ومثبتة."}},
+    {"id": "motors", "x": 0.78, "y": 0.24, "name": {"en": "Motors & Cooling", "fr": "Moteurs & Ventilation", "ar": "المحركات والتهوية"}, "check": {"en": "Spin freely by hand, free of dust/sand, no grinding noise.", "fr": "Rotation libre à la main, propres (sans sable), sans bruit anormal.", "ar": "تدور بسلاسة، خالية من الغبار والرمل، دون صوت غير طبيعي."}},
+    {"id": "battery", "x": 0.50, "y": 0.76, "name": {"en": "Batteries (TB/Flight)", "fr": "Batteries de vol", "ar": "البطاريات"}, "check": {"en": "No swelling, >85% charge, balanced cells, latches locked.", "fr": "Aucun gonflement, charge >85%, cellules équilibrées, loquets verrouillés.", "ar": "دون انتفاخ، الشحن >85%، الخلايا متوازنة والأقفال مغلقة."}},
+    {"id": "gimbal", "x": 0.50, "y": 0.28, "name": {"en": "Gimbal & Optics", "fr": "Nacelle & Optiques", "ar": "الجيمبال والعدسات"}, "check": {"en": "Clamp removed, clean RGB/IR lenses, smooth free motion.", "fr": "Protection retirée, lentilles RGB/IR propres, mouvement libre.", "ar": "إزالة القفل، عدسات نظيفة، وحركة حرة وسلسة."}},
+    {"id": "sensors", "x": 0.22, "y": 0.74, "name": {"en": "Vision & RTK Sensors", "fr": "Capteurs Vision & RTK", "ar": "حساسات الرؤية وRTK"}, "check": {"en": "Stereo lenses clean, RTK antennas upright, bottom ToF clear.", "fr": "Optiques stéréo propres, antennes RTK droites, capteur sol dégagé.", "ar": "العدسات نظيفة، هوائيات RTK مستقيمة، وحساس الارتفاع خالٍ."}},
+    {"id": "rc", "x": 0.78, "y": 0.74, "name": {"en": "RC & Failsafes", "fr": "Radiocommande & Failsafe", "ar": "جهاز التحكم والأمان"}, "check": {"en": "RC battery >50%, antennas oriented, RTH altitude set +15m.", "fr": "Batterie RC >50%, antennes orientées, RTH réglé +15m au-dessus des obstacles.", "ar": "بطارية التحكم >50%، الهوائيات موجهة، وارتفاع RTH +15م فوق العوائق."}}
+  ],
+  "phases": {
+    "before": {
+      "title": {"en": "BEFORE FLIGHT", "fr": "AVANT LE VOL", "ar": "قبل الطيران"},
+      "items": [
+        {"id": "b1", "en": "Airspace, NOTAMs & NFZ checked", "fr": "Espace aérien, NOTAM et zones NFZ vérifiés", "ar": "تم التحقق من المجال الجوي ومناطق الحظر NFZ"},
+        {"id": "b2", "en": "Weather, wind gusts & visibility safe", "fr": "Météo, rafales de vent et visibilité sûres", "ar": "الطقس والرياح والرؤية ضمن الحدود الآمنة"},
+        {"id": "b3", "en": "Safety perimeter & Emergency Landing Zone clear", "fr": "Périmètre de sécurité et zone d'atterrissage de secours dégagés", "ar": "منطقة الأمان والهبوط الاضطراري خالية"},
+        {"id": "b4", "en": "GNSS ≥ 12 sats / RTK & Compass normal", "fr": "GNSS ≥ 12 sat. / RTK et compas normaux", "ar": "إشارة الأقمار ≥ 12 والبوصلة طبيعية"},
+        {"id": "b5", "en": "RTH altitude +15m above tallest obstacle & battery >85%", "fr": "Altitude RTH +15m au-dessus du plus haut obstacle & batterie >85%", "ar": "ارتفاع RTH +15م فوق أعلى عائق والبطارية >85%"}
+      ]
+    },
+    "during": {
+      "title": {"en": "DURING FLIGHT", "fr": "PENDANT LE VOL", "ar": "أثناء الطيران"},
+      "items": [
+        {"id": "d1", "en": "Hover check at 2m AGL (controls, trim, vibration)", "fr": "Test stationnaire à 2m AGL (commandes, stabilité, vibrations)", "ar": "اختبار الثبات على ارتفاع 2م (الاستجابة والاهتزازات)"},
+        {"id": "d2", "en": "Monitor battery %, cell voltage & wind drift", "fr": "Surveiller batterie %, tension et dérive au vent", "ar": "مراقبة البطارية والجهد والانجراف مع الرياح"},
+        {"id": "d3", "en": "Maintain visual scan for manned aircraft & bystanders", "fr": "Maintenir une veille visuelle (aéronefs et tiers)", "ar": "مراقبة مستمرة لأي طائرات مأهولة أو أشخاص"},
+        {"id": "d4", "en": "Keep altitude ≤ legal ceiling & safe obstacle margins", "fr": "Respecter le plafond légal et les marges d'obstacles", "ar": "الالتزام بالارتفاع القانوني ومسافات الأمان"}
+      ]
+    },
+    "after": {
+      "title": {"en": "AFTER FLIGHT", "fr": "APRÈS LE VOL", "ar": "بعد الطيران"},
+      "items": [
+        {"id": "a1", "en": "Confirm propellers completely stopped before approaching", "fr": "Vérifier l'arrêt complet des hélices avant d'approcher", "ar": "التأكد من توقف المراوح تماماً قبل الاقتراب"},
+        {"id": "a2", "en": "Power off aircraft first, then remote controller", "fr": "Éteindre d'abord le drone, puis la radiocommande", "ar": "إطفاء الطائرة أولاً ثم جهاز التحكم"},
+        {"id": "a3", "en": "Inspect motors/battery temp, airframe & propellers", "fr": "Contrôler température moteurs/batteries, châssis et hélices", "ar": "فحص حرارة المحركات والبطارية والهيكل والمراوح"},
+        {"id": "a4", "en": "Back up flight logs & SD media, update logbook", "fr": "Sauvegarder journaux & médias SD, compléter le carnet de vol", "ar": "حفظ سجلات الطيران والملفات وتحديث سجل الرحلات"}
+      ]
+    }
+  }
+}
