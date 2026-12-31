@@ -633,13 +633,17 @@ func step_body(body: RigidBody3D, dt: float, spec: Dictionary, mode: String, sti
 						2.352222 + hold_pos.x / (111320.0 * cos(deg_to_rad(48.856613)))
 					)
 					_prev_err_pos = Vector2.ZERO
+					_int_pos = Vector2.ZERO
+					_prev_des_vh = Vector3(vel.x, 0.0, vel.z)
 				var e_pos := Vector2(hold_pos.x - meas_xz.x, hold_pos.z - meas_xz.y)
 				pos_error_m = e_pos.length()
 				_d_pos.x = _lpf_d(_d_pos.x, (e_pos.x - _prev_err_pos.x) * inv_dt, dt, d_hz * 0.5)
 				_d_pos.y = _lpf_d(_d_pos.y, (e_pos.y - _prev_err_pos.y) * inv_dt, dt, d_hz * 0.5)
 				_prev_err_pos = e_pos
-				if mixer_saturation < 0.5 and pos_error_m > nc.pos_tolerance_m * 0.5:
-					_int_pos = (_int_pos + e_pos * dt).clamp(Vector2(-3.0, -3.0), Vector2(3.0, 3.0))
+				if mixer_saturation < 0.5 and pos_error_m > nc.pos_tolerance_m * 0.5 and pos_error_m < 1.0:
+					_int_pos = (_int_pos + e_pos * dt).clamp(Vector2(-1.5, -1.5), Vector2(1.5, 1.5))
+				elif pos_error_m >= 1.0:
+					_int_pos *= maxf(0.0, 1.0 - dt * 2.0)
 				var raw_vh := Vector3(
 					e_pos.x * nc.kp_pos + _int_pos.x * nc.ki_pos + _d_pos.x * nc.kd_pos,
 					0.0,
