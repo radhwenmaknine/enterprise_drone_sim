@@ -1,32 +1,32 @@
 # Architecture Technique — Enterprise Drone Simulator (Godot 4.3)
 
 ## Moteur & Rendu
-- **Physique** : **Jolt Physics (`godot-jolt v0.14.0-stable`)** à **240 Hz** (`physics_ticks_per_second = 240`, `max_physics_steps_per_frame = 8`).
-- **Rendu** : **Forward+** avec **occlusion culling**, préréglages **`BAS` / `MOYEN` / `ULTRA`** (SDFGI, SSAO, brouillard volumétrique, glow, MSAA 2×/4×).
+- **Physique** : **Jolt Physics (`addons/godot-jolt`)** à **240 Hz** (`physics_ticks_per_second = 240`).
+- **Rendu** : **Forward+** avec préréglages **`Bas` / `Moyen` / `Ultra`**, occlusion culling et panneau **`graphics_panel.gd`** (persistance `user://graphics_panel.cfg`, traduit `EN / FR / AR`, ouvert directement depuis **Paramètres** dans `main.gd`).
 
-## Modules (`scripts/`)
+## Modules principaux (`godot_version/godot_project/scripts/`)
 | Module | Rôle |
 |---|---|
-| `drone_data.gd` | Fiches techniques officielles DJI (`Mavic 3 / 3E / 3T / M30T / M350 RTK`), conversion GPS, générateur grille / double-grille Crosshatch, palettes thermiques |
-| `flight_physics.gd` | Dynamique quadrotor : poussée/couple moteur par moteur (`M1–M4`), latence `tau_m`, saturation RPM, masse + charge utile, inertie, traînée 3 axes, effet de sol (`IGE`), `VRS`, vent/rafales/turbulences 3D, batterie thermique (`R_int(T)` + chute de tension + échauffement `I²R`), PID en cascade (`Cine` / `Normal` / `Sport` / `ATTI`) |
-| `sensors.gd` | Capteurs réalistes bruités et dérivants : **IMU**, **Baromètre**, **GPS/GNSS**, **RTK** (`FIX/FLOAT/GPS 3D`), **Compas** (interférence magnétique près du poste HT) |
-| `damage_system.gd` | Santé par pièce (`body`, `gimbal`, `arm_0..3`, `prop_0..3`), énergie d'impact `E = ½ m v²`, dégradation moteur → crash |
-| `drone_builder.gd` | Modèles 3D + formes composées `CollisionShape3D` (corps, 4 bras, 4 hélices, nacelle) + import `.GLB/.GLTF` |
-| `world_builder.gd` | Terrain texturé, `StaticBody3D` colliders, végétation instanciée `MultiMeshInstance3D` (LOD `visibility_range_end`), câbles caténaires, éoliennes, SUV, D-RTK 2, NFZ, Thermique IR |
-| `input_rc.gd` | Clavier, Xbox, **`VID_0810` (`R=Ax5, P=Ax2 INV`)**, wizard auto-calibration 2 étapes, vibrations haptiques |
-| `dji_rc_hud.gd` | DJI RC interactive (`RC` / `PRO` / `PLUS`) |
-| `database.gd` | Base JSON multi-pilotes (`user://drone_sim_db.json`), historique, notes moniteur, certificat HTML/PDF, export CSV |
-| `academy_data.gd` | Parcours `L1–L12` Débutant → Pro |
-| `audio_fx.gd` | Synthé audio procédural hors ligne |
+| `drone_data.gd` | Fiches techniques drones (`Mavic 3 / 3E / 3T / M30T / M350 RTK`), conversion GPS, grilles de mission, palettes thermiques |
+| `flight_physics.gd` | Dynamique quadrotor 240 Hz (`M1–M4`, latence `tau_m`, masse + charge utile, traînée 3 axes, `IGE`, `VRS`, vent/turbulences, batterie thermique) et PID en cascade (`resources/pid/*.tres`) |
+| `pid_profile.gd` / `nav_hold_config.gd` / `drone_physics_config.gd` / `battery_config.gd` | Ressources de configuration PID, maintien position/altitude, physique et batterie |
+| `sensors.gd` | Modèles IMU, baromètre, GPS/GNSS, RTK, compas |
+| `damage_system.gd` | Santé par pièce, énergie d’impact, dégradation moteurs et crash |
+| `drone_builder.gd` | Modèles 3D des drones, formes composées `CollisionShape3D`, import `.GLB/.GLTF` |
+| `world_builder.gd` / `world_zones.gd` / `world_expansion.gd` / `world_instancing.gd` / `world_props_catalog.gd` / `world_fx.gd` | Monde 1200 m × 1200 m, terrain `HeightMapShape3D`, obstacles statiques/animés (`AnimatableBody3D` y compris pales d’éoliennes, véhicules, bus, cycliste), végétation `MultiMesh` avec collisions partagées (arbres/rochers/panneaux), câbles caténaires segmentés, tunnels franchissables |
+| `graphics_panel.gd` | Panneau de réglages graphiques (`quality`, `fps`, `scale`, `window`, `vsync`, `blur`, `dof`), persistance `user://graphics_panel.cfg`, `EN / FR / AR` |
+| `input_rc.gd` / `rc_profile.gd` / `rc_plus_bridge.gd` / `rc_bridge_receiver.gd` / `rc_stream_server.gd` | Clavier/souris, manettes, pont RC Plus (`tools/rcplus_xbox.py`), récepteur UDP `127.0.0.1:5005` et serveur HTTP `127.0.0.1:8080` *(fonctions matérielles RC : **non testées avec matériel**)* |
+| `dji_rc_hud.gd` / `rc_frame_overlay.gd` / `flight_screen_ui.gd` / `pilot_hud.gd` | Interface DJI Pilot 2 et radiocommande interactive |
+| `school_data.gd` / `school_eval.gd` / `school_ui.gd` / `virtual_instructor.gd` | École de pilotage (`data/school/*.json`) et évaluations |
+| `database.gd` | Base JSON multi-pilotes (`user://drone_sim_db.json`) |
 | `i18n.gd` | Traductions `EN / FR / AR` |
-| `main.gd` | Orchestrateur principal, HUD DJI Pilot 2, mode `MONITEUR` (`I`) |
+| `audio_fx.gd` | Synthèse audio procédurale hors ligne |
+| `main.gd` | Orchestrateur principal, raccourcis (`F3` PID, `F10` debug collisions, `F11` plein écran), éditeur de scénarios |
 
-## Valeurs Officielles DJI vs Estimées
-- **Officielles DJI** : masse à vide (`mass_kg`), tension cellules (`4S/6S/12S`), autonomie max (`battery_min`), vitesse max `C/N/S`, zoom max, portée LRF (`M30T: 1200m`, `M350: 1800m`), résistance au vent.
-- **`[ESTIMÉ]`** *(signalé dans `flight_physics.gd`)* : moments d'inertie `Ixx/Iyy/Izz`, coefficients `k_T` / `k_Q`, constante moteur `tau_m`, traînée `cd_xy / cd_z`, résistance interne `R_int`, puissance `W/N`.
+## Dossier `rc_bridge/` (Python)
+- `adb_reader.py`, `logcat_reader.py`, `bridge_core.py`, `profiles.py`, `wizard.py`, `rc_bridge.py` — protocole documenté dans `rc_bridge/PROTOCOL.md`.
+- `rc_bridge/profiles/` est exclu du dépôt (profils privés et numéros de série).
 
-## Tests Automatisés
-Lancer en ligne de commande :
-```bat
-tools\godot\Godot_v4.3-stable_win64_console.exe --headless --path godot_project --script res://tests/run_tests.gd
-```
+## Tests automatisés
+- **Godot** (`godot_version/godot_project/tests/`) : `run_tests.gd`, `test_collisions.gd`, `test_flight_dynamics.gd`, `test_nav_hold.gd`, `test_stability_controller.gd`, `test_battery_system.gd`.
+- **Python** (`rc_bridge/tests/`) : `test_rc_bridge.py` (événements simulés en dossier temporaire).

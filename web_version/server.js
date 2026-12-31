@@ -8,7 +8,7 @@ const path = require("path");
 const { exec } = require("child_process");
 
 const ROOT = path.resolve(__dirname);
-const PORT = Number(process.env.PORT) || 8080;
+const PORT = Number(process.env.PORT) || 8081;
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -48,9 +48,8 @@ const server = http.createServer((req, res) => {
 
 server.on("error", (err) => {
   if (err.code === "EADDRINUSE") {
-    console.log(`Server already running at http://127.0.0.1:${PORT}/`);
-    exec(`start "" "http://127.0.0.1:${PORT}/"`);
-    process.exit(0);
+    console.error(`Port ${PORT} deja occupe (${err.code}). Fermez le processus utilisant ce port ou definissez la variable PORT (ex: set PORT=8082).`);
+    process.exit(1);
   }
   console.error(err);
   process.exit(1);

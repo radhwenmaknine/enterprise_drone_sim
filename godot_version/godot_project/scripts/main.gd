@@ -4703,6 +4703,12 @@ func _show_modal(which: String) -> void:
 		for st_it in [["safety", "Sécurité / Safety"], ["control", "Contrôle / Control"], ["camera", "Caméra / Camera"], ["tx", "Transmission"]]:
 			var sk: String = st_it[0]
 			st_tabs.add_child(PilotHud.style_btn(_mk_btn(st_it[1], func(): settings_tab = sk; _show_modal("settings")), "cyan" if settings_tab == sk else "default", 10))
+		if gfx_panel != null:
+			var gfx_btn_lbl := "Graphismes" if I18n.current_lang == "fr" else ("الرسوميات" if I18n.current_lang == "ar" else "Graphics")
+			st_tabs.add_child(PilotHud.style_btn(_mk_btn(gfx_btn_lbl, func():
+				_close_modal()
+				gfx_panel.open_panel()
+			), "default", 10))
 		if settings_tab == "safety":
 			vb.add_child(PilotHud.style_btn(_mk_btn(I18n.t("apas_on") if obs_brake_on else I18n.t("apas_off"), func(): _toggle_obs_brake(); _show_modal("settings")), "green" if obs_brake_on else "default", 10))
 			var chk_ar := CheckBox.new(); chk_ar.text = I18n.t("auto_rth"); chk_ar.button_pressed = auto_rth_enabled

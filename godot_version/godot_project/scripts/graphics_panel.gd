@@ -8,7 +8,6 @@ var cfg := ConfigFile.new()
 var box: VBoxContainer
 var panel: PanelContainer
 var fps_lbl: Label
-var _settings_btn: Button
 var _lang_items: Array[Dictionary] = []
 
 func _tr(en: String, fr: String, ar: String) -> String:
@@ -85,6 +84,11 @@ func _check(title: String, key: String, current: bool, tr_title: Array = []) -> 
 	if tr_title.size() == 3:
 		_lang_items.append({"kind": "btn", "node": c, "tr": tr_title})
 
+func open_panel() -> void:
+	_refresh_lang()
+	if panel != null:
+		panel.visible = true
+
 func _refresh_lang() -> void:
 	for it in _lang_items:
 		var k := str(it["kind"])
@@ -97,8 +101,6 @@ func _refresh_lang() -> void:
 			for i in range(mini(opt.item_count, tn.size())):
 				var row_t: Array = tn[i]
 				opt.set_item_text(i, _tr(str(row_t[0]), str(row_t[1]), str(row_t[2])))
-	if _settings_btn != null and is_instance_valid(_settings_btn):
-		_settings_btn.text = _tr("Graphics", "Graphismes", "الرسوميات")
 
 func save_setting(key: String, value: Variant) -> void:
 	cfg.set_value("gfx", key, value)
@@ -136,28 +138,5 @@ func _apply(key: String, value: Variant) -> void:
 			main.cam_dof_enabled = bool(value)
 
 func _process(_delta: float) -> void:
-	_add_settings_button()
 	if panel.visible:
 		fps_lbl.text = "%s — %d FPS" % [_tr("Graphics", "Graphismes", "الرسوميات"), Engine.get_frames_per_second()]
-
-# Ajoute le bouton "Graphismes" dans le menu Paramètres (reconstruit à chaque ouverture)
-func _add_settings_button() -> void:
-	if main.current_modal != "settings" or not main.modal_root.visible:
-		return
-	for n in main.modal_root.find_children("*", "Button", true, false):
-		if n.text != "Sécurité / Safety" or n.is_queued_for_deletion():
-			continue
-		var tabs: Node = n.get_parent()
-		if tabs.has_meta("gfx_button"):
-			return
-		tabs.set_meta("gfx_button", true)
-		var b := Button.new()
-		b.text = _tr("Graphics", "Graphismes", "الرسوميات")
-		b.focus_mode = Control.FOCUS_NONE
-		b.pressed.connect(func():
-			main._close_modal()
-			panel.visible = true
-		)
-		_settings_btn = b
-		tabs.add_child(b)
-		return

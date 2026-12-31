@@ -37,6 +37,10 @@ func start(listen_port: int = DEFAULT_PORT) -> bool:
 	_server = TCPServer.new()
 	var err := _server.listen(port, BIND_HOST)
 	if err != OK:
+		if err == ERR_ALREADY_IN_USE:
+			push_warning("RcStreamServer: le port %s:%d est deja occupe (ERR_ALREADY_IN_USE). Flux HTTP desactive." % [BIND_HOST, port])
+		else:
+			push_warning("RcStreamServer: impossible d'ouvrir %s:%d (code %d)." % [BIND_HOST, port, err])
 		_server = null
 		return false
 	_enc_stop = false
