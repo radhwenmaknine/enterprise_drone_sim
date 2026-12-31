@@ -1413,9 +1413,10 @@ func _apply_m350_payload(pid: String) -> void:
 	_show_banner(I18n.t("b_m350_pl") % [str(pl["name"]), float(pl["mass_kg"])], 2.5)
 
 var prev_lin_vel := Vector3.ZERO
+var reset_grace_sec := 0.0
 
 func _on_drone_body_entered(_other: Node) -> void:
-	if flight_state == "grounded" or flight_state == "crashed":
+	if flight_state == "grounded" or flight_state == "crashed" or reset_grace_sec > 0.0:
 		return
 	if drone_rb == null:
 		return
@@ -1435,6 +1436,9 @@ func _on_drone_body_entered(_other: Node) -> void:
 
 func _reset_drone(scenario: String) -> void:
 	vel = Vector3.ZERO; pitch = 0.0; roll = 0.0
+	prev_lin_vel = Vector3.ZERO
+	reset_grace_sec = 0.35
+	last_sticks = {"lx": 0.0, "ly": 0.0, "rx": 0.0, "ry": 0.0}
 	crash_ang_vel = Vector3.ZERO; crash_on_ground = false
 	flight_state = "grounded"; battery_pct = 100.0
 	voltage_v = float(spec["cells"]) * float(spec["full_cell_v"])
@@ -1493,10 +1497,15 @@ func _reset_drone(scenario: String) -> void:
 	else:
 		pos = Vector3(0, DroneData.ground_clearance(spec), 0); yaw = 0.0; gimbal_pitch = -15.0
 	if drone_rb != null:
-		drone_rb.global_position = pos
+		var reset_xf := Transform3D(Basis().rotated(Vector3.UP, yaw), pos)
+		drone_rb.global_transform = reset_xf
 		drone_rb.linear_velocity = Vector3.ZERO
 		drone_rb.angular_velocity = Vector3.ZERO
-		drone_rb.rotation = Vector3(0, yaw, 0)
+		drone_rb.sleeping = false
+		PhysicsServer3D.body_set_state(drone_rb.get_rid(), PhysicsServer3D.BODY_STATE_TRANSFORM, reset_xf)
+		PhysicsServer3D.body_set_state(drone_rb.get_rid(), PhysicsServer3D.BODY_STATE_LINEAR_VELOCITY, Vector3.ZERO)
+		PhysicsServer3D.body_set_state(drone_rb.get_rid(), PhysicsServer3D.BODY_STATE_ANGULAR_VELOCITY, Vector3.ZERO)
+		PhysicsServer3D.body_set_state(drone_rb.get_rid(), PhysicsServer3D.BODY_STATE_SLEEPING, false)
 	_update_drone_visuals(0.0)
 
 func _sync_motion_blur() -> void:
@@ -2552,6 +2561,8 @@ func _physics_process(delta: float) -> void:
 		return
 
 	drone_rb.freeze = false
+	if reset_grace_sec > 0.0:
+		reset_grace_sec = maxf(0.0, reset_grace_sec - delta)
 	var gy := _ground_y()
 	var agl := maxf(0.0, drone_rb.global_position.y - gy)
 
