@@ -171,6 +171,30 @@ static func _reg(reg_list: Array, mi: MeshInstance3D, temp_c: float, label: Stri
 		aabb = aabb.grow(pad)
 		obs_list.append(aabb)
 
+static func _add_static_cyl(parent: Node3D, r: float, h: float, pos: Vector3, rot: Vector3 = Vector3.ZERO) -> void:
+	var sb := StaticBody3D.new()
+	var cs := CollisionShape3D.new()
+	var sh := CylinderShape3D.new(); sh.radius = r; sh.height = h
+	cs.shape = sh; cs.position = pos; cs.rotation = rot
+	sb.add_child(cs)
+	parent.add_child(sb)
+
+static func _add_static_box(parent: Node3D, sz: Vector3, pos: Vector3) -> void:
+	var sb := StaticBody3D.new()
+	var cs := CollisionShape3D.new()
+	var sh := BoxShape3D.new(); sh.size = sz
+	cs.shape = sh; cs.position = pos
+	sb.add_child(cs)
+	parent.add_child(sb)
+
+static func _add_static_sph(parent: Node3D, r: float, pos: Vector3) -> void:
+	var sb := StaticBody3D.new()
+	var cs := CollisionShape3D.new()
+	var sh := SphereShape3D.new(); sh.radius = r
+	cs.shape = sh; cs.position = pos
+	sb.add_child(cs)
+	parent.add_child(sb)
+
 static func build(parent: Node3D) -> Dictionary:
 	var thermal_objs: Array = []
 	var obstacles: Array = []
@@ -258,6 +282,7 @@ static func build(parent: Node3D) -> Dictionary:
 	# Wind sock
 	var sp := _cyl(parent, 0.08, 0.11, 5.5, Vector3(8.5, 2.75, 5.5), Color(0.88, 0.90, 0.93), 0.35, 0.6, 10)
 	_reg(thermal_objs, sp, 20.0, "Wind Pole")
+	_add_static_cyl(parent, 0.12, 5.5, Vector3(8.5, 2.75, 5.5))
 	var wind_sock := Node3D.new()
 	wind_sock.position = Vector3(8.5, 5.3, 5.5)
 	var sc := _cone(wind_sock, 0.35, 1.9, Vector3(0.95, 0, 0), Color(0.98, 0.45, 0.09), 10)
@@ -283,6 +308,7 @@ static func build(parent: Node3D) -> Dictionary:
 	rtk_led.material_override = rtk_mat
 	rtk_led.position = Vector3(0.16, 2.24, 0)
 	rtk.add_child(rtk_led)
+	_add_static_cyl(rtk, 0.35, 2.3, Vector3(0, 1.15, 0))
 	parent.add_child(rtk)
 	fx_nodes.append(rtk)
 
@@ -323,7 +349,8 @@ static func build(parent: Node3D) -> Dictionary:
 			panel.rotation.x = 0.36
 			_reg(thermal_objs, panel, 92.0 if f1 else (78.0 if f2 else 34.0), "HOT CELL FAULT" if f1 else ("STRING OVERHEAT" if f2 else "Solar Panel"), obstacles, true, 0.15)
 			for lx in [-1.8, 1.8]:
-				_box(parent, Vector3(0.16, 1.45, 0.16), Vector3(px + lx, 0.72, pz), Color(0.70, 0.75, 0.80), 0.38, 0.7)
+				var sleg := _box(parent, Vector3(0.16, 1.45, 0.16), Vector3(px + lx, 0.72, pz), Color(0.70, 0.75, 0.80), 0.38, 0.7)
+				_add_static_box(parent, Vector3(0.18, 1.45, 0.18), sleg.position)
 	var inv := _box(parent, Vector3(2.6, 2.3, 1.7), Vector3(-19, 1.15, -45), Color(0.88, 0.90, 0.92), 0.32, 0.35)
 	_reg(thermal_objs, inv, 63.0, "Solar Inverter", obstacles, true, 0.2)
 
@@ -351,9 +378,10 @@ static func build(parent: Node3D) -> Dictionary:
 		var tw := _box(parent, Vector3(2.2, 18, 2.2), Vector3(60, 9, pz), Color(0.66, 0.70, 0.75), 0.38, 0.72)
 		_reg(thermal_objs, tw, 19.0, "HV Pylon", obstacles, true, 0.3)
 		var arm := _box(parent, Vector3(10, 0.7, 0.7), Vector3(60, 16, pz), Color(0.66, 0.70, 0.75), 0.38, 0.72)
-		_reg(thermal_objs, arm, 19.0, "Pylon Arm")
+		_reg(thermal_objs, arm, 19.0, "Pylon Arm", obstacles, true, 0.15)
 		for ox in [-4.2, 0.0, 4.2]:
-			_cyl(parent, 0.16, 0.24, 1.2, Vector3(60.0 + ox, 15.1, pz), Color(0.32, 0.38, 0.46), 0.22, 0.3, 8)
+			var ins_s := _cyl(parent, 0.16, 0.24, 1.2, Vector3(60.0 + ox, 15.1, pz), Color(0.32, 0.38, 0.46), 0.22, 0.3, 8)
+			_add_static_cyl(parent, 0.22, 1.2, ins_s.position)
 
 	# Sagging catenary power lines using ImmediateMesh
 	var wire_mi := MeshInstance3D.new()
@@ -361,13 +389,27 @@ static func build(parent: Node3D) -> Dictionary:
 	var wmat := StandardMaterial3D.new()
 	wmat.albedo_color = Color(0.12, 0.15, 0.18)
 	wmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	var wire_col_body := StaticBody3D.new()
+	wire_col_body.name = "HVWireColliders"
+	parent.add_child(wire_col_body)
 	im.surface_begin(Mesh.PRIMITIVE_LINES, wmat)
 	for ox in [-4.2, 0.0, 4.2]:
 		for i in range(14):
 			var t0 := float(i) / 14.0
 			var t1 := float(i + 1) / 14.0
-			im.surface_add_vertex(Vector3(60.0 + ox, 14.5 - 2.6 * 4.0 * t0 * (1.0 - t0), -52.0 + t0 * 28.0))
-			im.surface_add_vertex(Vector3(60.0 + ox, 14.5 - 2.6 * 4.0 * t1 * (1.0 - t1), -52.0 + t1 * 28.0))
+			var q0 := Vector3(60.0 + ox, 14.5 - 2.6 * 4.0 * t0 * (1.0 - t0), -52.0 + t0 * 28.0)
+			var q1 := Vector3(60.0 + ox, 14.5 - 2.6 * 4.0 * t1 * (1.0 - t1), -52.0 + t1 * 28.0)
+			im.surface_add_vertex(q0)
+			im.surface_add_vertex(q1)
+			var seg_v := q1 - q0
+			var seg_len := seg_v.length()
+			if seg_len > 0.05:
+				var wcs := CollisionShape3D.new()
+				var wsh := CylinderShape3D.new(); wsh.radius = 0.14; wsh.height = seg_len
+				wcs.shape = wsh
+				var q_rot := Quaternion(Vector3.UP, seg_v / seg_len)
+				wcs.transform = Transform3D(Basis(q_rot), (q0 + q1) * 0.5)
+				wire_col_body.add_child(wcs)
 	im.surface_end()
 	wire_mi.mesh = im
 	parent.add_child(wire_mi)
@@ -392,6 +434,7 @@ static func build(parent: Node3D) -> Dictionary:
 	_reg(thermal_objs, stk, 66.0, "Exhaust Stack", obstacles, true, 0.25)
 	var stkt := _cyl(parent, 1.0, 1.1, 1.2, Vector3(-22, 22.2, 35), Color(0.94, 0.27, 0.27), 0.35, 0.1, 16)
 	_reg(thermal_objs, stkt, 115.0, "HOT EXHAUST")
+	_add_static_cyl(parent, 1.1, 1.2, stkt.position)
 
 	# Tower Crane (0, 0, -68)
 	var mast := _box(parent, Vector3(2.2, 30, 2.2), Vector3(0, 15, -68), Color(0.94, 0.72, 0.04), 0.38, 0.48)
@@ -399,8 +442,11 @@ static func build(parent: Node3D) -> Dictionary:
 	var jib := _box(parent, Vector3(30, 1.4, 1.4), Vector3(6.5, 29.5, -68), Color(0.94, 0.72, 0.04), 0.38, 0.48)
 	_reg(thermal_objs, jib, 21.0, "Crane Jib", obstacles, true, 0.25)
 	_box(parent, Vector3(2.4, 2.6, 2.2), Vector3(2.2, 28.0, -66.7), Color(0.06, 0.09, 0.16), 0.10, 0.88)
+	_add_static_box(parent, Vector3(2.4, 2.6, 2.2), Vector3(2.2, 28.0, -66.7))
 	_box(parent, Vector3(3.4, 2.1, 2.2), Vector3(-7.5, 29.8, -68), Color(0.58, 0.64, 0.72), 0.86)
+	_add_static_box(parent, Vector3(3.4, 2.1, 2.2), Vector3(-7.5, 29.8, -68))
 	_cyl(parent, 0.05, 0.05, 13.0, Vector3(16.0, 22.8, -68.0), Color(0.12, 0.15, 0.18), 0.6, 0.5, 6)
+	_add_static_cyl(parent, 0.12, 13.0, Vector3(16.0, 22.8, -68.0))
 
 	# Wind turbines (4 original + 6 ridge expansion turbines across enlarged valley)
 	var t_coords := [
@@ -412,14 +458,23 @@ static func build(parent: Node3D) -> Dictionary:
 		var ty_base := WorldFx.terrain_height(tc.x, tc.y)
 		var tt := _cyl(parent, 0.65, 1.35, 36.0, Vector3(tc.x, ty_base + 18.0, tc.y), Color(0.92, 0.94, 0.96), 0.36, 0.25, 12)
 		_reg(thermal_objs, tt, 20.0, "Wind Turbine")
+		_add_static_cyl(parent, 1.05, 36.0, Vector3(tc.x, ty_base + 18.0, tc.y))
 		_box(parent, Vector3(2.2, 1.8, 4.2), Vector3(tc.x, ty_base + 36.2, tc.y), Color(0.92, 0.94, 0.96), 0.36, 0.25)
+		_add_static_box(parent, Vector3(2.2, 1.8, 4.2), Vector3(tc.x, ty_base + 36.2, tc.y))
 		var hub := Node3D.new()
 		hub.position = Vector3(tc.x, ty_base + 36.2, tc.y + 2.3)
+		var hub_ab := AnimatableBody3D.new()
 		for b in range(3):
 			var arm := Node3D.new()
 			arm.rotation.z = float(b) / 3.0 * TAU
 			_box(arm, Vector3(0.65, 15.5, 0.22), Vector3(0, 7.8, 0), Color.WHITE, 0.32)
 			hub.add_child(arm)
+			var bcs := CollisionShape3D.new()
+			var bsh := BoxShape3D.new(); bsh.size = Vector3(0.7, 15.5, 0.3)
+			bcs.shape = bsh
+			bcs.transform = Transform3D(Basis().rotated(Vector3.BACK, float(b) / 3.0 * TAU), Basis().rotated(Vector3.BACK, float(b) / 3.0 * TAU) * Vector3(0, 7.8, 0))
+			hub_ab.add_child(bcs)
+		hub.add_child(hub_ab)
 		parent.add_child(hub)
 		fx_nodes.append(hub)
 		turbines.append(hub)
@@ -451,11 +506,18 @@ static func build(parent: Node3D) -> Dictionary:
 		Vector2(-18,-14), Vector2(-68,-28), Vector2(-74,-56), Vector2(-64,12), Vector2(20,68), Vector2(76,60),
 		Vector2(-24,-92), Vector2(22,-88), Vector2(-92,38), Vector2(-88,-42),
 	]
+	var tree_col_body := StaticBody3D.new()
+	tree_col_body.name = "TreeColliders"
+	parent.add_child(tree_col_body)
 	for i in range(trees.size()):
 		var tc: Vector2 = trees[i]
 		var h := 7.8 + float(i % 4) * 2.1
 		var trk := _cyl(parent, 0.28, 0.50, h * 0.46, Vector3(tc.x, h * 0.23, tc.y), Color(0.32, 0.22, 0.15), 0.96, 0.0, 8)
 		_reg(thermal_objs, trk, 14.0, "Tree Trunk")
+		var tcs := CollisionShape3D.new()
+		var tsh := CylinderShape3D.new(); tsh.radius = 0.44; tsh.height = h * 0.46
+		tcs.shape = tsh; tcs.position = trk.position
+		tree_col_body.add_child(tcs)
 		if i % 2 == 0:
 			# Sculpted Broadleaf Canopy (overlapping foliage globes)
 			var cbase := Color(0.14 + _hash(i, 5) * 0.06, 0.34 + _hash(i, 6) * 0.10, 0.16)
@@ -470,13 +532,23 @@ static func build(parent: Node3D) -> Dictionary:
 				sp_c.position = Vector3(tc.x + cos(off_ang) * off_r, h * (0.58 + float(ci % 2) * 0.14), tc.y + sin(off_ang) * off_r)
 				parent.add_child(sp_c)
 				_reg(thermal_objs, sp_c, 12.0, "Oak Foliage", obstacles, ci == 0, 0.1)
+				var fcs := CollisionShape3D.new()
+				var fsh := SphereShape3D.new(); fsh.radius = sph.radius * 0.92
+				fcs.shape = fsh; fcs.position = sp_c.position
+				tree_col_body.add_child(fcs)
 				tree_crowns.append({"node": sp_c, "phase": float(i) * 0.7 + float(ci) * 0.4})
 		else:
 			# Crisp Alpine Pine (4 tapered bough tiers)
 			for tier in range(4):
 				var ccol := Color(0.11, 0.28 + float(tier) * 0.025, 0.15)
-				var cr := _cone(parent, 2.7 - float(tier) * 0.55, h * (0.34 - float(tier) * 0.04), Vector3(tc.x, h * (0.42 + float(tier) * 0.16), tc.y), ccol, 9)
+				var t_r := 2.7 - float(tier) * 0.55
+				var t_h := h * (0.34 - float(tier) * 0.04)
+				var cr := _cone(parent, t_r, t_h, Vector3(tc.x, h * (0.42 + float(tier) * 0.16), tc.y), ccol, 9)
 				_reg(thermal_objs, cr, 12.0, "Pine Foliage", obstacles, tier == 0, 0.1)
+				var pcs := CollisionShape3D.new()
+				var psh := CylinderShape3D.new(); psh.radius = maxf(0.45, t_r * 0.72); psh.height = t_h
+				pcs.shape = psh; pcs.position = cr.position
+				tree_col_body.add_child(pcs)
 				tree_crowns.append({"node": cr, "phase": float(i) * 0.7 + float(tier) * 0.4})
 
 	# Rescue SUV + glowing red/blue lightbar
@@ -713,6 +785,7 @@ static func build(parent: Node3D) -> Dictionary:
 	_reg(thermal_objs, deck, 32.0, "Bridge Deck", obstacles, true, 0.2)
 	for gz in [93.4, 102.6]:
 		_box(parent, Vector3(54.0, 0.9, 0.25), Vector3(0.0, 10.2, gz), Color(0.45, 0.48, 0.52), 0.5, 0.4)
+		_add_static_box(parent, Vector3(54.0, 0.9, 0.25), Vector3(0.0, 10.2, gz))
 	# Visible expansion joint crack defect on deck
 	var deck_crack := _box(parent, Vector3(0.55, 0.18, 9.2), Vector3(4.5, 9.82, 98.0), Color(0.22, 0.16, 0.14), 0.95)
 	_reg(thermal_objs, deck_crack, 52.0, "BRIDGE EXPANSION CRACK")
@@ -730,6 +803,7 @@ static func build(parent: Node3D) -> Dictionary:
 		var dish := _cyl(parent, 0.9, 0.9, 0.4, Vector3(102.0 + cos(d_ang) * 1.4, 32.0, 10.0 + sin(d_ang) * 1.4), Color(0.92, 0.93, 0.95), 0.3)
 		dish.rotation.z = PI * 0.5
 		_reg(thermal_objs, dish, 91.0 if d_ang == 0.0 else 38.0, "HOT 5G RRU" if d_ang == 0.0 else "5G Antenna")
+		_add_static_cyl(parent, 0.9, 0.4, dish.position, dish.rotation)
 
 	# 4. Forest Wildfire Front (+102, 0, +92) + rising smoke puffs
 	var w_smk_mat := StandardMaterial3D.new()
@@ -870,7 +944,8 @@ static func apply_thermal(world: Dictionary, active: bool, palette: String, emis
 			var bucket := int(round(app_t / 4.0))
 			if not th_cache.has(bucket):
 				var mat := StandardMaterial3D.new()
-				mat.albedo_color = DroneData.thermal_color(float(bucket) * 4.0, palette)
+				var dd := (Engine.get_main_loop() as SceneTree).root.get_node_or_null("DroneData")
+				mat.albedo_color = dd.thermal_color(float(bucket) * 4.0, palette) if dd != null else Color.WHITE
 				mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 				th_cache[bucket] = mat
 			mi.material_override = th_cache[bucket]

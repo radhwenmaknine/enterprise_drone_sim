@@ -230,6 +230,14 @@ static func build_zoned_instances(parent: Node3D, fx_nodes: Array, bark_pbr: Dic
 		tz_crn[zi].append(Transform3D(Basis().scaled(Vector3(sc_t * 1.15, sc_t * 1.05, sc_t * 1.15)), Vector3(tx, ty + 7.2 * sc_t, tz)))
 		tz_col[zi].append(Color(0.14 + _hash(ti, 214) * 0.06, 0.28 + _hash(ti, 215) * 0.09, 0.15 + _hash(ti, 216) * 0.04))
 
+	var veg_col_body := StaticBody3D.new()
+	veg_col_body.name = "InstancedVegColliders"
+	parent.add_child(veg_col_body)
+	var shared_trk_sh := CylinderShape3D.new(); shared_trk_sh.radius = 0.46; shared_trk_sh.height = 5.0
+	var shared_crn_sh := SphereShape3D.new(); shared_crn_sh.radius = 3.1
+	var shared_rock_sh := SphereShape3D.new(); shared_rock_sh.radius = 1.35
+	var shared_sign_sh := CylinderShape3D.new(); shared_sign_sh.radius = 0.06; shared_sign_sh.height = 2.4
+
 	for zi in range(4):
 		if tz_crn[zi].is_empty(): continue
 		var cnt: int = tz_crn[zi].size()
@@ -240,6 +248,13 @@ static func build_zoned_instances(parent: Node3D, fx_nodes: Array, bark_pbr: Dic
 			tmm.set_instance_transform(j, tz_trk[zi][j])
 			cmm0.set_instance_transform(j, tz_crn[zi][j]); cmm0.set_instance_color(j, tz_col[zi][j])
 			cmm1.set_instance_transform(j, tz_crn[zi][j]); cmm1.set_instance_color(j, tz_col[zi][j])
+			var trk_xf: Transform3D = tz_trk[zi][j]
+			var crn_xf: Transform3D = tz_crn[zi][j]
+			var crn_s := (crn_xf.basis.get_scale().x + crn_xf.basis.get_scale().y + crn_xf.basis.get_scale().z) / 3.0
+			var cs_t := CollisionShape3D.new(); cs_t.shape = shared_trk_sh; cs_t.transform = trk_xf
+			veg_col_body.add_child(cs_t)
+			var cs_c := CollisionShape3D.new(); cs_c.shape = shared_crn_sh; cs_c.transform = Transform3D(Basis().scaled(Vector3.ONE * crn_s), crn_xf.origin)
+			veg_col_body.add_child(cs_c)
 		var tmmi := MultiMeshInstance3D.new(); tmmi.name = "TreeTrkZone_%d" % zi; tmmi.multimesh = tmm; tmmi.visibility_range_end = 220.0; parent.add_child(tmmi); fx_nodes.append(tmmi)
 		var cmmi0 := MultiMeshInstance3D.new(); cmmi0.name = "TreeCrownLOD0_Zone_%d" % zi; cmmi0.multimesh = cmm0; cmmi0.visibility_range_end = 190.0; parent.add_child(cmmi0); fx_nodes.append(cmmi0)
 		var cmmi1 := MultiMeshInstance3D.new(); cmmi1.name = "TreeCrownLOD1_Zone_%d" % zi; cmmi1.multimesh = cmm1; cmmi1.visibility_range_begin = 185.0; cmmi1.visibility_range_end = 420.0; parent.add_child(cmmi1); fx_nodes.append(cmmi1)
@@ -271,6 +286,10 @@ static func build_zoned_instances(parent: Node3D, fx_nodes: Array, bark_pbr: Dic
 		for j in range(cnt):
 			rm0.set_instance_transform(j, rz_xf[zi][j]); rm0.set_instance_color(j, rz_col[zi][j])
 			rm1.set_instance_transform(j, rz_xf[zi][j]); rm1.set_instance_color(j, rz_col[zi][j])
+			var r_xf: Transform3D = rz_xf[zi][j]
+			var r_s := (r_xf.basis.get_scale().x + r_xf.basis.get_scale().y + r_xf.basis.get_scale().z) / 3.0
+			var cs_r := CollisionShape3D.new(); cs_r.shape = shared_rock_sh; cs_r.transform = Transform3D(Basis().scaled(Vector3.ONE * r_s), r_xf.origin)
+			veg_col_body.add_child(cs_r)
 		var rmi0 := MultiMeshInstance3D.new(); rmi0.name = "RocksLOD0_Zone_%d" % zi; rmi0.multimesh = rm0; rmi0.visibility_range_end = 160.0; parent.add_child(rmi0); fx_nodes.append(rmi0)
 		var rmi1 := MultiMeshInstance3D.new(); rmi1.name = "RocksLOD1_Zone_%d" % zi; rmi1.multimesh = rm1; rmi1.visibility_range_begin = 155.0; rmi1.visibility_range_end = 320.0; parent.add_child(rmi1); fx_nodes.append(rmi1)
 
@@ -303,6 +322,8 @@ static func build_zoned_instances(parent: Node3D, fx_nodes: Array, bark_pbr: Dic
 		for j in range(cnt):
 			spm.set_instance_transform(j, sz_post[zi][j])
 			sfm.set_instance_transform(j, sz_face[zi][j]); sfm.set_instance_color(j, sz_col[zi][j])
+			var cs_s := CollisionShape3D.new(); cs_s.shape = shared_sign_sh; cs_s.transform = sz_post[zi][j]
+			veg_col_body.add_child(cs_s)
 		var spmi := MultiMeshInstance3D.new(); spmi.name = "SignsPostZone_%d" % zi; spmi.multimesh = spm; spmi.visibility_range_end = 140.0; parent.add_child(spmi); fx_nodes.append(spmi)
 		var sfmi := MultiMeshInstance3D.new(); sfmi.name = "SignsFaceZone_%d" % zi; sfmi.multimesh = sfm; sfmi.visibility_range_end = 140.0; parent.add_child(sfmi); fx_nodes.append(sfmi)
 

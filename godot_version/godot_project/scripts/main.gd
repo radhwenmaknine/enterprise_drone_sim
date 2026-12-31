@@ -1811,6 +1811,8 @@ func _input(ev: InputEvent) -> void:
 			elif k == KEY_4: _set_cam("split")
 			elif k == KEY_F3 and pid_dbg_panel != null:
 				pid_dbg_panel.visible = not pid_dbg_panel.visible
+			elif k == KEY_F10:
+				_toggle_collision_debug()
 			elif k == KEY_F11:
 				_toggle_fullscreen_saved()
 
@@ -5181,6 +5183,59 @@ func _toggle_vr_mode() -> void:
 	canvas_layer.move_child(vr_overlay, 0)
 	_show_banner(I18n.t("vr_stereo_on"), 2.8)
 
+var custom_col_nodes: Array = []
+var custom_obs_aabbs: Array = []
+var col_debug_active := false
+var col_debug_root: Node3D
+
+func _toggle_collision_debug() -> void:
+	col_debug_active = not col_debug_active
+	if not col_debug_active:
+		if col_debug_root != null:
+			col_debug_root.queue_free()
+			col_debug_root = null
+		_show_banner("Collision Debug: OFF", 1.5)
+		return
+	col_debug_root = Node3D.new()
+	col_debug_root.name = "CollisionDebugRoot"
+	add_child(col_debug_root)
+	var dbg_mat := StandardMaterial3D.new()
+	dbg_mat.albedo_color = Color(0.1, 0.95, 0.45, 0.28)
+	dbg_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	dbg_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	dbg_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var dbg_anim_mat := StandardMaterial3D.new()
+	dbg_anim_mat.albedo_color = Color(1.0, 0.45, 0.1, 0.35)
+	dbg_anim_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	dbg_anim_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	dbg_anim_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	_build_col_debug_rec(self, dbg_mat, dbg_anim_mat)
+	_show_banner("Collision Debug: ON (F10)", 1.8)
+
+func _build_col_debug_rec(node: Node, stat_mat: StandardMaterial3D, anim_mat: StandardMaterial3D) -> void:
+	if node == col_debug_root or node == drone_rb:
+		return
+	if node is CollisionShape3D:
+		var cs := node as CollisionShape3D
+		if cs.shape != null and not (cs.shape is HeightMapShape3D):
+			var mi := MeshInstance3D.new()
+			var parent_body := cs.get_parent()
+			mi.material_override = anim_mat if parent_body is AnimatableBody3D else stat_mat
+			if cs.shape is BoxShape3D:
+				var bm := BoxMesh.new(); bm.size = (cs.shape as BoxShape3D).size; mi.mesh = bm
+			elif cs.shape is CylinderShape3D:
+				var cm := CylinderMesh.new(); cm.top_radius = (cs.shape as CylinderShape3D).radius; cm.bottom_radius = cm.top_radius; cm.height = (cs.shape as CylinderShape3D).height; cm.radial_segments = 10; mi.mesh = cm
+			elif cs.shape is SphereShape3D:
+				var sm := SphereMesh.new(); sm.radius = (cs.shape as SphereShape3D).radius; sm.height = sm.radius * 2.0; sm.radial_segments = 10; sm.rings = 6; mi.mesh = sm
+			elif cs.shape is CapsuleShape3D:
+				var pm := CapsuleMesh.new(); pm.radius = (cs.shape as CapsuleShape3D).radius; pm.height = (cs.shape as CapsuleShape3D).height; pm.radial_segments = 10; mi.mesh = pm
+			if mi.mesh != null:
+				mi.global_transform = cs.global_transform
+				mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				col_debug_root.add_child(mi)
+	for ch in node.get_children():
+		_build_col_debug_rec(ch, stat_mat, anim_mat)
+
 func _add_custom_item(kind: String, p: Vector3) -> void:
 	custom_items.append({"kind": kind, "x": p.x, "y": p.y, "z": p.z})
 	var root_n: Node3D = world["custom_root"]
@@ -5193,7 +5248,10 @@ func _add_custom_item(kind: String, p: Vector3) -> void:
 		root_n.add_child(mi)
 		var cs := CollisionShape3D.new(); var bs := BoxShape3D.new(); bs.size = Vector3(2.2, 14.0, 2.2)
 		cs.shape = bs; cs.position = p; col_n.add_child(cs)
-		(world["obstacles"] as Array).append(AABB(p - Vector3(1.1, 7.0, 1.1), Vector3(2.2, 14.0, 2.2)))
+		custom_col_nodes.append(cs)
+		var ob_box := AABB(p - Vector3(1.1, 7.0, 1.1), Vector3(2.2, 14.0, 2.2))
+		(world["obstacles"] as Array).append(ob_box)
+		custom_obs_aabbs.append(ob_box)
 	elif kind == "thermal":
 		var mi := MeshInstance3D.new()
 		var sm := SphereMesh.new(); sm.radius = 0.85; sm.height = 1.7
@@ -5206,6 +5264,16 @@ func _clear_custom_items() -> void:
 	custom_items.clear()
 	for ch in (world["custom_root"] as Node3D).get_children():
 		ch.queue_free()
+	for cnode in custom_col_nodes:
+		if is_instance_valid(cnode):
+			cnode.queue_free()
+	custom_col_nodes.clear()
+	var obs_arr: Array = world["obstacles"]
+	for ob_box in custom_obs_aabbs:
+		var idx := obs_arr.find(ob_box)
+		if idx >= 0:
+			obs_arr.remove_at(idx)
+	custom_obs_aabbs.clear()
 	var f := FileAccess.open("user://custom_scenarios.json", FileAccess.WRITE)
 	if f != null: f.store_string("[]"); f.close()
 

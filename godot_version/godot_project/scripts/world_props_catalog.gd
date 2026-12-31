@@ -51,6 +51,30 @@ static func _add_box_col(parent: Node3D, sz: Vector3, pos: Vector3) -> void:
 	sb.add_child(cs)
 	parent.add_child(sb)
 
+static func _add_anim_box_col(parent: Node3D, sz: Vector3, pos: Vector3) -> void:
+	var ab := AnimatableBody3D.new()
+	var cs := CollisionShape3D.new()
+	var sh := BoxShape3D.new(); sh.size = sz
+	cs.shape = sh; cs.position = pos
+	ab.add_child(cs)
+	parent.add_child(ab)
+
+static func _add_cyl_col(parent: Node3D, r: float, h: float, pos: Vector3) -> void:
+	var sb := StaticBody3D.new()
+	var cs := CollisionShape3D.new()
+	var sh := CylinderShape3D.new(); sh.radius = r; sh.height = h
+	cs.shape = sh; cs.position = pos
+	sb.add_child(cs)
+	parent.add_child(sb)
+
+static func _add_cap_col(parent: Node3D, r: float, h: float, pos: Vector3, rot: Vector3 = Vector3.ZERO) -> void:
+	var sb := StaticBody3D.new()
+	var cs := CollisionShape3D.new()
+	var sh := CapsuleShape3D.new(); sh.radius = r; sh.height = h
+	cs.shape = sh; cs.position = pos; cs.rotation = rot
+	sb.add_child(cs)
+	parent.add_child(sb)
+
 static func _reg_prop(ctx: Dictionary, mi: MeshInstance3D, temp_c: float, label: String) -> void:
 	(ctx["thermal_objs"] as Array).append({"mesh": mi, "temp": temp_c, "label": label, "orig_mat": mi.material_override})
 
@@ -118,7 +142,10 @@ static func build_all(parent: Node3D, ctx: Dictionary) -> Dictionary:
 		_mk_mesh_box(tun_n, Vector3(2.2, 7.2, 18.0), Vector3(4.2, 3.6, 0), Color(0.54, 0.56, 0.58), 0.88, 0.0, 480.0)
 		_mk_mesh_box(tun_n, Vector3(10.6, 2.2, 18.0), Vector3(0, 8.2, 0), Color(0.48, 0.50, 0.53), 0.90, 0.0, 480.0)
 		_reg_prop(ctx, t_wall_l, 19.0, "Rail Tunnel Portal")
-		_add_box_col(tun_n, Vector3(10.8, 9.2, 18.0), Vector3(0, 4.6, 0))
+		# Open passable tunnel: 2 side walls + roof
+		_add_box_col(tun_n, Vector3(2.2, 7.2, 18.0), Vector3(-4.2, 3.6, 0))
+		_add_box_col(tun_n, Vector3(2.2, 7.2, 18.0), Vector3(4.2, 3.6, 0))
+		_add_box_col(tun_n, Vector3(10.6, 2.2, 18.0), Vector3(0, 8.2, 0))
 		parent.add_child(tun_n)
 		_save_reusable_scene(tun_n, "rail_tunnel")
 
@@ -146,7 +173,7 @@ static func build_all(parent: Node3D, ctx: Dictionary) -> Dictionary:
 		var b_body := _mk_mesh_box(bus_n, Vector3(2.5, 2.9, 10.6), Vector3(0, 1.75, 0), Color(0.16, 0.48, 0.84), 0.35, 0.4, 380.0)
 		_mk_mesh_box(bus_n, Vector3(2.54, 1.0, 9.6), Vector3(0, 2.1, 0), Color(0.08, 0.14, 0.22), 0.08, 0.2, 320.0)
 		_reg_prop(ctx, b_body, 38.0, "City Transit Bus")
-		_add_box_col(bus_n, Vector3(2.6, 3.1, 10.8), Vector3(0, 1.6, 0))
+		_add_anim_box_col(bus_n, Vector3(2.6, 3.1, 10.8), Vector3(0, 1.6, 0))
 		parent.add_child(bus_n)
 		(ctx["anim_vehicles"] as Array).append({"node": bus_n, "route": "line", "p0": Vector3(-130.0, 0.06, -54.0), "p1": Vector3(-130.0, 0.06, 54.0), "spd": 0.065})
 		_save_reusable_scene(bus_n, "transit_bus")
@@ -169,6 +196,7 @@ static func build_all(parent: Node3D, ctx: Dictionary) -> Dictionary:
 	var c_rider := _mk_mesh_box(cyc_n, Vector3(0.38, 0.85, 0.34), Vector3(0, 1.25, -0.05), Color(0.22, 0.76, 0.96), 0.65, 0.0, 220.0, Vector3(0.28, 0, 0))
 	_reg_prop(ctx, c_frame, 24.0, "Bicycle")
 	_reg_prop(ctx, c_rider, 36.8, "Cyclist")
+	_add_anim_box_col(cyc_n, Vector3(0.5, 1.55, 1.5), Vector3(0, 0.78, 0))
 	parent.add_child(cyc_n)
 	anim_cyclists.append({"node": cyc_n, "p0": Vector3(-115.0, 0.05, 3.2), "p1": Vector3(-25.0, 0.05, 3.2), "spd": 0.09})
 	_save_reusable_scene(cyc_n, "cyclist")
@@ -191,7 +219,12 @@ static func build_all(parent: Node3D, ctx: Dictionary) -> Dictionary:
 		_mk_mesh_box(pt_n, Vector3(0.35, 4.2, 0.45), Vector3(-2.0, 2.1, float(ti) * 3.0), Color(0.18, 0.78, 0.96), 0.4, 0.2, 260.0)
 		_mk_mesh_box(pt_n, Vector3(0.35, 4.2, 0.45), Vector3(2.0, 2.1, float(ti) * 3.0), Color(0.18, 0.78, 0.96), 0.4, 0.2, 260.0)
 		_reg_prop(ctx, arch, 22.0, "Precision Tunnel")
-	_add_box_col(pt_n, Vector3(4.4, 4.4, 10.0), Vector3(0, 2.2, 4.5))
+	# Open passable arches: 2 side pillars + roof beam per arch
+	for ti in range(4):
+		var tz := float(ti) * 3.0
+		_add_box_col(pt_n, Vector3(4.2, 0.35, 0.45), Vector3(0, 4.2, tz))
+		_add_box_col(pt_n, Vector3(0.35, 4.2, 0.45), Vector3(-2.0, 2.1, tz))
+		_add_box_col(pt_n, Vector3(0.35, 4.2, 0.45), Vector3(2.0, 2.1, tz))
 	parent.add_child(pt_n)
 	_save_reusable_scene(pt_n, "precision_tunnel")
 
@@ -199,6 +232,7 @@ static func build_all(parent: Node3D, ctx: Dictionary) -> Dictionary:
 	var lp_top := _mk_mesh_cyl(lp_n, 3.2, 3.4, 0.22, Vector3(0, 0.11, 0), Color(0.24, 0.28, 0.34), 0.8, 0.1, 16, 320.0)
 	_mk_mesh_box(lp_n, Vector3(1.6, 0.04, 0.35), Vector3(0, 0.24, 0), Color(0.96, 0.82, 0.14), 0.5, 0.0, 260.0)
 	_reg_prop(ctx, lp_top, 25.0, "Training Landing Pad")
+	_add_cyl_col(lp_n, 3.3, 0.22, Vector3(0, 0.11, 0))
 	parent.add_child(lp_n)
 	_save_reusable_scene(lp_n, "training_landing_pad")
 
@@ -254,6 +288,7 @@ static func build_all(parent: Node3D, ctx: Dictionary) -> Dictionary:
 		var mp_n := Node3D.new(); mp_n.name = "MissingPerson"; mp_n.position = mp_pos
 		var mp_body := _mk_mesh_cyl(mp_n, 0.25, 0.28, 1.2, Vector3(0, 0.28, 0), Color(0.96, 0.58, 0.12), 0.75, 0.0, 10, 240.0, Vector3(PI * 0.5, 0.4, 0))
 		_reg_prop(ctx, mp_body, 37.2, "Missing Person (37C)")
+		_add_cap_col(mp_n, 0.28, 1.25, Vector3(0, 0.28, 0), Vector3(PI * 0.5, 0.4, 0))
 		parent.add_child(mp_n)
 		_save_reusable_scene(mp_n, "missing_person")
 

@@ -71,6 +71,12 @@ static func _add_lamp(parent: Node3D, ctx: Dictionary, pos: Vector3) -> void:
 static func _add_person(parent: Node3D, ctx: Dictionary, p0: Vector3, p1: Vector3, col: Color, phase: float, lbl: String = "Pedestrian") -> void:
 	var hik := preload("res://scripts/human_ik_builder.gd")
 	var rig: Dictionary = hik.build_person(parent, p0, col, false)
+	if rig.has("root") and rig["root"] is Node3D:
+		var pab := AnimatableBody3D.new()
+		var pcs := CollisionShape3D.new()
+		var psh := CapsuleShape3D.new(); psh.radius = 0.28; psh.height = 1.65
+		pcs.shape = psh; pcs.position = Vector3(0, 0.88, 0)
+		pab.add_child(pcs); (rig["root"] as Node3D).add_child(pab)
 	_reg(ctx, rig["torso"], 36.8, lbl)
 	_reg(ctx, rig["head"], 36.5, lbl)
 	rig["p0"] = p0
@@ -131,7 +137,8 @@ static func build_urban(parent: Node3D, ctx: Dictionary) -> void:
 		var px := -120.0 + float(ci) * 5.2
 		var pcar := _box(parent, Vector3(2.1, 1.15, 4.2), Vector3(px, 0.78, 18.0), [Color(0.22, 0.46, 0.82), Color(0.78, 0.20, 0.20), Color(0.84, 0.86, 0.88)][ci], 0.26, 0.48)
 		_reg(ctx, pcar, 42.0 if ci == 0 else 28.0, "Parked Car", true, 0.15)
-		_box(parent, Vector3(1.86, 0.62, 2.1), Vector3(px, 1.58, 18.0), Color(0.08, 0.13, 0.20), 0.06, 0.90)
+		var pcab := _box(parent, Vector3(1.86, 0.62, 2.1), Vector3(px, 1.58, 18.0), Color(0.08, 0.13, 0.20), 0.06, 0.90)
+		_reg(ctx, pcab, 30.0, "Parked Car Cabin", true, 0.08)
 		for wx in [-1.04, 1.04]:
 			for wz in [-1.3, 1.3]:
 				var pw := _cyl(parent, 0.35, 0.35, 0.22, Vector3(px + wx, 0.35, 18.0 + wz), Color(0.07, 0.08, 0.10), 0.85, 0.1, 8)
@@ -210,6 +217,9 @@ static func build_telecom_hv(parent: Node3D, ctx: Dictionary) -> void:
 	var wire_mi := MeshInstance3D.new()
 	var im := ImmediateMesh.new()
 	var wmat := StandardMaterial3D.new(); wmat.albedo_color = Color(0.12, 0.15, 0.18); wmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	var wire_col_body := StaticBody3D.new()
+	wire_col_body.name = "HVExtendedWireColliders"
+	parent.add_child(wire_col_body)
 	im.surface_begin(Mesh.PRIMITIVE_LINES, wmat)
 	for si in range(hv_pts.size() - 1):
 		var a: Vector3 = hv_pts[si]; var b: Vector3 = hv_pts[si + 1]
@@ -219,6 +229,16 @@ static func build_telecom_hv(parent: Node3D, ctx: Dictionary) -> void:
 				var q0 := a.lerp(b, t0) + Vector3(ox, 14.5 - 2.4 * 4.0 * t0 * (1.0 - t0), 0.0)
 				var q1 := a.lerp(b, t1) + Vector3(ox, 14.5 - 2.4 * 4.0 * t1 * (1.0 - t1), 0.0)
 				im.surface_add_vertex(q0); im.surface_add_vertex(q1)
+				var seg_v := q1 - q0
+				var seg_len := seg_v.length()
+				if seg_len > 0.05:
+					var wcs := CollisionShape3D.new()
+					var wsh := CylinderShape3D.new(); wsh.radius = 0.14; wsh.height = seg_len
+					wcs.shape = wsh
+					var up_d := seg_v / seg_len
+					var q_rot := Quaternion(Vector3.UP, up_d)
+					wcs.transform = Transform3D(Basis(q_rot), (q0 + q1) * 0.5)
+					wire_col_body.add_child(wcs)
 	im.surface_end()
 	wire_mi.mesh = im; parent.add_child(wire_mi)
 	(ctx["fx_nodes"] as Array).append(wire_mi)
@@ -249,6 +269,7 @@ static func build_farm(parent: Node3D, ctx: Dictionary) -> void:
 		var ax := -116.0 + float(ai) * 6.5
 		var an := Node3D.new(); an.position = Vector3(ax, 0.0, 113.0)
 		var ab := _box(an, Vector3(0.75, 0.72, 1.45), Vector3(0, 0.55, 0), Color(0.92, 0.90, 0.85) if ai % 2 == 0 else Color(0.35, 0.24, 0.16), 0.9)
+		_add_anim_box(an, Vector3(0.75, 0.72, 1.45), Vector3(0, 0.55, 0))
 		parent.add_child(an)
 		_reg(ctx, ab, 37.8, "Farm Animal #%d" % (ai + 1))
 		(ctx["anim_people"] as Array).append({"node": an, "p0": Vector3(ax, 0, 112.0), "p1": Vector3(ax + 4.5, 0, 116.0), "spd": 0.04, "phase": float(ai) * 0.25})

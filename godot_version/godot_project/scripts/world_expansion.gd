@@ -48,6 +48,22 @@ static func _add_anim_box(node: Node3D, sz: Vector3, offset: Vector3) -> void:
 	ab.add_child(cs)
 	node.add_child(ab)
 
+static func _add_static_cyl(parent: Node3D, r: float, h: float, pos: Vector3) -> void:
+	var sb := StaticBody3D.new()
+	var cs := CollisionShape3D.new()
+	var sh := CylinderShape3D.new(); sh.radius = r; sh.height = h
+	cs.shape = sh; cs.position = pos
+	sb.add_child(cs)
+	parent.add_child(sb)
+
+static func _add_static_box(parent: Node3D, sz: Vector3, pos: Vector3) -> void:
+	var sb := StaticBody3D.new()
+	var cs := CollisionShape3D.new()
+	var sh := BoxShape3D.new(); sh.size = sz
+	cs.shape = sh; cs.position = pos
+	sb.add_child(cs)
+	parent.add_child(sb)
+
 static func _reg(ctx: Dictionary, mi: MeshInstance3D, temp_c: float, label: String, add_obs: bool = false, pad: float = 0.2) -> void:
 	(ctx["thermal_objs"] as Array).append({"mesh": mi, "temp": temp_c, "label": label, "orig_mat": mi.material_override})
 	if add_obs and mi.mesh != null:
@@ -73,6 +89,11 @@ static func _person(parent: Node3D, ctx: Dictionary, p0: Vector3, p1: Vector3, c
 	var p := Node3D.new(); p.position = p0
 	var b := _cyl(p, 0.24, 0.30, 1.12, Vector3(0, 0.85, 0), col, 0.75, 0.0, 8)
 	var hd := _cyl(p, 0.18, 0.18, 0.32, Vector3(0, 1.56, 0), Color(0.92, 0.74, 0.56), 0.65, 0.0, 8)
+	var pab := AnimatableBody3D.new()
+	var pcs := CollisionShape3D.new()
+	var psh := CapsuleShape3D.new(); psh.radius = 0.28; psh.height = 1.65
+	pcs.shape = psh; pcs.position = Vector3(0, 0.88, 0)
+	pab.add_child(pcs); p.add_child(pab)
 	parent.add_child(p)
 	_reg(ctx, b, 36.8, lbl); _reg(ctx, hd, 36.5, lbl)
 	(ctx["anim_people"] as Array).append({"node": p, "p0": p0, "p1": p1, "spd": 0.065, "phase": phase})
@@ -116,6 +137,9 @@ static func build_airfield(parent: Node3D, ctx: Dictionary) -> void:
 	var eng_r := _cyl(plane, 0.42, 0.42, 1.8, Vector3(1.3, 1.65, 2.6), Color(0.82, 0.84, 0.87), 0.3, 0.5, 10); eng_r.rotation.z = PI * 0.5
 	_add_anim_box(plane, Vector3(11.2, 1.9, 1.9), Vector3(0, 1.55, 0))
 	_add_anim_box(plane, Vector3(2.1, 0.3, 14.5), Vector3(0.3, 1.75, 0))
+	_add_anim_box(plane, Vector3(1.5, 2.5, 0.24), Vector3(-5.1, 2.6, 0))
+	_add_anim_box(plane, Vector3(1.8, 0.85, 0.85), Vector3(1.3, 1.65, -2.6))
+	_add_anim_box(plane, Vector3(1.8, 0.85, 0.85), Vector3(1.3, 1.65, 2.6))
 	parent.add_child(plane)
 	_reg(ctx, fus, 24.0, "Parked Aircraft Fuselage")
 	_reg(ctx, wing, 25.0, "Aircraft Wing")
@@ -159,6 +183,7 @@ static func build_downtown(parent: Node3D, ctx: Dictionary) -> void:
 		_reg(ctx, hv, 58.0 + float(ti) * 1.2, "Tower Roof HVAC", true, 0.15)
 		if sz.y >= 42.0:
 			_cyl(parent, 0.14, 0.24, 9.0, tp + Vector3(0, sz.y + 5.5, 0), Color(0.76, 0.80, 0.84), 0.35, 0.6, 6)
+			_add_static_cyl(parent, 0.22, 9.0, tp + Vector3(0, sz.y + 5.5, 0))
 			_night_bulb(parent, ctx, tp + Vector3(0, sz.y + 10.2, 0), Color(1.0, 0.12, 0.12), Vector3(0.75, 0.75, 0.75), 1.0, 4.5)
 		for fy in range(8, int(sz.y) - 4, 9):
 			_night_bulb(parent, ctx, tp + Vector3(0, float(fy), 0), Color(1.0, 0.86, 0.55), Vector3(sz.x + 0.16, 1.1, sz.z * 0.72), 0.0, 1.45)
@@ -247,6 +272,7 @@ static func build_alpine_dam(parent: Node3D, ctx: Dictionary) -> void:
 	_reg(ctx, ph, 52.0, "Hydroelectric Powerhouse", true, 0.2)
 	# Wooden Pier & Moored Boat
 	_box(parent, Vector3(3.4, 0.35, 16.0), Vector3(256.0, 0.35, -198.0), Color(0.46, 0.30, 0.18), 0.92)
+	_add_static_box(parent, Vector3(3.4, 0.35, 16.0), Vector3(256.0, 0.35, -198.0))
 	var lodge := _box(parent, Vector3(11.0, 5.0, 8.5), Vector3(236.0, 2.5, -192.0), Color(0.52, 0.34, 0.22), 0.92)
 	_reg(ctx, lodge, 24.0, "Alpine Ranger Cabin", true, 0.2)
 	var ch := _box(parent, Vector3(1.1, 2.2, 1.1), Vector3(240.0, 5.8, -192.0), Color(0.45, 0.32, 0.26), 0.9)
