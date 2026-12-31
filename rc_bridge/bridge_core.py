@@ -91,14 +91,6 @@ class RcBridgeCore:
             self._hb_thread.join(timeout=0.5)
         self._hb_thread = None
 
-        self.seq: int = 0
-        self.packets_sent: int = 0
-        self.last_packet: dict = {}
-
-        self.xbox_enabled: bool = False
-        self.xbox_status: str = "Désactivée"
-        self._gamepad = None
-
     def set_profile(self, profile: dict, path: str = "") -> None:
         with self._lock:
             self.profile = profile

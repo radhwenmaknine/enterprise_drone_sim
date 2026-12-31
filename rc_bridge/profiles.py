@@ -36,10 +36,10 @@ DEFAULT_BUTTONS_MAP = {
 
 
 DEFAULT_WHEEL_BUTTONS_MAP = {
-    "gimbal_up": {"source": "gpio-keys", "code": "KEY_F1"},
-    "gimbal_down": {"source": "gpio-keys", "code": "KEY_F2"},
-    "zoom_in": {"source": "gpio-keys", "code": "KEY_F4"},
-    "zoom_out": {"source": "gpio-keys", "code": "KEY_F5"},
+    "gimbal_up": None,
+    "gimbal_down": None,
+    "zoom_in": None,
+    "zoom_out": None,
 }
 
 
@@ -213,6 +213,29 @@ def migrate_profile_buttons(data: dict) -> tuple[dict, bool]:
     if not isinstance(data.get("wheel_buttons"), dict):
         data["wheel_buttons"] = {k: (dict(v) if v is not None else None) for k, v in DEFAULT_WHEEL_BUTTONS_MAP.items()}
         changed = True
+    else:
+        # Enforce uniqueness across buttons and wheel_buttons: one (source, code) -> one command
+        wb_clean: dict[str, dict | None] = {k: None for k in DEFAULT_WHEEL_BUTTONS_MAP.keys()}
+        for wcmd, wcfg in data["wheel_buttons"].items():
+            if wcmd not in wb_clean or wcfg is None:
+                continue
+            if not isinstance(wcfg, dict):
+                changed = True
+                continue
+            src = str(wcfg.get("source", "")).strip()
+            code = str(wcfg.get("code", "")).strip()
+            if src not in ("joystick", "gpio-keys", "logcat") or not code:
+                changed = True
+                continue
+            pair = (src, code)
+            if pair in seen_pairs:
+                changed = True
+                continue
+            seen_pairs.add(pair)
+            wb_clean[wcmd] = {"source": src, "code": code}
+        if wb_clean != data["wheel_buttons"]:
+            data["wheel_buttons"] = wb_clean
+            changed = True
     return data, changed
 
 

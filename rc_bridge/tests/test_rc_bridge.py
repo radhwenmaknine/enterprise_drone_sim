@@ -325,6 +325,9 @@ class TestRcBridge(unittest.TestCase):
             for c in all_cmds:
                 self.assertEqual(bool(pkt["buttons"][c]), c == expected)
                 self.assertEqual(bool(snap["buttons"][c]), c == expected)
+            # Ensure NO wheel axis is triggered by L1/L2/R1/R2 GPIO keys
+            self.assertEqual(pkt["axes"]["gimbal_wheel"]["norm"], 0.0)
+            self.assertEqual(pkt["axes"]["zoom_wheel"]["norm"], 0.0)
             core.handle_event({"source": "gpio-keys", "type": "EV_KEY", "code": code, "value": "UP"})
             rx.recvfrom(8192)
 
@@ -352,20 +355,24 @@ class TestRcBridge(unittest.TestCase):
         prof["udp_port"] = port
         prof["xbox_enabled"] = False
         prof["wheel_speed"] = 0.80
+        # Assign a dedicated, non-conflicting key to gimbal_up
+        prof["wheel_buttons"]["gimbal_up"] = {"source": "gpio-keys", "code": "KEY_F7"}
 
         core = RcBridgeCore("127.0.0.1", port)
         core.set_profile(prof, ppath)
         core.set_connection(True, "SER_WB", "DJI_RC_Plus")
         rx.recvfrom(8192)
 
-        core.handle_event({"source": "gpio-keys", "type": "EV_KEY", "code": "KEY_F1", "value": "DOWN"})
+        core.handle_event({"source": "gpio-keys", "type": "EV_KEY", "code": "KEY_F7", "value": "DOWN"})
         pkt_u = json.loads(rx.recvfrom(8192)[0].decode("utf-8"))
         self.assertAlmostEqual(pkt_u["axes"]["gimbal_wheel"]["norm"], 0.80, places=5)
+        # Ensure L1 is NOT triggered when gimbal_up uses its own key
+        self.assertFalse(pkt_u["buttons"]["l1"])
 
         core.set_wheel_speed(0.40)
         self.assertAlmostEqual(core.get_snapshot()["axes"]["gimbal_wheel"]["norm"], 0.40, places=5)
 
-        core.handle_event({"source": "gpio-keys", "type": "EV_KEY", "code": "KEY_F1", "value": "UP"})
+        core.handle_event({"source": "gpio-keys", "type": "EV_KEY", "code": "KEY_F7", "value": "UP"})
         pkt_rel = json.loads(rx.recvfrom(8192)[0].decode("utf-8"))
         self.assertEqual(pkt_rel["axes"]["gimbal_wheel"]["norm"], 0.0)
 
@@ -471,6 +478,28 @@ class TestRcBridge(unittest.TestCase):
             rcp_bytes_after = f.read()
         self.assertEqual(rcp_bytes_before, rcp_bytes_after)
 
+        # 5. Legacy v5 locked profile must NOT be migrated on load
+        legacy_locked_path = os.path.join(self.tmp_dir, "ser_old_lock_dji_rc_plus.json")
+        legacy_payload = json.dumps({
+            "version": 5,
+            "locked": True,
+            "serial": "SER_OLD_LOCK",
+            "model": "DJI_RC_Plus",
+            "axes": {},
+            "buttons": {"rth": {"source": "gpio-keys", "code": "KEY_F9"}},
+            "wheel_buttons": {"gimbal_up": {"source": "gpio-keys", "code": "KEY_F1"}},
+        }, indent=2)
+        with open(legacy_locked_path, "w", encoding="utf-8") as f:
+            f.write(legacy_payload)
+        loaded_lock, _, _ = load_or_create_profile("SER_OLD_LOCK", "DJI_RC_Plus", self.tmp_dir)
+        self.assertEqual(loaded_lock["version"], 5)
+        with open(legacy_locked_path, "r", encoding="utf-8") as f:
+            self.assertEqual(f.read(), legacy_payload)
+        found_lock, _ = find_profile_by_serial("SER_OLD_LOCK", self.tmp_dir)
+        self.assertEqual(found_lock["version"], 5)
+        with open(legacy_locked_path, "r", encoding="utf-8") as f:
+            self.assertEqual(f.read(), legacy_payload)
+
     def test_heartbeat_20hz_sends_packets_when_connected(self) -> None:
         import time as _t
         rx = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
@@ -501,6 +530,31 @@ class TestRcBridge(unittest.TestCase):
         rx.close()
         core.close()
         self.assertGreaterEqual(count, 3, f"Expected >=3 heartbeat packets in 0.26s at 20Hz, got {count}")
+
+    def test_no_duplicate_codes_in_default_profile_and_migration(self) -> None:
+        prof, ppath, _ = load_or_create_profile("SER_UNIQ", "DJI_RC_Plus", self.tmp_dir)
+        seen = {}
+        for section in ("buttons", "wheel_buttons"):
+            for cmd, cfg in prof[section].items():
+                if isinstance(cfg, dict):
+                    pair = (cfg["source"], cfg["code"])
+                    self.assertNotIn(pair, seen, f"Duplicate binding {pair} for {cmd} and {seen.get(pair)}")
+                    seen[pair] = f"{section}.{cmd}"
+        # Legacy unlocked profile with KEY_F1 duplicated in wheel_buttons gets deduplicated
+        dup_path = os.path.join(self.tmp_dir, "ser_dup_dji_rc_plus.json")
+        with open(dup_path, "w", encoding="utf-8") as f:
+            json.dump({
+                "version": 6,
+                "locked": False,
+                "serial": "SER_DUP",
+                "model": "DJI_RC_Plus",
+                "buttons": {"l1": {"source": "gpio-keys", "code": "KEY_F1"}},
+                "wheel_buttons": {"gimbal_up": {"source": "gpio-keys", "code": "KEY_F1"}, "zoom_in": {"source": "gpio-keys", "code": "KEY_F8"}},
+            }, f)
+        migrated, _, _ = load_or_create_profile("SER_DUP", "DJI_RC_Plus", self.tmp_dir)
+        self.assertEqual(migrated["buttons"]["l1"], {"source": "gpio-keys", "code": "KEY_F1"})
+        self.assertIsNone(migrated["wheel_buttons"]["gimbal_up"])
+        self.assertEqual(migrated["wheel_buttons"]["zoom_in"], {"source": "gpio-keys", "code": "KEY_F8"})
 
 
 if __name__ == "__main__":
