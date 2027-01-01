@@ -12,6 +12,8 @@ const ControllerProfile := preload("res://scripts/controller_profile.gd")
 const RcPlusBridge := preload("res://scripts/rc_plus_bridge.gd")
 const RcStreamServer := preload("res://scripts/rc_stream_server.gd")
 const RcBridgeReceiver := preload("res://scripts/rc_bridge_receiver.gd")
+const SimManagerRes := preload("res://scripts/core/simulation_manager.gd")
+const TrainingMgrRes := preload("res://scripts/training/training_manager.gd")
 const CourseManager := preload("res://scripts/course_manager.gd")
 ## Enterprise Drone Simulator — Main Godot 4 Controller (Forward+ / Jolt 240Hz)
 ## Preserves ALL features: 5 Drones, DJI RC, Xbox + VID_0810 Auto-Cal, Thermal IR,
@@ -194,10 +196,12 @@ var stick_dots_ctrl: Control
 var stick_dots_lbl: Label
 var hud_sticks_cache := {"lx": 0.0, "ly": 0.0, "rx": 0.0, "ry": 0.0}
 
-# Advanced 240 Hz Jolt Physics + Sensors + Damage + APAS Braking
+# Advanced 240 Hz Jolt Physics + Sensors + Damage + Modular Managers
 var flight_phys := FlightPhysics.new()
 var sensors := Sensors.new()
 var dmg_sys := DamageSystem.new()
+var sim_mgr := SimManagerRes.new()
+var training_mgr := TrainingMgrRes.new()
 var drone_rb: RigidBody3D
 var last_sticks := {"lx": 0.0, "ly": 0.0, "rx": 0.0, "ry": 0.0}
 var obs_brake_on := true
@@ -424,6 +428,8 @@ func _toggle_fullscreen_saved() -> void:
 	_save_gfx_key("window", "full" if to_full else "1280x720")
 
 func _ready() -> void:
+	sim_mgr.bind_subsystems(flight_phys, sensors, dmg_sys)
+	flight_log = sim_mgr.recorder.samples
 	input_rc.load_cfg()
 	Input.joy_connection_changed.connect(_on_joy_changed)
 	_setup_env_and_cam()
@@ -2660,9 +2666,9 @@ func _physics_process(delta: float) -> void:
 	var occ_nav := (drone_rb.global_position.x < -20.0 and drone_rb.global_position.z > 20.0 and drone_rb.global_position.y < 14.0)
 	sensors.update_nav(delta, drone_rb.global_position, drone_rb.linear_velocity, spec, Vector2(-7.6, -4.8), occ_nav, gps_failed_sim, false, flight_phys.nav_config)
 
-	# Run true 240 Hz RigidBody3D quadrotor dynamics (T = kT * w^2, inertia, 3-axis drag, cascaded PID)
+	# Run true 240 Hz RigidBody3D quadrotor dynamics via SimulationManager
 	prev_lin_vel = drone_rb.linear_velocity
-	flight_phys.step_body(drone_rb, delta, spec, flight_mode, last_sticks, agl, elapsed, wind_live, wind_dir, true, target_vel_override)
+	sim_mgr.step(drone_rb, delta, spec, flight_mode, last_sticks, agl, wind_live, wind_dir, true, target_vel_override)
 
 	# Read back true RigidBody3D state
 	pos = drone_rb.global_position
@@ -2727,12 +2733,11 @@ func _physics_process(delta: float) -> void:
 	last_sp_vel = flight_phys.dbg_state["sp_vel"]
 	last_sp_att = flight_phys.dbg_state["sp_att"]
 
-	# 5 Hz telemetry log with sticks & error timeline + flight duration tracking
+	# 5 Hz telemetry log via FlightRecorder with sticks & error timeline
 	if flight_state != "grounded" and flight_state != "crashed" and not replay_active:
 		flight_elapsed_sec += delta
-		log_time += delta; log_accum += delta
-		if log_accum >= 0.2:
-			log_accum = 0.0
+		sim_mgr.recorder.record_step(delta, func(t_s: float) -> Dictionary:
+			log_time = t_s
 			var gps := DroneData.world_to_latlon(pos)
 			var err_tag := ""
 			if minf(minf(obs["f"], obs["b"]), minf(obs["l"], obs["r"])) < 3.2:
@@ -2743,14 +2748,15 @@ func _physics_process(delta: float) -> void:
 				err_tag = "GIVRAGE"
 			elif signal_pct <= 15:
 				err_tag = "SIGNAL FAIBLE"
-			flight_log.append({
-				"t": log_time, "x": pos.x, "y": pos.y, "z": pos.z, "yaw": yaw,
+			return {
+				"t": t_s, "x": pos.x, "y": pos.y, "z": pos.z, "yaw": yaw,
 				"lat": gps["lat"], "lon": gps["lon"], "alt": pos.y - gy, "hspd": Vector2(vel.x, vel.z).length(),
 				"batt": battery_pct, "volt": voltage_v, "mode": flight_mode,
 				"lx": float(last_sticks.get("lx", 0.0)), "ly": float(last_sticks.get("ly", 0.0)),
 				"rx": float(last_sticks.get("rx", 0.0)), "ry": float(last_sticks.get("ry", 0.0)),
 				"err": err_tag,
-			})
+			}
+		)
 
 func _update_obstacles() -> void:
 	# Proximity sensors only (f/b/l/r/d); real collisions & damage are handled by Jolt RigidBody3D + _on_drone_body_entered.

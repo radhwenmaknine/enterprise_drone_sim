@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "aircraft": "mavic3t",
+  "fixed_hz": 240.0,
+  "deterministic_seed": 42,
+  "verification_note": "Reference envelopes represent numerical & analytical simulation targets; experimental bench/flight validation is tracked separately.",
+  "tests": {
+    "01_hover_stability": {"max_pos_drift_m": 0.50, "max_alt_drift_m": 0.30, "duration_s": 3.0},
+    "02_vertical_accel": {"min_climb_vel_mps": 2.50, "duration_s": 1.5},
+    "03_horizontal_translation": {"min_fwd_speed_mps": 4.00, "duration_s": 1.5},
+    "04_roll_response": {"min_roll_deg": 18.0, "max_roll_deg": 38.0, "duration_s": 0.8},
+    "05_pitch_response": {"min_pitch_deg": 18.0, "max_pitch_deg": 38.0, "duration_s": 0.8},
+    "06_yaw_response": {"min_yaw_rate_rps": 0.50, "duration_s": 0.8},
+    "07_wind_rejection": {"wind_mps": 6.0, "max_drift_m": 1.20, "duration_s": 4.0},
+    "08_gps_degradation": {"fallback_mode": "alt_hold", "duration_s": 1.0},
+    "09_battery_discharge": {"min_current_a": 3.0, "min_soc_drop_pct": 0.01, "duration_s": 3.0},
+    "10_controlled_landing": {"start_agl_m": 2.5, "max_touchdown_vy_mps": 2.2, "duration_s": 3.5}
+  }
+}

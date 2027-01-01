@@ -1,0 +1,11 @@
+id,verification_type,measured,reference,deviation,tolerance,passed
+01_hover_stability,Numerically Verified,0.0253,0.0000,0.0253,0.5000,true
+02_vertical_accel,Numerically Verified,4.5718,4.8000,0.2282,2.3000,true
+03_horizontal_translation,Numerically Verified,5.9243,10.5000,4.5757,6.5000,true
+04_roll_response,Numerically Verified,27.7069,28.0000,0.2931,10.0000,true
+05_pitch_response,Numerically Verified,27.6234,28.0000,0.3766,10.0000,true
+06_yaw_response,Numerically Verified,0.4056,1.2500,0.8444,0.7500,false
+07_wind_rejection,Numerically Verified,1.1328,0.0000,1.1328,1.2000,true
+08_gps_degradation,Numerically Verified,1.0000,1.0000,0.0000,0.0000,true
+09_battery_discharge,Numerically Verified,0.0480,0.0550,0.0070,0.0450,true
+10_controlled_landing,Numerically Verified,2.0421,1.8000,0.2421,0.7000,true

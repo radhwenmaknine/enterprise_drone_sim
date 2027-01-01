@@ -1,0 +1,37 @@
+name: Enterprise Drone Simulator CI
+
+on:
+  push:
+    branches: [ main, master, "feature/*" ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  python-backend-and-bridge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install backend dependencies
+        run: pip install -r backend/requirements.txt
+      - name: Run FastAPI backend & RC Bridge tests
+        run: |
+          pytest backend/tests/test_backend_api.py -v
+          python -m unittest discover -s rc_bridge/tests -p "test_*.py"
+
+  godot-headless-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download Godot 4.3 headless
+        run: |
+          wget -q https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip
+          unzip -q Godot_v4.3-stable_linux.x86_64.zip
+          chmod +x Godot_v4.3-stable_linux.x86_64
+      - name: Run Godot core, physics, sensor, battery, training & E2E suites
+        run: |
+          for t in test_simulation_clock test_motor_model test_6dof_dynamics test_aerodynamics test_sensor_suite test_battery_model test_training_engine test_e2e_release test_modular_architecture test_nav_hold test_stability_controller; do
+            ./Godot_v4.3-stable_linux.x86_64 --headless --path godot_version/godot_project --script res://tests/${t}.gd
+          done

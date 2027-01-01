@@ -1,0 +1,13 @@
+{
+  "release_version": "1.0.0-rc1",
+  "godot_version": "4.3.stable",
+  "physics_engine": "JoltPhysics3D",
+  "physics_hz": 240,
+  "backend_api": "v1",
+  "configs": {
+    "motor_config": "res://data/motor_config.json",
+    "calibration_lab": "res://data/calibration_lab.json",
+    "training_curriculum": "res://data/training_curriculum.json"
+  },
+  "disclaimer": "Training simulation release candidate. Not certified for real-world flight or aviation licensing."
+}

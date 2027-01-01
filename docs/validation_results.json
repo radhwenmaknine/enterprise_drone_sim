@@ -1,0 +1,117 @@
+{
+	"experimental_status": "PENDING_BENCH_FLIGHT_DATA",
+	"failed": 1,
+	"passed": 9,
+	"results": [
+		{
+			"deviation": 0.0252947639673948,
+			"expected": "drift <= 0.50 m",
+			"id": "01_hover_stability",
+			"initial_conditions": "pos=(0,15,0), wind=0, pos_hold, 2.0s",
+			"measured": 0.0252947639673948,
+			"passed": true,
+			"reference": 0,
+			"tolerance": 0.5,
+			"verification_type": "Numerically Verified"
+		},
+		{
+			"deviation": 0.228203582763672,
+			"expected": "vy >= 2.50 m/s",
+			"id": "02_vertical_accel",
+			"initial_conditions": "pos=(0,10,0), ly=0.8, 1.5s",
+			"measured": 4.57179641723633,
+			"passed": true,
+			"reference": 4.8,
+			"tolerance": 2.3,
+			"verification_type": "Numerically Verified"
+		},
+		{
+			"deviation": 4.57567739486694,
+			"expected": "vh >= 4.00 m/s",
+			"id": "03_horizontal_translation",
+			"initial_conditions": "pos=(0,15,0), ry=0.7, 1.5s",
+			"measured": 5.92432260513306,
+			"passed": true,
+			"reference": 10.5,
+			"tolerance": 6.5,
+			"verification_type": "Numerically Verified"
+		},
+		{
+			"deviation": 0.293064424276476,
+			"expected": "18..38 deg",
+			"id": "04_roll_response",
+			"initial_conditions": "atti mode, rx=0.8, 0.8s",
+			"measured": 27.7069355757235,
+			"passed": true,
+			"reference": 28,
+			"tolerance": 10,
+			"verification_type": "Numerically Verified"
+		},
+		{
+			"deviation": 0.376606175562195,
+			"expected": "18..38 deg",
+			"id": "05_pitch_response",
+			"initial_conditions": "atti mode, ry=0.8, 0.8s",
+			"measured": 27.6233938244378,
+			"passed": true,
+			"reference": 28,
+			"tolerance": 10,
+			"verification_type": "Numerically Verified"
+		},
+		{
+			"deviation": 0.844353467226028,
+			"expected": "|wy| >= 0.50 rad/s",
+			"id": "06_yaw_response",
+			"initial_conditions": "normal mode, lx=0.8, 0.8s",
+			"measured": 0.405646532773972,
+			"passed": false,
+			"reference": 1.25,
+			"tolerance": 0.75,
+			"verification_type": "Numerically Verified"
+		},
+		{
+			"deviation": 1.13277220726013,
+			"expected": "drift <= 1.20 m",
+			"id": "07_wind_rejection",
+			"initial_conditions": "pos_hold, wind=6.0 m/s, 2.5s",
+			"measured": 1.13277220726013,
+			"passed": true,
+			"reference": 0,
+			"tolerance": 1.2,
+			"verification_type": "Numerically Verified"
+		},
+		{
+			"deviation": 0,
+			"expected": "fallback=alt_hold",
+			"id": "08_gps_degradation",
+			"initial_conditions": "pos_hold, gps_failed=true, 0.5s",
+			"measured": 1,
+			"passed": true,
+			"reference": 1,
+			"tolerance": 0,
+			"verification_type": "Numerically Verified"
+		},
+		{
+			"deviation": 0.00703637560027232,
+			"expected": "soc_drop >= 0.01%",
+			"id": "09_battery_discharge",
+			"initial_conditions": "pos_hold 2.0s hover",
+			"measured": 0.0479636243997277,
+			"passed": true,
+			"reference": 0.055,
+			"tolerance": 0.045,
+			"verification_type": "Numerically Verified"
+		},
+		{
+			"deviation": 0.242092800140381,
+			"expected": "|vy| <= 2.50 m/s",
+			"id": "10_controlled_landing",
+			"initial_conditions": "y0=2.5m, ly=-0.35",
+			"measured": 2.04209280014038,
+			"passed": true,
+			"reference": 1.8,
+			"tolerance": 0.7,
+			"verification_type": "Numerically Verified"
+		}
+	]
+}

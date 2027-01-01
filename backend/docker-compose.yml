@@ -1,0 +1,28 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: eds_user
+      POSTGRES_PASSWORD: eds_pass
+      POSTGRES_DB: enterprise_drone_sim
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eds_user -d enterprise_drone_sim"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  backend:
+    build: .
+    environment:
+      EDS_DATABASE_URL: postgresql+psycopg://eds_user:eds_pass@postgres:5432/enterprise_drone_sim
+      EDS_JWT_SECRET: ${EDS_JWT_SECRET:-change-me-in-production}
+      EDS_UDP_HOST: 0.0.0.0
+      EDS_UDP_PORT: "5006"
+    ports:
+      - "8000:8000"
+      - "5006:5006/udp"
+    depends_on:
+      postgres:
+        condition: service_healthy

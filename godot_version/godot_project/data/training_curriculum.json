@@ -1,0 +1,85 @@
+{
+  "_disclaimer": "Simulation training curriculum only. Completion does NOT grant real-world aviation licenses or regulatory certification.",
+  "levels": [
+    {
+      "id": "beginner",
+      "title": "Beginner — Basic Hover & Orientation",
+      "min_pass_score": 70.0,
+      "scenarios": [
+        {
+          "code": "BEG_HOVER_01",
+          "title": "Precision Hover Box",
+          "target_duration_s": 10.0,
+          "min_alt_m": 2.0,
+          "max_alt_m": 25.0,
+          "max_pos_err_m": 1.5,
+          "max_tilt_deg": 25.0
+        }
+      ]
+    },
+    {
+      "id": "intermediate",
+      "title": "Intermediate — Coordinated Translation & Landing",
+      "min_pass_score": 75.0,
+      "scenarios": [
+        {
+          "code": "INT_TRANS_01",
+          "title": "Corridor Cruise & Precision Pad",
+          "target_duration_s": 15.0,
+          "min_alt_m": 3.0,
+          "max_alt_m": 40.0,
+          "max_pos_err_m": 2.0,
+          "max_tilt_deg": 32.0
+        }
+      ]
+    },
+    {
+      "id": "advanced",
+      "title": "Advanced — High-Speed & Obstacle Precision",
+      "min_pass_score": 80.0,
+      "scenarios": [
+        {
+          "code": "ADV_COURSE_01",
+          "title": "Technical Slalom & Gate Entry",
+          "target_duration_s": 20.0,
+          "min_alt_m": 2.0,
+          "max_alt_m": 50.0,
+          "max_pos_err_m": 2.5,
+          "max_tilt_deg": 40.0
+        }
+      ]
+    },
+    {
+      "id": "degraded",
+      "title": "Degraded Conditions — GPS Loss & Crosswind",
+      "min_pass_score": 80.0,
+      "scenarios": [
+        {
+          "code": "DEG_ATTI_01",
+          "title": "ATTI Crosswind Recovery & Safe Landing",
+          "target_duration_s": 15.0,
+          "min_alt_m": 2.0,
+          "max_alt_m": 45.0,
+          "max_pos_err_m": 4.0,
+          "max_tilt_deg": 38.0
+        }
+      ]
+    },
+    {
+      "id": "professional",
+      "title": "Professional Missions — Thermal Inspection & SAR",
+      "min_pass_score": 85.0,
+      "scenarios": [
+        {
+          "code": "PRO_SAR_01",
+          "title": "Grid Survey & Thermal Target Verification",
+          "target_duration_s": 25.0,
+          "min_alt_m": 5.0,
+          "max_alt_m": 60.0,
+          "max_pos_err_m": 2.5,
+          "max_tilt_deg": 35.0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "_comment": "Calibrated quadcopter motor & ESC propulsion presets. Values marked EXPERIMENTAL_MEASUREMENT_REQUIRED are initial calibration estimates derived from DronePhysicsConfig and must be verified on a thrust bench.",
+  "experimental_notes": [
+    "k_t (N/(rad/s)^2): EXPERIMENTAL_MEASUREMENT_REQUIRED via static thrust stand",
+    "k_q (N*m/(rad/s)^2): EXPERIMENTAL_MEASUREMENT_REQUIRED via reaction torque sensor",
+    "tau_up_s / tau_down_s (s): EXPERIMENTAL_MEASUREMENT_REQUIRED via optical tachometer step response",
+    "eta_motor / eta_esc: EXPERIMENTAL_MEASUREMENT_REQUIRED via electrical power analyzer + dynamometer"
+  ],
+  "presets": {
+    "mavic3": {
+      "max_omega_rad_s": 1250.0,
+      "idle_omega_ratio": 0.16,
+      "k_t": 1.85e-5,
+      "k_q": 2.00e-6,
+      "tau_esc_s": 0.008,
+      "tau_up_s": 0.030,
+      "tau_down_s": 0.052,
+      "eta_motor": 0.84,
+      "eta_esc": 0.95,
+      "power_limit_w": 180.0,
+      "nominal_bus_v": 15.28
+    },
+    "mavic3e": {
+      "max_omega_rad_s": 1250.0,
+      "idle_omega_ratio": 0.16,
+      "k_t": 1.85e-5,
+      "k_q": 2.00e-6,
+      "tau_esc_s": 0.008,
+      "tau_up_s": 0.030,
+      "tau_down_s": 0.052,
+      "eta_motor": 0.84,
+      "eta_esc": 0.95,
+      "power_limit_w": 180.0,
+      "nominal_bus_v": 15.28
+    },
+    "mavic3t": {
+      "max_omega_rad_s": 1250.0,
+      "idle_omega_ratio": 0.16,
+      "k_t": 1.85e-5,
+      "k_q": 2.00e-6,
+      "tau_esc_s": 0.008,
+      "tau_up_s": 0.030,
+      "tau_down_s": 0.052,
+      "eta_motor": 0.84,
+      "eta_esc": 0.95,
+      "power_limit_w": 180.0,
+      "nominal_bus_v": 15.28
+    },
+    "m30t": {
+      "max_omega_rad_s": 900.0,
+      "idle_omega_ratio": 0.16,
+      "k_t": 7.60e-5,
+      "k_q": 8.50e-6,
+      "tau_esc_s": 0.010,
+      "tau_up_s": 0.042,
+      "tau_down_s": 0.068,
+      "eta_motor": 0.85,
+      "eta_esc": 0.95,
+      "power_limit_w": 480.0,
+      "nominal_bus_v": 22.92
+    },
+    "m350rtk": {
+      "max_omega_rad_s": 900.0,
+      "idle_omega_ratio": 0.16,
+      "k_t": 1.15e-4,
+      "k_q": 1.35e-5,
+      "tau_esc_s": 0.012,
+      "tau_up_s": 0.050,
+      "tau_down_s": 0.080,
+      "eta_motor": 0.86,
+      "eta_esc": 0.96,
+      "power_limit_w": 480.0,
+      "nominal_bus_v": 45.84
+    }
+  }
+}
