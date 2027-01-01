@@ -17,9 +17,14 @@ var aero := AeroModelRes.new()
 
 # Physical properties (SI)
 var mass_kg: float = 0.920
+var payload_mass_kg: float = 0.0
+var total_mass_kg: float = 0.920
 var inertia_diag: Vector3 = Vector3(0.130, 0.241, 0.130)
+var inertia_tensor: Basis = Basis(Vector3(0.130, 0, 0), Vector3(0, 0.241, 0), Vector3(0, 0, 0.130))
+var inertia_inv: Basis = Basis(Vector3(1.0 / 0.130, 0, 0), Vector3(0, 1.0 / 0.241, 0), Vector3(0, 0, 1.0 / 0.130))
 var arm_length_m: float = 0.58
 var center_of_mass_body: Vector3 = Vector3.ZERO
+var payload_com_body: Vector3 = Vector3.ZERO
 
 # Translational state (World frame, SI)
 var pos_world: Vector3 = Vector3.ZERO
@@ -51,6 +56,34 @@ func set_mass_inertia(p_mass_kg: float, p_inertia_diag: Vector3, p_arm_m: float 
 	inertia_diag = Vector3(maxf(1e-5, p_inertia_diag.x), maxf(1e-5, p_inertia_diag.y), maxf(1e-5, p_inertia_diag.z))
 	arm_length_m = maxf(0.05, p_arm_m)
 	center_of_mass_body = p_com_body
+	_recompute_mass_inertia()
+
+func set_mass_inertia_tensor(p_mass_kg: float, p_tensor: Basis, p_arm_m: float = 0.58, p_com_body: Vector3 = Vector3.ZERO) -> void:
+	mass_kg = maxf(0.05, p_mass_kg)
+	inertia_diag = Vector3(maxf(1e-5, p_tensor.x.x), maxf(1e-5, p_tensor.y.y), maxf(1e-5, p_tensor.z.z))
+	inertia_tensor = p_tensor
+	inertia_inv = p_tensor.inverse()
+	arm_length_m = maxf(0.05, p_arm_m)
+	center_of_mass_body = p_com_body
+	total_mass_kg = mass_kg + payload_mass_kg
+
+func set_payload(p_payload_kg: float, p_payload_com_body: Vector3 = Vector3(0.0, -0.05, 0.02)) -> void:
+	payload_mass_kg = maxf(0.0, p_payload_kg)
+	payload_com_body = p_payload_com_body
+	_recompute_mass_inertia()
+
+func _recompute_mass_inertia() -> void:
+	total_mass_kg = mass_kg + payload_mass_kg
+	var eff_i := inertia_diag
+	if payload_mass_kg > 0.0:
+		var d2 := payload_com_body.length_squared()
+		eff_i += Vector3(
+			payload_mass_kg * (d2 - payload_com_body.x * payload_com_body.x),
+			payload_mass_kg * (d2 - payload_com_body.y * payload_com_body.y),
+			payload_mass_kg * (d2 - payload_com_body.z * payload_com_body.z)
+		)
+	inertia_tensor = Basis(Vector3(eff_i.x, 0, 0), Vector3(0, eff_i.y, 0), Vector3(0, 0, eff_i.z))
+	inertia_inv = inertia_tensor.inverse()
 
 func reset_state(p_pos_world: Vector3 = Vector3.ZERO, p_vel_world: Vector3 = Vector3.ZERO, p_quat: Quaternion = Quaternion.IDENTITY, p_omega_body: Vector3 = Vector3.ZERO) -> void:
 	pos_world = p_pos_world
@@ -78,11 +111,12 @@ func compute_motor_wrench(thrusts_n: Array, reaction_torques_nm: Array) -> Dicti
 	]
 	var f_body := Vector3.ZERO
 	var tau_body := Vector3.ZERO
+	var eff_com := (center_of_mass_body * mass_kg + payload_com_body * payload_mass_kg) / maxf(0.05, total_mass_kg)
 	for i in range(4):
 		var f_i := float(thrusts_n[i]) if i < thrusts_n.size() else 0.0
 		var q_i := float(reaction_torques_nm[i]) if i < reaction_torques_nm.size() else 0.0
 		f_body.y += f_i
-		var r_vec := motor_pos[i] - center_of_mass_body
+		var r_vec := motor_pos[i] - eff_com
 		tau_body += r_vec.cross(Vector3(0.0, f_i, 0.0))
 		tau_body.y += MOTOR_DIR[i] * q_i
 	return {"force_body": f_body, "torque_body": tau_body}
@@ -101,20 +135,20 @@ func step_6dof(dt: float, thrusts_n: Array, reaction_torques_nm: Array, ext_forc
 
 	# 2. World-frame forces: R(q) * F_body + m * g + F_aero
 	var rot_basis := Basis(quat)
-	force_gravity_world = Vector3(0.0, -mass_kg * G, 0.0) if gravity_enabled else Vector3.ZERO
+	force_gravity_world = Vector3(0.0, -total_mass_kg * G, 0.0) if gravity_enabled else Vector3.ZERO
 	force_aero_world = ext_force_world
 	force_total_world = (rot_basis * force_thrust_body) + force_gravity_world + force_aero_world
 
 	# 3. Translational Newton equation (Semi-Implicit Euler)
-	accel_world = force_total_world / mass_kg
+	accel_world = force_total_world / total_mass_kg
 	vel_world += accel_world * safe_dt
 	pos_world += vel_world * safe_dt
 
-	# 4. Rotational Euler equation in body frame: I * alpha + omega x (I * omega) = tau_total
-	var i_omega := Vector3(inertia_diag.x * omega_body.x, inertia_diag.y * omega_body.y, inertia_diag.z * omega_body.z)
+	# 4. Rotational Euler equation in body frame with full 3x3 inertia tensor: I * alpha + omega x (I * omega) = tau_total
+	var i_omega := inertia_tensor * omega_body
 	var gyro_torque := omega_body.cross(i_omega)
 	var net_tau := torque_total_body - gyro_torque
-	alpha_body = Vector3(net_tau.x / inertia_diag.x, net_tau.y / inertia_diag.y, net_tau.z / inertia_diag.z)
+	alpha_body = inertia_inv * net_tau
 	omega_body += alpha_body * safe_dt
 
 	# 5. Singularity-free Quaternion Kinematics: dq/dt = 0.5 * q * (0, omega_body)
@@ -126,10 +160,11 @@ func step_6dof(dt: float, thrusts_n: Array, reaction_torques_nm: Array, ext_forc
 		quat = quat.normalized()
 
 func angular_momentum_body() -> Vector3:
-	return Vector3(inertia_diag.x * omega_body.x, inertia_diag.y * omega_body.y, inertia_diag.z * omega_body.z)
+	return inertia_tensor * omega_body
 
 func rotational_kinetic_energy_j() -> float:
-	return 0.5 * (inertia_diag.x * omega_body.x * omega_body.x + inertia_diag.y * omega_body.y * omega_body.y + inertia_diag.z * omega_body.z * omega_body.z)
+	var iw := inertia_tensor * omega_body
+	return 0.5 * omega_body.dot(iw)
 
 func sync_to_body(body: RigidBody3D) -> void:
 	if body == null:

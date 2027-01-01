@@ -31,25 +31,39 @@ def verify_password(password: str, stored: str) -> bool:
     return hmac.compare_digest(dk, expected)
 
 
-def create_access_token(user_id: int, role: str) -> str:
+def create_access_token(user_id: int, role: str, ttl_sec: int | None = None) -> str:
+    ttl = settings.token_ttl_sec if ttl_sec is None else ttl_sec
     header = base64.urlsafe_b64encode(json.dumps({"alg": "HS256", "typ": "JWT"}).encode()).decode().rstrip("=")
-    payload_dict = {"sub": str(user_id), "role": role, "exp": int(time.time()) + settings.token_ttl_sec}
+    payload_dict = {"sub": str(user_id), "role": role, "exp": int(time.time()) + ttl}
     payload = base64.urlsafe_b64encode(json.dumps(payload_dict).encode()).decode().rstrip("=")
     signing_input = f"{header}.{payload}".encode()
     sig = base64.urlsafe_b64encode(hmac.new(settings.jwt_secret.encode(), signing_input, hashlib.sha256).digest()).decode().rstrip("=")
     return f"{header}.{payload}.{sig}"
 
 
+def _b64_json(segment: str) -> dict:
+    pad = "=" * (-len(segment) % 4)
+    return json.loads(base64.urlsafe_b64decode(segment + pad).decode())
+
+
 def decode_token(token: str) -> dict:
     try:
-        header_b64, payload_b64, sig_b64 = token.split(".")
+        parts = token.split(".")
+        if len(parts) != 3:
+            raise ValueError("Malformed JWT")
+        header_b64, payload_b64, sig_b64 = parts
+        header = _b64_json(header_b64)
+        if header.get("alg") != "HS256" or header.get("typ") != "JWT":
+            raise ValueError("Invalid JWT header")
         signing_input = f"{header_b64}.{payload_b64}".encode()
         expected_sig = base64.urlsafe_b64encode(hmac.new(settings.jwt_secret.encode(), signing_input, hashlib.sha256).digest()).decode().rstrip("=")
         if not hmac.compare_digest(sig_b64, expected_sig):
             raise ValueError("Invalid signature")
-        pad = "=" * (-len(payload_b64) % 4)
-        payload = json.loads(base64.urlsafe_b64decode(payload_b64 + pad).decode())
-        if int(payload.get("exp", 0)) < int(time.time()):
+        payload = _b64_json(payload_b64)
+        if "sub" not in payload or "exp" not in payload or "role" not in payload:
+            raise ValueError("Missing required claims")
+        int(payload["sub"])
+        if int(payload["exp"]) <= int(time.time()):
             raise ValueError("Token expired")
         return payload
     except Exception as exc:

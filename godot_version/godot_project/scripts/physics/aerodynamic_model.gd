@@ -24,10 +24,12 @@ var drag_scale: float = 1.0
 var air_density_kg_m3: float = RHO_SL
 var air_density_ratio: float = 1.0
 var rel_air_vel_world: Vector3 = Vector3.ZERO
+var rel_air_vel_body: Vector3 = Vector3.ZERO
 var drag_force_world: Vector3 = Vector3.ZERO
 var aero_torque_body: Vector3 = Vector3.ZERO
 var vrs_intensity: float = 0.0
 var ige_factor: float = 1.0
+var translational_lift_factor: float = 1.0
 
 func bind(phys: FlightPhysicsRes) -> void:
 	_phys = phys
@@ -51,9 +53,12 @@ func compute_aero_wrench(dt: float, elapsed_s: float, pos_world: Vector3, vel_wo
 	update_atmosphere(pos_world.y, ambient_temp_c)
 	var w_vec := wind.step(dt, elapsed_s, pos_world)
 	rel_air_vel_world = vel_world - w_vec
+	rel_air_vel_body = rel_air_vel_world
 
 	var h_air := Vector2(rel_air_vel_world.x, rel_air_vel_world.z).length()
 	ige_factor = ground_effect.compute_factor(agl_m, h_air)
+	# Empirical translational lift approximation (~5-12% thrust efficiency gain in clean forward flight)
+	translational_lift_factor = 1.0 + 0.08 * clampf(h_air / 8.0, 0.0, 1.0)
 
 	# Vortex Ring State (VRS) empirical envelope during steep vertical descent at low horizontal airspeed
 	if vel_world.y < -1.8 and vel_world.y > -7.2 and h_air < 2.8 and agl_m > 1.5:
@@ -81,11 +86,16 @@ func compute_aero_wrench(dt: float, elapsed_s: float, pos_world: Vector3, vel_wo
 		"drag_force_world": drag_force_world,
 		"aero_torque_body": aero_torque_body,
 		"ige_factor": ige_factor,
+		"translational_lift_factor": translational_lift_factor,
 		"vrs_intensity": vrs_intensity,
 		"air_density_kg_m3": air_density_kg_m3,
 		"air_density_ratio": air_density_ratio,
 		"wind_world": w_vec,
 	}
+
+func update_body_relative_wind(body_quat: Quaternion) -> Vector3:
+	rel_air_vel_body = Basis(body_quat).inverse() * rel_air_vel_world
+	return rel_air_vel_body
 
 # --- FlightPhysics facade compatibility ---
 func get_wind_vec() -> Vector3:

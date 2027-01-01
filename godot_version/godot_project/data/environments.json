@@ -1,0 +1,54 @@
+{
+  "_note": "Configurable training environments. Does not imply regulatory certification.",
+  "environments": {
+    "open_field": {
+      "title": "Open Field Training",
+      "terrain": {"amplitude_m": 4.0, "frequency": 0.004, "water_level_m": -2.0},
+      "weather": {"preset": "day", "time_of_day_h": 11.0, "wind_mps": 2.0, "wind_dir_rad": 0.4, "gust_mps": 0.5, "turbulence": 0.05, "rain": 0.0, "fog_density": 0.001, "temp_c": 20.0},
+      "objects": {"buildings": 2, "industrial": 0, "towers": 1, "bridges": 0, "trees": 18, "poles": 4, "landing_pads": 2},
+      "lod_bias": 1.0, "shadow_distance_m": 160.0
+    },
+    "urban_navigation": {
+      "title": "Urban Navigation",
+      "terrain": {"amplitude_m": 1.5, "frequency": 0.003, "water_level_m": -3.0},
+      "weather": {"preset": "day", "time_of_day_h": 14.0, "wind_mps": 3.5, "wind_dir_rad": 1.1, "gust_mps": 1.5, "turbulence": 0.20, "rain": 0.0, "fog_density": 0.002, "temp_c": 22.0},
+      "objects": {"buildings": 18, "industrial": 2, "towers": 2, "bridges": 0, "trees": 24, "poles": 16, "landing_pads": 2},
+      "lod_bias": 0.9, "shadow_distance_m": 140.0
+    },
+    "industrial_inspection": {
+      "title": "Industrial Inspection",
+      "terrain": {"amplitude_m": 2.5, "frequency": 0.004, "water_level_m": -2.5},
+      "weather": {"preset": "overcast", "time_of_day_h": 15.5, "wind_mps": 4.5, "wind_dir_rad": 0.8, "gust_mps": 1.8, "turbulence": 0.22, "rain": 0.0, "fog_density": 0.0035, "temp_c": 18.0},
+      "objects": {"buildings": 6, "industrial": 12, "towers": 3, "bridges": 0, "trees": 10, "poles": 8, "landing_pads": 2},
+      "lod_bias": 1.0, "shadow_distance_m": 150.0
+    },
+    "electrical_inspection": {
+      "title": "Electrical Infrastructure Inspection",
+      "terrain": {"amplitude_m": 6.0, "frequency": 0.005, "water_level_m": -2.5},
+      "weather": {"preset": "day", "time_of_day_h": 10.0, "wind_mps": 4.0, "wind_dir_rad": 0.2, "gust_mps": 1.2, "turbulence": 0.15, "rain": 0.0, "fog_density": 0.0015, "temp_c": 19.0},
+      "objects": {"buildings": 3, "industrial": 4, "towers": 6, "bridges": 0, "trees": 20, "poles": 12, "landing_pads": 1},
+      "lod_bias": 1.0, "shadow_distance_m": 170.0
+    },
+    "bridge_inspection": {
+      "title": "Bridge Inspection",
+      "terrain": {"amplitude_m": 8.0, "frequency": 0.005, "water_level_m": 0.5},
+      "weather": {"preset": "golden", "time_of_day_h": 17.5, "wind_mps": 5.5, "wind_dir_rad": 1.57, "gust_mps": 2.0, "turbulence": 0.25, "rain": 0.0, "fog_density": 0.0025, "temp_c": 17.0},
+      "objects": {"buildings": 2, "industrial": 1, "towers": 1, "bridges": 2, "trees": 22, "poles": 6, "landing_pads": 2},
+      "lod_bias": 1.0, "shadow_distance_m": 180.0
+    },
+    "mountain_ops": {
+      "title": "Mountain Operations",
+      "terrain": {"amplitude_m": 32.0, "frequency": 0.007, "water_level_m": -4.0},
+      "weather": {"preset": "day", "time_of_day_h": 9.0, "wind_mps": 7.5, "wind_dir_rad": 0.6, "gust_mps": 3.5, "turbulence": 0.40, "rain": 0.0, "fog_density": 0.004, "temp_c": 4.0},
+      "objects": {"buildings": 1, "industrial": 0, "towers": 2, "bridges": 1, "trees": 35, "poles": 4, "landing_pads": 2},
+      "lod_bias": 0.85, "shadow_distance_m": 200.0
+    },
+    "adverse_weather": {
+      "title": "Adverse Weather Training",
+      "terrain": {"amplitude_m": 10.0, "frequency": 0.005, "water_level_m": -1.5},
+      "weather": {"preset": "storm", "time_of_day_h": 18.5, "wind_mps": 9.5, "wind_dir_rad": 2.1, "gust_mps": 4.5, "turbulence": 0.55, "rain": 0.85, "fog_density": 0.014, "temp_c": 3.0},
+      "objects": {"buildings": 6, "industrial": 4, "towers": 3, "bridges": 1, "trees": 25, "poles": 8, "landing_pads": 2},
+      "lod_bias": 0.8, "shadow_distance_m": 110.0
+    }
+  }
+}

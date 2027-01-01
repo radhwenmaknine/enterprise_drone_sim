@@ -6,8 +6,11 @@ extends RefCounted
 
 const G := 9.81
 const SensorsRes := preload("res://scripts/sensors.gd")
+const EkfRes := preload("res://scripts/sensors/ekf_estimator.gd")
 
 var sensors: SensorsRes
+var ekf := EkfRes.new()
+var use_ekf: bool = true
 var _rng := RandomNumberGenerator.new()
 var _sim_time: float = 0.0
 
@@ -92,6 +95,7 @@ func reset(seed_val: int = 42, init_alt_m: float = 0.0, init_pos_xz: Vector2 = V
 	est_alt_m = init_alt_m
 	est_vel_world = Vector3.ZERO
 	est_pos_xz = init_pos_xz
+	ekf.reset(Vector3(init_pos_xz.x, init_alt_m, init_pos_xz.y), Quaternion.IDENTITY)
 
 func set_sensor_failure(sensor_name: String, fail_mode: String) -> void:
 	match sensor_name:
@@ -225,7 +229,23 @@ func _pop_delayed(key: String, delay_s: float, apply_fn: Callable) -> void:
 		apply_fn.call(smp)
 
 func _update_estimator(dt: float) -> void:
-	# Attitude complementary filter (gyro integration + accelerometer tilt + magnetometer yaw)
+	if use_ekf:
+		ekf.predict(meas_accel, meas_gyro, dt, bool(sensor_valid["accel"]) and bool(sensor_valid["gyro"]))
+		ekf.update_baro(meas_baro_alt_m, bool(sensor_valid["baro"]))
+		ekf.update_gps(meas_gps_pos_xz, meas_gps_alt_m, meas_gps_eph, bool(sensor_valid["gps"]))
+		ekf.update_mag(meas_mag_yaw_rad, bool(sensor_valid["mag"]))
+		est_quat = ekf.est_quat
+		var eul_ekf := est_quat.get_euler(EULER_ORDER_YXZ)
+		est_pitch = eul_ekf.x
+		est_yaw = eul_ekf.y
+		est_roll = eul_ekf.z
+		est_gyro_body = meas_gyro - ekf.est_gyro_bias
+		est_alt_m = ekf.est_pos.y
+		est_pos_xz = Vector2(ekf.est_pos.x, ekf.est_pos.z)
+		est_vel_world = ekf.est_vel
+		return
+
+	# Attitude complementary filter (fallback when use_ekf=false)
 	est_gyro_body = meas_gyro
 	var g_mag := est_gyro_body.length()
 	if g_mag > 1e-8 and sensor_valid["gyro"]:
